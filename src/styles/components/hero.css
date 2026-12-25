@@ -1,13 +1,12 @@
 /* The hero fills the screen: the greeting on one line, then the portrait in the
-   height that is left. The head spans 31% to 69% of the portrait, and the words
-   sit just to its right. On phones the portrait moves left to make room. */
+   height that is left. The head spans 31% to 69% of the portrait. Head and
+   words are centered together, so the space outside them is even; the shoulders
+   hang out on both sides and don't count. */
 .c-hero {
   --greeting: min(92cqw, 150svh);
   --greeting-height: calc(var(--greeting) * 0.1232);
   --portrait-room: calc((100svh - 2 * var(--space-m) - var(--greeting-height)) / 0.965);
   --portrait: clamp(14rem, var(--portrait-room), 135cqw);
-  --head: calc(var(--portrait) * 0.19); /* from the middle of the head to its side */
-  --head-center: calc(var(--head) + 0.25rem);
   --start-greeting: 0.1s;
   --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
   --start-pencil: 0.3s;
@@ -27,19 +26,15 @@
   min-height: calc(100svh - var(--space-m));
 }
 .c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
-.c-hero__figure { position: relative; padding-block-start: var(--space-m); }
-.c-hero__portrait { width: var(--portrait); margin-inline-start: calc(var(--head-center) - var(--portrait) / 2); }
-.c-hero__words {
-  position: absolute;
-  inset-block-start: calc(var(--portrait) * 0.24);
-  inset-inline: calc(var(--head-center) + var(--head) + var(--space-s)) var(--space-s);
-}
+.c-hero__figure { display: flex; justify-content: center; gap: var(--space-s); padding: var(--space-m) var(--space-s) 0; }
+.c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
+.c-hero__words { position: relative; max-width: 24rem; margin-block-start: calc(var(--portrait) * 0.24); }
 .c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
 @media (min-width: 40rem) {
-  .c-hero { --portrait: clamp(14rem, var(--portrait-room), 100cqw); --head-center: 50%; }
-  .c-hero__words { inset-inline: calc(50% + var(--head) + var(--space-l)) var(--space-m); max-width: 24rem; }
+  .c-hero { --portrait: clamp(14rem, var(--portrait-room), 100cqw); }
+  .c-hero__figure { gap: var(--space-l); padding-inline: var(--space-m); }
 }
 
 .c-hero.is-waiting .c-hero__words { visibility: hidden; }
