@@ -1,8 +1,10 @@
-/* Everything is sized from --portrait, the portrait's width. The head spans 31%
+/* The hero fills the screen. Everything is sized from --portrait, the portrait's
+   width: greeting and portrait together are 1.21 times that tall. The head spans 31%
    to 69% of the picture, and each half of the name sits at its edge of the
    window. */
 .c-hero {
-  --portrait: min(84svh - 3rem, 100cqw, 36rem);
+  --words-height: 8.5rem; /* room for the words under the portrait */
+  --portrait: clamp(14rem, (100svh - var(--space-m) - var(--words-height)) / 1.21, 140cqw);
   --head-edge: calc(var(--portrait) * 0.19);
   --start-greeting: 0.1s;
   --pen-pace: 0.6; /* 1 writes the greeting in 2 seconds */
@@ -15,19 +17,26 @@
   overflow: clip;
   padding-block-start: var(--space-m);
 }
-.c-hero__stage { position: relative; container-type: inline-size; }
-.c-hero__title { display: block; }
-.c-hero__greeting { display: block; width: calc(var(--portrait) * 0.6); margin-inline: auto; font-size: calc(var(--portrait) * 0.12); }
+.c-hero__stage {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--space-m));
+}
+.c-hero__title { position: relative; }
+.c-hero__greeting { display: block; width: min(var(--portrait) * 0.85, 86cqw); margin-inline: auto; font-size: calc(var(--portrait) * 0.17); }
 .c-hero__name {
   position: absolute;
-  inset-block-start: calc(var(--portrait) * 0.42);
-  font-size: min(var(--portrait) * 0.2, (50cqw - var(--head-edge) - 1.5 * var(--space-m)) / 2.7);
+  inset-block-start: calc(100% + var(--portrait) * 0.29);
+  font-size: min(var(--portrait) * 0.13, (50cqw - var(--head-edge) - 1.5 * var(--space-m)) / 2.7);
   line-height: 1;
   white-space: nowrap;
 }
 .c-hero__name--left { inset-inline-start: var(--space-m); }
 .c-hero__name--right { inset-inline-end: var(--space-m); }
-.c-hero__portrait { width: var(--portrait); margin-inline: auto; }
+.c-hero__portrait { width: var(--portrait); margin-inline: calc(50% - var(--portrait) / 2); }
 .c-hero__words { padding: var(--space-s) var(--space-m) var(--space-l); }
 .c-hero__tagline { font-weight: 500; text-wrap: balance; }
 .c-hero__aside {
@@ -39,7 +48,8 @@
 }
 
 @media (min-width: 60rem) {
-  .c-hero { --portrait: min(84svh - 3rem, 52cqw); }
+  .c-hero { --portrait: clamp(14rem, (100svh - var(--space-m)) / 1.21, 60cqw); }
+  .c-hero__stage { justify-content: flex-end; }
   .c-hero__words {
     position: absolute;
     inset-block-end: 7%;
