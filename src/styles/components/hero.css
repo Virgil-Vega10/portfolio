@@ -3,10 +3,12 @@
    words are centered together, so the space outside them is even; the shoulders
    hang out on both sides and don't count. */
 .c-hero {
+  --space-top: clamp(2.5rem, 8svh, 5rem);
   --greeting: min(92cqw, 150svh);
   --greeting-height: calc(var(--greeting) * 0.1232);
-  --portrait-room: calc((100svh - 2 * var(--space-m) - var(--greeting-height)) / 0.965);
-  --portrait: clamp(14rem, var(--portrait-room), 135cqw);
+  /* 0.965 is the portrait's height for its width; 0.88 leaves some air around it. */
+  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - var(--greeting-height)) / 0.965 * 0.88);
+  --portrait: clamp(14rem, var(--portrait-room), 115cqw);
   --start-greeting: 0.1s;
   --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
   --start-pencil: 0.3s;
@@ -17,26 +19,28 @@
   --start-tagline: 4.8s; /* once the photo has replaced the drawing */
   --start-aside: 5.5s;
   overflow: clip;
-  padding-block-start: var(--space-m);
+  padding-block-start: var(--space-top);
 }
 .c-hero__stage {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--space-m));
+  min-height: calc(100svh - var(--space-top));
 }
 .c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
 .c-hero__figure { display: flex; justify-content: center; gap: var(--space-s); padding: var(--space-m) var(--space-s) 0; }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
 /* The ear shows from 29.5% of the portrait's width down. Capitals start 0.325em
    into the first line, so pulling the words up by that lines the two up. */
-.c-hero__words { position: relative; max-width: 24rem; margin-block-start: calc(var(--portrait) * 0.295 - 0.325em); }
+/* On phones the words wrap, so their box is kept as narrow as the wrapped lines. */
+.c-hero__words { position: relative; max-width: 7.9em; margin-block-start: calc(var(--portrait) * 0.295 - 0.325em); }
 .c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
 @media (min-width: 40rem) {
-  .c-hero { --portrait: clamp(14rem, var(--portrait-room), 100cqw); }
+  .c-hero { --portrait: clamp(14rem, var(--portrait-room), 85cqw); }
   .c-hero__figure { gap: var(--space-l); padding-inline: var(--space-m); }
+  .c-hero__words { max-width: 24rem; }
 }
 
 .c-hero.is-waiting .c-hero__words { visibility: hidden; }
