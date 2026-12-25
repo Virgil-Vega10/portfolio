@@ -1,5 +1,5 @@
 .c-handwriting { display: block; color: var(--color-text); }
-.c-handwriting--text { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; line-height: 1.4; text-align: center; }
+.c-handwriting--text { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; line-height: 1.4; text-align: center; white-space: nowrap; }
 .c-handwriting__drawing { display: block; width: 100%; height: auto; overflow: visible; }
 .c-handwriting__letters { fill: currentColor; }
 .c-handwriting__stroke { fill: none; stroke: white; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
@@ -7,5 +7,5 @@
 
 .is-waiting .c-handwriting { visibility: hidden; }
 .is-playing .c-handwriting__stroke { animation: draw-stroke calc(var(--duration) * var(--pen-pace)) calc(var(--start-greeting) + var(--delay) * var(--pen-pace)) linear both; }
-.is-playing .c-handwriting__rest { animation: fade-in 0.2s calc(var(--start-greeting) + 2s * var(--pen-pace)) both; }
-.is-playing .c-handwriting--text { animation: wipe-in 1.1s var(--start-greeting) ease-in-out both; }
+.is-playing .c-handwriting__rest { animation: fade-in 0.2s calc(var(--start-greeting) + var(--total) * var(--pen-pace)) both; }
+.is-playing .c-handwriting--text { animation: wipe-in 2.4s var(--start-greeting) ease-in-out both; }

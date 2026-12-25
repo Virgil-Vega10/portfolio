@@ -1,10 +1,8 @@
 {
   "title": "Portfolio",
-  "greeting": "Hi there,",
-  "nameLeft": "I'm",
-  "nameRight": "Virgil.",
+  "greeting": "Hi there, I'm Virgil.",
   "tagline": "I could beat your AI in a fight",
-  "aside": "> seriously though, it doesn't even have hands",
+  "aside": "Seriously though, it doesn't even have hands.",
   "dark": {
     "title": "The black section",
     "text": "Placeholder text. Edit this in the site editor.",

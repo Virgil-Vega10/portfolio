@@ -18,10 +18,8 @@ export default defineConfig({
         fields: [
           { type: 'string', name: 'title', label: 'Browser tab title', required: true },
           { type: 'string', name: 'greeting', label: 'Handwritten greeting', required: true },
-          { type: 'string', name: 'nameLeft', label: 'Left of your head', required: true },
-          { type: 'string', name: 'nameRight', label: 'Right of your head', required: true },
           { type: 'string', name: 'tagline', label: 'Tagline', required: true },
-          { type: 'string', name: 'aside', label: 'Green code line' },
+          { type: 'string', name: 'aside', label: 'Faded line under it' },
           {
             type: 'object',
             name: 'dark',

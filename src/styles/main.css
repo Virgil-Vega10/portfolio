@@ -10,7 +10,6 @@
 @import url("./elements/base.css") layer(elements);
 @import url("./objects/container.css") layer(objects);
 @import url("./components/dark-section.css") layer(components);
-@import url("./components/typed.css") layer(components);
 @import url("./components/handwriting.css") layer(components);
 @import url("./components/hero.css") layer(components);
 @import url("./components/portrait.css") layer(components);

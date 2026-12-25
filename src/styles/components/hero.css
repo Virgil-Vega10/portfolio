@@ -1,13 +1,15 @@
-/* The hero fills the screen. Everything is sized from --portrait, the portrait's
-   width: greeting and portrait together are 1.21 times that tall. The head spans 31%
-   to 69% of the picture, and each half of the name sits at its edge of the
-   window. */
+/* The hero fills the screen: the greeting on one line, then the portrait in the
+   height that is left. The head spans 31% to 69% of the portrait, and the words
+   sit just to its right. On phones the portrait moves left to make room. */
 .c-hero {
-  --words-height: 8.5rem; /* room for the words under the portrait */
-  --portrait: clamp(14rem, (100svh - var(--space-m) - var(--words-height)) / 1.21, 140cqw);
-  --head-edge: calc(var(--portrait) * 0.19);
+  --greeting: min(92cqw, 150svh);
+  --greeting-height: calc(var(--greeting) * 0.1232);
+  --portrait-room: calc((100svh - 2 * var(--space-m) - var(--greeting-height)) / 0.965);
+  --portrait: clamp(14rem, var(--portrait-room), 135cqw);
+  --head: calc(var(--portrait) * 0.19); /* from the middle of the head to its side */
+  --head-center: calc(var(--head) + 0.25rem);
   --start-greeting: 0.1s;
-  --pen-pace: 0.6; /* 1 writes the greeting in 2 seconds */
+  --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
   --start-pencil: 0.3s;
   --length-pencil: 1.9s;
   --start-color: 2.2s;
@@ -19,50 +21,30 @@
   padding-block-start: var(--space-m);
 }
 .c-hero__stage {
-  position: relative;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   min-height: calc(100svh - var(--space-m));
 }
-.c-hero__title { position: relative; }
-.c-hero__greeting { display: block; width: min(var(--portrait) * 0.85, 86cqw); margin-inline: auto; font-size: calc(var(--portrait) * 0.17); }
-.c-hero__name {
+.c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
+.c-hero__figure { position: relative; padding-block-start: var(--space-m); }
+.c-hero__portrait { width: var(--portrait); margin-inline-start: calc(var(--head-center) - var(--portrait) / 2); }
+.c-hero__words {
   position: absolute;
-  inset-block-start: calc(100% + var(--portrait) * 0.29);
-  font-size: min(var(--portrait) * 0.13, (50cqw - var(--head-edge) - 1.5 * var(--space-m)) / 2.7);
-  line-height: 1;
-  white-space: nowrap;
+  inset-block-start: calc(var(--portrait) * 0.24);
+  inset-inline: calc(var(--head-center) + var(--head) + var(--space-s)) var(--space-s);
 }
-.c-hero__name--left { --start-typing: 1.2s; inset-inline-start: var(--space-m); }
-.c-hero__name--right { --start-typing: 1.75s; inset-inline-end: var(--space-m); }
-.c-hero__portrait { width: var(--portrait); margin-inline: calc(50% - var(--portrait) / 2); }
-.c-hero__words { padding: var(--space-s) var(--space-m) var(--space-l); }
-.c-hero__tagline { font-weight: 500; text-wrap: balance; }
-.c-hero__aside {
-  margin-block-start: var(--space-s);
-  color: var(--color-terminal);
-  font-family: var(--font-code);
-  font-size: var(--font-size-m);
-  line-height: 1.25;
+.c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
+
+@media (min-width: 40rem) {
+  .c-hero { --portrait: clamp(14rem, var(--portrait-room), 100cqw); --head-center: 50%; }
+  .c-hero__words { inset-inline: calc(50% + var(--head) + var(--space-l)) var(--space-m); max-width: 24rem; }
 }
 
-@media (min-width: 60rem) {
-  .c-hero { --portrait: clamp(14rem, (100svh - var(--space-m)) / 1.21, 60cqw); }
-  .c-hero__stage { justify-content: flex-end; }
-  .c-hero__words {
-    position: absolute;
-    inset-block-end: 7%;
-    inset-inline-start: 0;
-    width: calc(50cqw - var(--portrait) * 0.46);
-    padding: 0 0 0 var(--space-m);
-  }
-}
-
-.c-hero.is-waiting :is(.c-hero__name, .c-hero__words) { visibility: hidden; }
+.c-hero.is-waiting .c-hero__words { visibility: hidden; }
 .c-hero.is-playing .c-hero__tagline { animation: rise-in 0.5s var(--start-tagline) ease-out both; }
-.c-hero.is-playing .c-hero__aside { animation: neon-on 1.8s var(--start-aside) linear both; }
+.c-hero.is-playing .c-hero__aside { animation: fade-in 0.8s var(--start-aside) ease-out both; }
 
 /* No drawing to wait for, so bring the ending forward. */
-.c-hero.has-no-drawing { --start-photo: 0.4s; --start-tagline: 2.6s; --start-aside: 3.3s; }
+.c-hero.has-no-drawing { --start-photo: 0.4s; --start-tagline: 2.8s; --start-aside: 3.5s; }

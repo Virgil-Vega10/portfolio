@@ -1,16 +1,13 @@
 ---
 import Handwriting from './Handwriting.astro';
 import Portrait from './Portrait.astro';
-import Typed from './Typed.astro';
 
 interface Props {
   greeting: string;
-  nameLeft: string;
-  nameRight: string;
   tagline: string;
   aside?: string;
 }
-const { greeting, nameLeft, nameRight, tagline, aside } = Astro.props;
+const { greeting, tagline, aside } = Astro.props;
 ---
 <section class="c-hero js-hero">
   <script is:inline>
@@ -20,15 +17,13 @@ const { greeting, nameLeft, nameRight, tagline, aside } = Astro.props;
     }
   </script>
   <div class="c-hero__stage">
-    <h1 class="c-hero__title">
-      <span class="c-hero__greeting"><Handwriting text={greeting} /></span>
-      <span class="c-hero__name c-hero__name--left"><Typed text={nameLeft} /></span>
-      <span class="c-hero__name c-hero__name--right"><Typed text={nameRight} ending /></span>
-    </h1>
-    <div class="c-hero__portrait"><Portrait alt="Portrait of Virgil, smiling, in glasses and a navy polo shirt" /></div>
-    <div class="c-hero__words">
-      <p class="c-hero__tagline">{tagline}</p>
-      {aside && <p class="c-hero__aside">{aside}</p>}
+    <h1 class="c-hero__title"><Handwriting text={greeting} /></h1>
+    <div class="c-hero__figure">
+      <div class="c-hero__portrait"><Portrait alt="Portrait of Virgil, smiling, in glasses and a navy polo shirt" /></div>
+      <div class="c-hero__words">
+        <p class="c-hero__tagline">{tagline}</p>
+        {aside && <p class="c-hero__aside">{aside}</p>}
+      </div>
     </div>
   </div>
 </section>
