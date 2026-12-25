@@ -5,11 +5,13 @@
   --color-white: #ffffff;
   --color-grey-300: #c3c8d4;
   --color-blue-700: #1230a0;
+  --color-green-600: #3f8059;
 
   --color-text: var(--color-midnight-950);
   --color-surface: var(--color-cream-50);
   /* Too dark to read as text on black: use it there as a background only. */
   --color-accent: var(--color-blue-700);
+  --color-terminal: var(--color-green-600);
   --color-on-accent: var(--color-white);
   --color-surface-dark: var(--color-midnight-950);
   --color-on-dark: var(--color-white);
@@ -24,8 +26,6 @@
   /* VT323 runs small, so code is set larger than body text. */
   --font-size-code: 1.5rem;
   --font-size-xl: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
-  --font-size-script: clamp(2.4rem, 1.6rem + 3.5vw, 4.25rem);
-  --font-size-2xl: clamp(2.75rem, 1.4rem + 6vw, 6rem);
 
   --space-s: 0.75rem;
   --space-m: 1.25rem;

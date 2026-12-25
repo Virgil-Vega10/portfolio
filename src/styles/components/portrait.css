@@ -1,0 +1,9 @@
+/* The bottom fades into the page. It covers the drawing too, so they still match. */
+.c-portrait { position: relative; mask-image: linear-gradient(black 66%, rgb(0 0 0 / 0.55) 83%, transparent 99%); }
+.c-portrait__photo { display: block; width: 100%; height: auto; }
+.c-portrait__drawing { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+
+.is-waiting .c-portrait { visibility: hidden; }
+/* The drawing fades just after the photo has covered it, so its guide lines linger. */
+.is-playing .c-portrait__drawing { animation: fade-out 0.7s calc(var(--start-photo) + 0.3s) both; }
+.is-playing .c-portrait__photo { animation: fade-in 0.8s var(--start-photo) ease-in-out both; }

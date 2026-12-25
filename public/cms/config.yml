@@ -18,8 +18,14 @@ collections:
         file: src/content/settings/site.json
         fields:
           - { name: title, label: Browser tab title, widget: string }
-          - { name: greeting, label: Handwritten greeting, widget: string, required: false }
-          - { name: headline, label: Hero headline, widget: string }
+          - name: greeting
+            label: Handwritten greeting
+            widget: string
+            hint: Only "Hi there," is drawn stroke by stroke. Other text wipes in from the left.
+          - { name: nameLeft, label: Left of your head, widget: string }
+          - { name: nameRight, label: Right of your head, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: aside, label: Green code line, widget: string, required: false }
           - name: dark
             label: Black section
             widget: object

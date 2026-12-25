@@ -1,0 +1,18 @@
+---
+// The photo, with a drawing of it on top that plays as a timelapse and then
+// fades to reveal it. Without the animation, only the photo shows.
+import pencil from '../assets/portrait-pencil.webp';
+import color from '../assets/portrait-color.webp';
+import timing from '../assets/portrait-timing.webp';
+import photo from '../assets/portrait-photo.webp';
+
+interface Props {
+  alt: string;
+}
+const { alt } = Astro.props;
+---
+<div class="c-portrait">
+  <img class="c-portrait__photo js-portrait-photo" src={photo.src} alt={alt} width={photo.width} height={photo.height} fetchpriority="high">
+  <canvas class="c-portrait__drawing js-portrait-drawing" width={photo.width} height={photo.height} aria-hidden="true"
+    data-pencil={pencil.src} data-color={color.src} data-timing={timing.src}></canvas>
+</div>

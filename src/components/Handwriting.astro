@@ -1,0 +1,29 @@
+---
+// Draws a phrase in the script font as if by pen. The letters are the font's
+// own outlines; the strokes trace their centre lines and reveal them in order.
+// Phrases without traced strokes fall back to plain text in the script font.
+import traced from '../assets/handwriting-hi-there.json';
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const isTraced = text.trim() === traced.text;
+---
+{isTraced ? (
+  <span class="c-handwriting">
+    <span class="u-visually-hidden">{text}</span>
+    <svg class="c-handwriting__drawing" viewBox={traced.viewBox} aria-hidden="true" focusable="false">
+      <mask id="handwriting-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="3940" height="1300">
+        {traced.strokes.map((stroke) => (
+          <path class="c-handwriting__stroke" d={stroke.d} pathLength="1" stroke-width={traced.penWidth}
+            style={`--delay: ${stroke.delay}s; --duration: ${stroke.duration}s`} />
+        ))}
+        <rect class="c-handwriting__rest" width="3940" height="1300" />
+      </mask>
+      <path class="c-handwriting__letters" d={traced.letters} mask="url(#handwriting-pen)" />
+    </svg>
+  </span>
+) : (
+  <span class="c-handwriting c-handwriting--text">{text}</span>
+)}

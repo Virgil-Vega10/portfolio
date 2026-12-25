@@ -5,6 +5,12 @@ import DarkSection from '../components/DarkSection.astro';
 import site from '../content/settings/site.json';
 ---
 <Base title={site.title}>
-  <Hero greeting={site.greeting} title={site.headline} />
+  <Hero
+    greeting={site.greeting}
+    nameLeft={site.nameLeft}
+    nameRight={site.nameRight}
+    tagline={site.tagline}
+    aside={site.aside}
+  />
   <DarkSection {...site.dark} />
 </Base>
