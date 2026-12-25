@@ -34,8 +34,8 @@
   margin-block-start: var(--space-s);
   color: var(--color-terminal);
   font-family: var(--font-code);
-  font-size: var(--font-size-code);
-  line-height: 1.15;
+  font-size: var(--font-size-m);
+  line-height: 1.25;
 }
 
 @media (min-width: 60rem) {
