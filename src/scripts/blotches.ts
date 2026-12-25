@@ -1,6 +1,6 @@
 // Divides the portrait into blotches. Hovering over one turns it back into the
 // colored pencil drawing. Only for a mouse on a larger screen.
-import { FRAMES_PER_SECOND, type Drawing } from './portrait-timelapse';
+import type { Drawing } from './portrait-timelapse';
 
 export const HOVER_SCREEN = '(hover: hover) and (pointer: fine) and (min-width: 60rem)';
 
@@ -30,8 +30,6 @@ function readOutline(photo: HTMLImageElement): (x: number, y: number) => boolean
   };
 }
 
-const SECONDS_TO_UNDRAW = 0.6;
-const SECONDS_TO_RESTORE = 1;
 const PAUSE_BEFORE_POLAROID = 140; // ms, so sweeping across doesn't set off every blotch
 
 /** Calls `onBlotch` with the pointer's horizontal position when it settles on another blotch. */
@@ -44,37 +42,16 @@ export function enableBlotches(
   const portrait = canvas.parentElement!;
   const isOnPerson = readOutline(photo);
   const screen = matchMedia(HOVER_SCREEN);
-  const levels = BLOTCHES.map(() => 0);
   let hovered = -1;
-  let isAnimating = false;
   let polaroidTimer = 0;
 
-  drawing.showBlotches(levels);
+  drawing.showBlotch(hovered);
   portrait.classList.add('is-hoverable');
-
-  const animate = () => {
-    if (isAnimating) return;
-    isAnimating = true;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const elapsed = (now - last) / 1000;
-      if (elapsed >= 1 / FRAMES_PER_SECOND) {
-        last = now;
-        levels.forEach((level, i) => {
-          levels[i] = i === hovered ? Math.min(1, level + elapsed / SECONDS_TO_UNDRAW) : Math.max(0, level - elapsed / SECONDS_TO_RESTORE);
-        });
-        drawing.showBlotches(levels);
-      }
-      isAnimating = levels.some((level, i) => level !== (i === hovered ? 1 : 0));
-      if (isAnimating) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
 
   const hover = (blotch: number, event: PointerEvent) => {
     if (blotch === hovered) return;
     hovered = blotch;
-    animate();
+    drawing.showBlotch(blotch);
     clearTimeout(polaroidTimer);
     if (blotch >= 0) polaroidTimer = window.setTimeout(() => onBlotch(event.clientX), PAUSE_BEFORE_POLAROID);
   };
