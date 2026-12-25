@@ -1,6 +1,7 @@
 ---
 import Handwriting from './Handwriting.astro';
 import Portrait from './Portrait.astro';
+import Typed from './Typed.astro';
 
 interface Props {
   greeting: string;
@@ -21,8 +22,8 @@ const { greeting, nameLeft, nameRight, tagline, aside } = Astro.props;
   <div class="c-hero__stage">
     <h1 class="c-hero__title">
       <span class="c-hero__greeting"><Handwriting text={greeting} /></span>
-      <span class="c-hero__name c-hero__name--left">{nameLeft}</span>
-      <span class="c-hero__name c-hero__name--right">{nameRight}</span>
+      <span class="c-hero__name c-hero__name--left"><Typed text={nameLeft} /></span>
+      <span class="c-hero__name c-hero__name--right"><Typed text={nameRight} ending /></span>
     </h1>
     <div class="c-hero__portrait"><Portrait alt="Portrait of Virgil, smiling, in glasses and a navy polo shirt" /></div>
     <div class="c-hero__words">
