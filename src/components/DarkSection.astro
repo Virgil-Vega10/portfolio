@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  code?: string;
+}
+const { title, text, code } = Astro.props;
+---
+<section class="c-dark-section">
+  <div class="o-container">
+    <div class="c-dark-section__inner">
+      <div>
+        <h2 class="c-dark-section__title">{title}</h2>
+        <p class="c-dark-section__text">{text}</p>
+      </div>
+      {code && <pre class="c-dark-section__code" tabindex="0">{code}</pre>}
+    </div>
+  </div>
+</section>

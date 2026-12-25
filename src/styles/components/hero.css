@@ -1,2 +1,8 @@
-.c-hero { display: grid; align-items: center; min-height: 100svh; }
-.c-hero__title { font-size: var(--font-size-2xl); letter-spacing: -0.03em; }
+.c-hero { display: grid; align-items: center; min-height: 85svh; padding-block: var(--space-xl); }
+.c-hero__greeting {
+  color: var(--color-accent);
+  font-family: var(--font-script);
+  font-size: var(--font-size-script);
+  line-height: 1.4;
+}
+.c-hero__title { max-width: 15ch; font-size: var(--font-size-2xl); overflow-wrap: break-word; }

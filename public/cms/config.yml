@@ -18,4 +18,12 @@ collections:
         file: src/content/settings/site.json
         fields:
           - { name: title, label: Browser tab title, widget: string }
+          - { name: greeting, label: Handwritten greeting, widget: string, required: false }
           - { name: headline, label: Hero headline, widget: string }
+          - name: dark
+            label: Black section
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: code, label: Code, widget: text, required: false }

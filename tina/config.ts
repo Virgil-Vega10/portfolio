@@ -17,7 +17,18 @@ export default defineConfig({
         ui: { allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'title', label: 'Browser tab title', required: true },
+          { type: 'string', name: 'greeting', label: 'Handwritten greeting' },
           { type: 'string', name: 'headline', label: 'Hero headline', required: true },
+          {
+            type: 'object',
+            name: 'dark',
+            label: 'Black section',
+            fields: [
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              { type: 'string', name: 'text', label: 'Text', required: true, ui: { component: 'textarea' } },
+              { type: 'string', name: 'code', label: 'Code', ui: { component: 'textarea' } },
+            ],
+          },
         ],
       },
     ],

@@ -2,6 +2,9 @@ body {
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);
+  font-size: var(--font-size-m);
   line-height: 1.6;
 }
-h1 { line-height: 1.1; text-wrap: balance; }
+h1, h2 { line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+a { color: var(--color-accent); }
+pre { font-family: var(--font-code); font-size: var(--font-size-code); line-height: 1.4; }

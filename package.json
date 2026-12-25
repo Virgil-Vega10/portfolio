@@ -9,6 +9,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/roboto": "^6.0.0",
+    "@fontsource/cedarville-cursive": "^6.0.0",
+    "@fontsource/vt323": "^6.0.0",
     "astro": "^7.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

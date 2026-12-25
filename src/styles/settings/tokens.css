@@ -1,14 +1,37 @@
-/* Placeholder design values. */
+/* Breakpoint, written literally in media queries: 48rem. */
 :root {
-  --color-ink-900: #17211d;
-  --color-paper-0: #ffffff;
+  --color-black: #000000;
+  --color-ink-900: #0c0e14;
+  --color-white: #ffffff;
+  --color-grey-300: #c3c8d4;
+  --color-blue-700: #1230a0;
 
   --color-text: var(--color-ink-900);
-  --color-surface: var(--color-paper-0);
+  --color-surface: var(--color-white);
+  /* Too dark to read as text on black: use it there as a background only. */
+  --color-accent: var(--color-blue-700);
+  --color-on-accent: var(--color-white);
+  --color-surface-dark: var(--color-black);
+  --color-on-dark: var(--color-white);
+  --color-on-dark-muted: var(--color-grey-300);
 
-  --font-body: system-ui, sans-serif;
-  --font-size-2xl: clamp(3rem, 1.5rem + 7vw, 7rem);
+  --font-body: "Roboto Variable", system-ui, sans-serif;
+  /* Short accents only; hard to read in longer text. */
+  --font-script: "Cedarville Cursive", cursive;
+  --font-code: "VT323", ui-monospace, monospace;
 
+  --font-size-m: 1.125rem;
+  /* VT323 runs small, so code is set larger than body text. */
+  --font-size-code: 1.5rem;
+  --font-size-xl: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+  --font-size-script: clamp(2.4rem, 1.6rem + 3.5vw, 4.25rem);
+  --font-size-2xl: clamp(2.75rem, 1.4rem + 6vw, 6rem);
+
+  --space-s: 0.75rem;
   --space-m: 1.25rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  --radius-m: 0.5rem;
   --width-page: 72rem;
 }

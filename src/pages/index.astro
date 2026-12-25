@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import DarkSection from '../components/DarkSection.astro';
 import site from '../content/settings/site.json';
 ---
 <Base title={site.title}>
-  <Hero title={site.headline} />
+  <Hero greeting={site.greeting} title={site.headline} />
+  <DarkSection {...site.dark} />
 </Base>

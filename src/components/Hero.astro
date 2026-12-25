@@ -1,11 +1,13 @@
 ---
 interface Props {
+  greeting?: string;
   title: string;
 }
-const { title } = Astro.props;
+const { greeting, title } = Astro.props;
 ---
 <section class="c-hero">
   <div class="o-container">
+    {greeting && <p class="c-hero__greeting">{greeting}</p>}
     <h1 class="c-hero__title">{title}</h1>
   </div>
 </section>

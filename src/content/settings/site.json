@@ -1,4 +1,10 @@
 {
   "title": "Portfolio",
-  "headline": "Yo yo yo sup boys."
+  "greeting": "Hello world",
+  "headline": "Yo yo yo sup boys.",
+  "dark": {
+    "title": "The black section",
+    "text": "Placeholder text. Edit this in the site editor.",
+    "code": "> hello world"
+  }
 }
