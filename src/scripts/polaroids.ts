@@ -1,8 +1,11 @@
 // Drops polaroids of websites into the white space beside the portrait.
 
+import { HOVER_SCREEN } from './blotches';
+
 interface Site { name: string; url: string; image: string }
 
-const MOST_AT_ONCE = 5;
+const MOST_AT_ONCE = 6; // past this, the oldest one starts to fade
+const LOADED_AHEAD = 6;
 const FALLING_SCALE = 1.35; // how much bigger it looks before it lands
 const VIEWING_SCALE = 1.75; // while the pointer is on it
 const TIMES = { fall: 650, rest: 3800, fade: 1400 }; // ms
@@ -24,31 +27,32 @@ export function preparePolaroids(hero: HTMLElement): (clientX: number) => void {
   if (!layer || !template || !portrait || !words || !sites.length) return () => {};
 
   const build = (site: Site) => {
-    const polaroid = (template.content.cloneNode(true) as DocumentFragment).querySelector<HTMLAnchorElement>('.c-polaroid')!;
+    // importNode, because pictures in a plain clone don't load until it's on the page.
+    const polaroid = document.importNode(template.content, true).querySelector<HTMLAnchorElement>('.c-polaroid')!;
     polaroid.href = site.url;
     polaroid.querySelector('img')!.src = site.image;
     polaroid.querySelector('.c-polaroid__name')!.textContent = site.name;
     return polaroid;
   };
 
-  // The next one is built early, so its picture has loaded by the time it's needed.
+  // A few are built early, so their pictures have loaded by the time they're needed.
   let queue = shuffle(sites);
-  const takeNext = () => {
-    if (!queue.length) queue = shuffle(sites);
-    return build(queue.pop()!);
+  const upcoming: HTMLAnchorElement[] = [];
+  const loadAhead = () => {
+    while (upcoming.length < LOADED_AHEAD) {
+      if (!queue.length) queue = shuffle(sites);
+      upcoming.push(build(queue.pop()!));
+    }
   };
-  let next: HTMLAnchorElement | null = null;
-  const load = () => {
-    const polaroid = takeNext();
-    polaroid.querySelector('img')!.decode().catch(() => {}).then(() => { next = polaroid; });
-  };
-  load();
+  if (matchMedia(HOVER_SCREEN).matches) loadAhead();
+
+  const showing: { polaroid: HTMLElement; fadeNow: () => void }[] = [];
 
   return (clientX) => {
-    if (!next || layer.childElementCount - 1 >= MOST_AT_ONCE) return;
-    const polaroid = next;
-    next = null;
-    load();
+    loadAhead();
+    const ready = upcoming.findIndex((polaroid) => polaroid.querySelector('img')!.complete);
+    const [polaroid] = upcoming.splice(Math.max(0, ready), 1);
+    loadAhead();
     layer.append(polaroid);
 
     const area = layer.getBoundingClientRect();
@@ -112,6 +116,16 @@ export function preparePolaroids(hero: HTMLElement): (clientX: number) => void {
       animation.currentTime = Math.min(Number(animation.currentTime), fall + rest);
     });
     polaroid.addEventListener('pointerleave', () => animation.play());
-    animation.finished.then(() => polaroid.remove(), () => {});
+
+    const entry = {
+      polaroid,
+      fadeNow: () => { animation.currentTime = Math.max(Number(animation.currentTime), fall + rest); },
+    };
+    showing.push(entry);
+    animation.finished.then(() => {
+      polaroid.remove();
+      showing.splice(showing.indexOf(entry), 1);
+    }, () => {});
+    showing.slice(0, -MOST_AT_ONCE).filter((old) => !old.polaroid.matches(':hover')).forEach((old) => old.fadeNow());
   };
 }

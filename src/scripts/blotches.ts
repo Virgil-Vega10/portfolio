@@ -11,8 +11,9 @@ export const BLOTCHES = [
   [0.24, 0.76, 0.17], [0.74, 0.77, 0.17], [0.35, 0.89, 0.14], [0.62, 0.89, 0.15],
 ];
 
-function blotchAt(x: number, y: number): number {
-  const distances = BLOTCHES.map(([cx, cy]) => Math.hypot(x - cx, y - cy));
+/** Nearest blotch, but only past its border by a little, so resting on one doesn't flicker. */
+function blotchAt(x: number, y: number, current: number): number {
+  const distances = BLOTCHES.map(([cx, cy], i) => Math.hypot(x - cx, y - cy) - (i === current ? 0.015 : 0));
   return distances.indexOf(Math.min(...distances));
 }
 
@@ -30,9 +31,7 @@ function readOutline(photo: HTMLImageElement): (x: number, y: number) => boolean
   };
 }
 
-const PAUSE_BEFORE_POLAROID = 140; // ms, so sweeping across doesn't set off every blotch
-
-/** Calls `onBlotch` with the pointer's horizontal position when it settles on another blotch. */
+/** Calls `onBlotch` with the pointer's horizontal position when it moves to another blotch. */
 export function enableBlotches(
   canvas: HTMLCanvasElement,
   photo: HTMLImageElement,
@@ -43,7 +42,6 @@ export function enableBlotches(
   const isOnPerson = readOutline(photo);
   const screen = matchMedia(HOVER_SCREEN);
   let hovered = -1;
-  let polaroidTimer = 0;
 
   drawing.showBlotch(hovered);
   portrait.classList.add('is-hoverable');
@@ -52,8 +50,7 @@ export function enableBlotches(
     if (blotch === hovered) return;
     hovered = blotch;
     drawing.showBlotch(blotch);
-    clearTimeout(polaroidTimer);
-    if (blotch >= 0) polaroidTimer = window.setTimeout(() => onBlotch(event.clientX), PAUSE_BEFORE_POLAROID);
+    if (blotch >= 0) onBlotch(event.clientX);
   };
 
   portrait.addEventListener('pointermove', (event) => {
@@ -61,7 +58,7 @@ export function enableBlotches(
     const x = (event.clientX - box.left) / box.width;
     const y = (event.clientY - box.top) / box.height;
     const isActive = screen.matches && event.pointerType === 'mouse' && isOnPerson(x, y);
-    hover(isActive ? blotchAt(x, y) : -1, event);
+    hover(isActive ? blotchAt(x, y, hovered) : -1, event);
   });
   portrait.addEventListener('pointerleave', (event) => hover(-1, event));
 }
