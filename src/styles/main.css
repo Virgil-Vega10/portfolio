@@ -2,7 +2,7 @@
 @layer settings, generic, elements, objects, components, utilities;
 
 @import url("./settings/tokens.css") layer(settings);
-@import url("@fontsource-variable/roboto/index.css") layer(generic);
+@import url("@fontsource-variable/figtree/index.css") layer(generic);
 @import url("@fontsource/cedarville-cursive/latin.css") layer(generic);
 @import url("@fontsource/vt323/latin.css") layer(generic);
 @import url("./generic/reset.css") layer(generic);

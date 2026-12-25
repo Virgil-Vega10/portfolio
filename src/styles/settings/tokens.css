@@ -15,7 +15,7 @@
   --color-on-dark: var(--color-white);
   --color-on-dark-muted: var(--color-grey-300);
 
-  --font-body: "Roboto Variable", system-ui, sans-serif;
+  --font-body: "Figtree Variable", system-ui, sans-serif;
   /* Short accents only; hard to read in longer text. */
   --font-script: "Cedarville Cursive", cursive;
   --font-code: "VT323", ui-monospace, monospace;
