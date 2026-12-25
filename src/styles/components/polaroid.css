@@ -1,5 +1,5 @@
-/* Covers the hero. It has no z-index, so its polaroids can go behind the rest of
-   the hero. Only the polaroids themselves react to the mouse. */
+/* Covers the hero. It has no z-index, so its polaroids can go between the
+   greeting and the portrait. Only the polaroids themselves react to the mouse. */
 .c-polaroids { position: absolute; inset: 0; pointer-events: none; }
 
 .c-polaroid {

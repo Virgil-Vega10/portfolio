@@ -32,7 +32,8 @@
   flex-direction: column;
   min-height: calc(100svh - var(--space-top));
 }
-.c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
+/* Behind the polaroids, which are at -1. The portrait and the words are in front of them. */
+.c-hero__title { position: relative; z-index: -2; width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
 .c-hero__figure { position: relative; display: flex; justify-content: space-evenly; padding-block-start: var(--space-m); }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
 /* The eyes are 28.2% of the portrait's width down. The words are centered on them. */

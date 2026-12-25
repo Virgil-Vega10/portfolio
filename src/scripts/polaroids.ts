@@ -1,4 +1,4 @@
-// Polaroids of websites that grow into place behind the portrait and the words.
+// Polaroids of websites that grow into place behind the portrait, over the greeting.
 
 import { HOVER_SCREEN } from './blotches';
 
