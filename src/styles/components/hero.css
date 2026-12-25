@@ -13,13 +13,13 @@
   --greeting: min(var(--portrait) * 0.38 + 9.5rem, 92cqw);
   --start-greeting: 0.1s;
   --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
-  --start-pencil: 0.3s;
-  --length-pencil: 1.9s;
-  --start-color: 2.2s;
-  --length-color: 1.6s;
-  --start-photo: 3.8s;
-  --start-tagline: 4.8s; /* once the photo has replaced the drawing */
-  --start-aside: 5.5s;
+  --start-pencil: 0.2s;
+  --length-pencil: 1.1s;
+  --start-color: 1.3s;
+  --length-color: 1s;
+  --start-photo: 2.3s;
+  --start-tagline: 3.2s; /* once the photo has replaced the drawing */
+  --start-aside: 3.8s;
   position: relative;
   overflow: clip;
   padding-block-start: var(--space-top);
