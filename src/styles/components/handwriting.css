@@ -1,6 +1,14 @@
-.c-handwriting { display: block; color: var(--color-text); }
-.c-handwriting--text { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; line-height: 1.4; text-align: center; white-space: nowrap; }
-.c-handwriting__drawing { display: block; width: 100%; height: auto; overflow: visible; }
+.c-handwriting { display: flex; flex-direction: column; color: var(--color-text); }
+.c-handwriting--text { display: block; font-family: var(--font-script); font-weight: 400; letter-spacing: 0; line-height: 1.4; text-align: center; white-space: nowrap; }
+.c-handwriting__drawing { display: block; flex: none; height: auto; overflow: visible; }
+/* Stacked, the widest line, "I'm Virgil.", fills the width. The space before its
+   first letter hangs outside, so both lines start at the edge. */
+.c-handwriting__drawing--first { width: 91.3%; margin-inline-start: -1.2%; }
+.c-handwriting__drawing--last { width: 104%; margin-inline-start: -4%; }
+@media (min-width: 40rem) {
+  .c-handwriting:not(.c-handwriting--text) { flex-direction: row; }
+  .c-handwriting__drawing { width: calc(var(--share) * 100%); margin-inline-start: 0; }
+}
 .c-handwriting__letters { fill: currentColor; }
 .c-handwriting__stroke { fill: none; stroke: white; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
 .c-handwriting__rest { fill: white; }

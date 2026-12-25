@@ -1,16 +1,17 @@
-/* The hero fills the screen: the greeting on one line, then the portrait in the
+/* The hero fills the screen: the greeting, on two lines on phones, then the portrait in the
    height that is left. The head spans 31% to 69% of the portrait. The words
    sit to its right. On larger screens the portrait is centered. On phones, where
-   a shoulder has to be cut off, head and words are centered together instead, so
-   the space outside them is even. */
+   a shoulder has to be cut off, the head and the words share the width instead,
+   with the same space left of the head, between the two and right of the words. */
 .c-hero {
   --space-top: clamp(2.5rem, 8svh, 5rem);
   /* The height left for the portrait, minus the greeting, with some air around it. */
-  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 2.5rem) * 0.9);
-  --portrait: clamp(14rem, var(--portrait-room), 115cqw);
-  /* The greeting spans the head and the words, so it ends where they do. The rem
-     part is the width of the words plus the gap: update it if they change length. */
-  --greeting: min(var(--portrait) * 0.38 + 9.5rem, 92cqw);
+  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 48cqw) * 0.9);
+  --words: 8.85rem; /* width of the wrapped words: update it if they change */
+  /* Small enough to leave at least 1.25rem for each of the three spaces. */
+  --portrait: clamp(14rem, var(--portrait-room), min(115cqw, (100cqw - var(--words) - 3.75rem) / 0.38));
+  /* From the left of the head to the end of the words: all but two of the spaces. */
+  --greeting: calc((100cqw + 2 * (var(--portrait) * 0.38 + var(--words))) / 3);
   --start-greeting: 0.1s;
   --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
   --start-pencil: 0.2s;
@@ -31,12 +32,11 @@
   min-height: calc(100svh - var(--space-top));
 }
 .c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
-.c-hero__figure { position: relative; display: flex; justify-content: center; gap: var(--space-s); padding: var(--space-m) var(--space-s) 0; }
+.c-hero__figure { position: relative; display: flex; justify-content: space-evenly; padding-block-start: var(--space-m); }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
 /* The ear shows from 29.5% of the portrait's width down. Capitals start 0.325em
    into the first line, so pulling the words up by that lines the two up. */
-/* On phones the words wrap, so their box is kept as narrow as the wrapped lines. */
-.c-hero__words { position: relative; max-width: 7.9em; margin-block-start: calc(var(--portrait) * 0.295 - 0.325em); }
+.c-hero__words { flex: none; position: relative; width: var(--words); margin-block-start: calc(var(--portrait) * 0.295 - 0.325em); }
 .c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
@@ -53,6 +53,7 @@
     position: absolute;
     inset-block-start: var(--space-m);
     inset-inline: calc(50% + var(--portrait) * 0.19 + var(--space-l)) var(--space-m);
+    width: auto;
     max-width: 24rem;
   }
 }
