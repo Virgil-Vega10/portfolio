@@ -34,9 +34,8 @@
 .c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
 .c-hero__figure { position: relative; display: flex; justify-content: space-evenly; padding-block-start: var(--space-m); }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
-/* The ear shows from 29.5% of the portrait's width down. Capitals start 0.325em
-   into the first line, so pulling the words up by that lines the two up. */
-.c-hero__words { flex: none; position: relative; width: var(--words); margin-block-start: calc(var(--portrait) * 0.295 - 0.325em); }
+/* The eyes are 28.2% of the portrait's width down. The words are centered on them. */
+.c-hero__words { flex: none; align-self: flex-start; position: relative; width: var(--words); margin-block-start: calc(var(--portrait) * 0.282); transform: translateY(-50%); }
 .c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
