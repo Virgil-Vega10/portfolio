@@ -5,11 +5,12 @@
    the space outside them is even. */
 .c-hero {
   --space-top: clamp(2.5rem, 8svh, 5rem);
-  --greeting: min(92cqw, 150svh);
-  --greeting-height: calc(var(--greeting) * 0.1232);
-  /* 0.965 is the portrait's height for its width; 0.88 leaves some air around it. */
-  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - var(--greeting-height)) / 0.965 * 0.88);
+  /* The height left for the portrait, minus the greeting, with some air around it. */
+  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 2.5rem) * 0.9);
   --portrait: clamp(14rem, var(--portrait-room), 115cqw);
+  /* The greeting spans the head and the words, so it ends where they do. The rem
+     part is the width of the words plus the gap: update it if they change length. */
+  --greeting: min(var(--portrait) * 0.38 + 9.5rem, 92cqw);
   --start-greeting: 0.1s;
   --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
   --start-pencil: 0.3s;
@@ -39,7 +40,12 @@
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
 @media (min-width: 40rem) {
-  .c-hero { --portrait: clamp(14rem, var(--portrait-room), 85cqw); }
+  .c-hero {
+    --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 6.2rem) * 0.845);
+    --portrait: clamp(14rem, var(--portrait-room), 85cqw);
+    /* Centered over the head, so it reaches as far left as the words do right. */
+    --greeting: min(var(--portrait) * 0.38 + 2 * (var(--space-l) + 22.6rem), 91cqw);
+  }
   .c-hero__figure { display: block; }
   .c-hero__portrait { margin-inline: auto; }
   .c-hero__words {
