@@ -1,7 +1,8 @@
 /* The hero fills the screen: the greeting on one line, then the portrait in the
-   height that is left. The head spans 31% to 69% of the portrait. Head and
-   words are centered together, so the space outside them is even; the shoulders
-   hang out on both sides and don't count. */
+   height that is left. The head spans 31% to 69% of the portrait. The words
+   sit to its right. On larger screens the portrait is centered. On phones, where
+   a shoulder has to be cut off, head and words are centered together instead, so
+   the space outside them is even. */
 .c-hero {
   --space-top: clamp(2.5rem, 8svh, 5rem);
   --greeting: min(92cqw, 150svh);
@@ -28,7 +29,7 @@
   min-height: calc(100svh - var(--space-top));
 }
 .c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
-.c-hero__figure { display: flex; justify-content: center; gap: var(--space-s); padding: var(--space-m) var(--space-s) 0; }
+.c-hero__figure { position: relative; display: flex; justify-content: center; gap: var(--space-s); padding: var(--space-m) var(--space-s) 0; }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
 /* The ear shows from 29.5% of the portrait's width down. Capitals start 0.325em
    into the first line, so pulling the words up by that lines the two up. */
@@ -39,8 +40,14 @@
 
 @media (min-width: 40rem) {
   .c-hero { --portrait: clamp(14rem, var(--portrait-room), 85cqw); }
-  .c-hero__figure { gap: var(--space-l); padding-inline: var(--space-m); }
-  .c-hero__words { max-width: 24rem; }
+  .c-hero__figure { display: block; }
+  .c-hero__portrait { margin-inline: auto; }
+  .c-hero__words {
+    position: absolute;
+    inset-block-start: var(--space-m);
+    inset-inline: calc(50% + var(--portrait) * 0.19 + var(--space-l)) var(--space-m);
+    max-width: 24rem;
+  }
 }
 
 .c-hero.is-waiting .c-hero__words { visibility: hidden; }
