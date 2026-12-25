@@ -1,0 +1,21 @@
+# Sveltia CMS. This file is public: never put a token or password in it.
+backend:
+  name: github
+  repo: Virgil-Vega10/portfolio
+  branch: main
+  auth_methods: [token]
+
+media_folder: public/uploads
+public_folder: /uploads
+
+# Keep these fields in step with tina/config.ts while both editors exist.
+collections:
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Home page
+        file: src/content/settings/site.json
+        fields:
+          - { name: title, label: Browser tab title, widget: string }
+          - { name: headline, label: Hero headline, widget: string }

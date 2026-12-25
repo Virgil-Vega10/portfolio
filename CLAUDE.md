@@ -15,6 +15,7 @@ Use the `bem` and `itcss` skills for markup and styles.
 
 ## Conventions
 
-- Page text is in `src/content/settings/site.json`; its fields are defined in `tina/config.ts`.
+- Page text is in `src/content/settings/site.json`; its fields are defined in both `tina/config.ts` and `public/cms/config.yml`.
+- Two editors are on trial: Tina (local, `npm run edit`) and Sveltia (online at `/cms/`, signs in with a GitHub token). Remove the one the owner doesn't choose.
 - Staging runs under `/portfolio/`, so internal links and images must include `import.meta.env.BASE_URL`.
 - The page is a "Hello world" placeholder. Don't invent facts about the owner or their work.
