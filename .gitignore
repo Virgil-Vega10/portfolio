@@ -5,3 +5,4 @@ dist/
 .env.*
 public/admin/
 *.log
+tina/__generated__/
