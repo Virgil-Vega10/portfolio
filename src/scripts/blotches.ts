@@ -31,12 +31,12 @@ function readOutline(photo: HTMLImageElement): (x: number, y: number) => boolean
   };
 }
 
-/** Calls `onBlotch` with the pointer's horizontal position when it moves to another blotch. */
+/** Calls `onBlotch` each time the pointer moves to another blotch. */
 export function enableBlotches(
   canvas: HTMLCanvasElement,
   photo: HTMLImageElement,
   drawing: Drawing,
-  onBlotch: (clientX: number) => void,
+  onBlotch: () => void,
 ) {
   const portrait = canvas.parentElement!;
   const isOnPerson = readOutline(photo);
@@ -46,11 +46,11 @@ export function enableBlotches(
   drawing.showBlotch(hovered);
   portrait.classList.add('is-hoverable');
 
-  const hover = (blotch: number, event: PointerEvent) => {
+  const hover = (blotch: number) => {
     if (blotch === hovered) return;
     hovered = blotch;
     drawing.showBlotch(blotch);
-    if (blotch >= 0) onBlotch(event.clientX);
+    if (blotch >= 0) onBlotch();
   };
 
   portrait.addEventListener('pointermove', (event) => {
@@ -58,7 +58,7 @@ export function enableBlotches(
     const x = (event.clientX - box.left) / box.width;
     const y = (event.clientY - box.top) / box.height;
     const isActive = screen.matches && event.pointerType === 'mouse' && isOnPerson(x, y);
-    hover(isActive ? blotchAt(x, y, hovered) : -1, event);
+    hover(isActive ? blotchAt(x, y, hovered) : -1);
   });
-  portrait.addEventListener('pointerleave', (event) => hover(-1, event));
+  portrait.addEventListener('pointerleave', () => hover(-1));
 }
