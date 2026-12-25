@@ -1,7 +1,7 @@
 /* The hero fills the screen: the greeting, on two lines on phones, then the portrait in the
    height that is left. The head spans 31% to 69% of the portrait. The words
-   sit to its right. On larger screens the portrait is centered. On phones, where
-   a shoulder has to be cut off, the head and the words share the width instead,
+   sit to its right. On larger screens the portrait is centered. On smaller ones,
+   where that leaves too little room for the words, the head and the words share the width instead,
    with the same space left of the head, between the two and right of the words. */
 .c-hero {
   --space-top: clamp(2.5rem, 8svh, 5rem);
@@ -39,21 +39,27 @@
 .c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
-@media (min-width: 40rem) {
+/* Wide enough for each sentence, and the greeting, to stay on one line. */
+@media (min-width: 35rem) {
   .c-hero {
+    --words: 22.7rem; /* width of the longest sentence: update it if it changes */
     --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 6.2rem) * 0.845);
-    --portrait: clamp(14rem, var(--portrait-room), 85cqw);
+  }
+}
+
+/* Wide enough to center the portrait and still fit the sentences beside it. */
+@media (min-width: 64rem) {
+  .c-hero {
+    --portrait: clamp(14rem, var(--portrait-room), (50cqw - var(--words) - var(--space-l) - var(--space-m)) / 0.19);
     /* Centered over the head, so it reaches as far left as the words do right. */
-    --greeting: min(var(--portrait) * 0.38 + 2 * (var(--space-l) + 22.6rem), 91cqw);
+    --greeting: min(var(--portrait) * 0.38 + 2 * (var(--space-l) + var(--words)), 100cqw - 2 * var(--space-m));
   }
   .c-hero__figure { display: block; }
   .c-hero__portrait { margin-inline: auto; }
   .c-hero__words {
     position: absolute;
     inset-block-start: var(--space-m);
-    inset-inline: calc(50% + var(--portrait) * 0.19 + var(--space-l)) var(--space-m);
-    width: auto;
-    max-width: 24rem;
+    inset-inline-start: calc(50% + var(--portrait) * 0.19 + var(--space-l));
   }
 }
 

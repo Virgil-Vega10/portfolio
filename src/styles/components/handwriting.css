@@ -5,7 +5,7 @@
    first letter hangs outside, so both lines start at the edge. */
 .c-handwriting__drawing--first { width: 91.3%; margin-inline-start: -1.2%; }
 .c-handwriting__drawing--last { width: 104%; margin-inline-start: -4%; }
-@media (min-width: 40rem) {
+@media (min-width: 35rem) {
   .c-handwriting:not(.c-handwriting--text) { flex-direction: row; }
   .c-handwriting__drawing { width: calc(var(--share) * 100%); margin-inline-start: 0; }
 }
