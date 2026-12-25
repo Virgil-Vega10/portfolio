@@ -1,0 +1,25 @@
+import { defineConfig } from 'tinacms';
+
+export default defineConfig({
+  branch: process.env.TINA_BRANCH || 'main',
+  // Only needed for online editing through Tina Cloud, not for `npm run edit`.
+  clientId: process.env.TINA_CLIENT_ID || '',
+  token: process.env.TINA_TOKEN || '',
+  build: { outputFolder: 'admin', publicFolder: 'public' },
+  media: { tina: { mediaRoot: 'uploads', publicFolder: 'public' } },
+  schema: {
+    collections: [
+      {
+        name: 'settings',
+        label: 'Site settings',
+        path: 'src/content/settings',
+        format: 'json',
+        ui: { allowedActions: { create: false, delete: false } },
+        fields: [
+          { type: 'string', name: 'title', label: 'Browser tab title', required: true },
+          { type: 'string', name: 'headline', label: 'Hero headline', required: true },
+        ],
+      },
+    ],
+  },
+});

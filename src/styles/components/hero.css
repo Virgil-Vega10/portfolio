@@ -1,0 +1,2 @@
+.c-hero { display: grid; align-items: center; min-height: 100svh; }
+.c-hero__title { font-size: var(--font-size-2xl); letter-spacing: -0.03em; }

@@ -1,0 +1,14 @@
+/* Placeholder design values. */
+:root {
+  --color-ink-900: #17211d;
+  --color-paper-0: #ffffff;
+
+  --color-text: var(--color-ink-900);
+  --color-surface: var(--color-paper-0);
+
+  --font-body: system-ui, sans-serif;
+  --font-size-2xl: clamp(3rem, 1.5rem + 7vw, 7rem);
+
+  --space-m: 1.25rem;
+  --width-page: 72rem;
+}

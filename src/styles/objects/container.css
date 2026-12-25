@@ -1,0 +1,6 @@
+.o-container {
+  width: 100%;
+  max-width: calc(var(--width-page) + 2 * var(--space-m));
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+}

@@ -1,0 +1,8 @@
+/* ITCSS layer order: later layers win, whatever their specificity. */
+@layer settings, generic, elements, objects, components, utilities;
+
+@import url("./settings/tokens.css") layer(settings);
+@import url("./generic/reset.css") layer(generic);
+@import url("./elements/base.css") layer(elements);
+@import url("./objects/container.css") layer(objects);
+@import url("./components/hero.css") layer(components);
