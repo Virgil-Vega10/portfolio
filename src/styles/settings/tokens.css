@@ -1,13 +1,12 @@
 /* Breakpoint, written literally in media queries: 48rem. */
 :root {
-  --color-midnight-950: #05070f; /* rich black with a blue tint */
+  --color-midnight-950: #05070f; /* the only black on the site: text and dark areas */
   --color-cream-50: #fffdf8; /* barely warm off-white */
-  --color-ink-900: #0c0e14;
   --color-white: #ffffff;
   --color-grey-300: #c3c8d4;
   --color-blue-700: #1230a0;
 
-  --color-text: var(--color-ink-900);
+  --color-text: var(--color-midnight-950);
   --color-surface: var(--color-cream-50);
   /* Too dark to read as text on black: use it there as a background only. */
   --color-accent: var(--color-blue-700);
