@@ -4,8 +4,10 @@ interface Site { name: string; url: string; image: string }
 
 const MOST_AT_ONCE = 5;
 const FALLING_SCALE = 1.35; // how much bigger it looks before it lands
+const VIEWING_SCALE = 1.75; // while the pointer is on it
 const TIMES = { fall: 650, rest: 3800, fade: 1400 }; // ms
 
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const between = (low: number, high: number) => low + Math.random() * Math.max(0, high - low);
 
 function shuffle<T>(items: T[]): T[] {
@@ -75,6 +77,21 @@ export function preparePolaroids(hero: HTMLElement): (clientX: number) => void {
     const tilt = between(2, 9) * (Math.random() < 0.5 ? -1 : 1);
     polaroid.style.translate = `${spot.x - halfWidth}px ${spot.y - halfHeight}px`;
 
+    // On hover it grows, straightens and moves clear of the edges, the portrait
+    // and the words. It still covers its old spot, so it can't slip out from
+    // under the pointer.
+    const [viewWidth, viewHeight] = [halfWidth * VIEWING_SCALE, halfHeight * VIEWING_SCALE];
+    const lean = (Math.abs(tilt) * Math.PI) / 180;
+    const slackX = Math.max(0, viewWidth - halfWidth * Math.cos(lean) - halfHeight * Math.sin(lean));
+    const slackY = Math.max(0, viewHeight - halfHeight * Math.cos(lean) - halfWidth * Math.sin(lean));
+    const besidePortrait = isLeft ? Math.min(spot.x, shoulder - viewWidth) : Math.max(spot.x, shoulder + viewWidth);
+    const viewX = clamp(besidePortrait, margin + viewWidth, area.width - margin - viewWidth);
+    const viewY = Math.min(isLeft ? spot.y : Math.max(spot.y, copy.bottom - area.top + margin + viewHeight), area.height - margin - viewHeight);
+    polaroid.style.setProperty('--shift-x', `${clamp(viewX - spot.x, -slackX, slackX)}px`);
+    polaroid.style.setProperty('--shift-y', `${clamp(viewY - spot.y, -slackY, slackY)}px`);
+    polaroid.style.setProperty('--straighten', `${-tilt}deg`);
+    polaroid.style.setProperty('--viewing-scale', `${VIEWING_SCALE}`);
+
     // Seen from above: it shrinks as it falls away from you and lands on the page.
     const { fall, rest, fade } = TIMES;
     const total = fall + rest + fade;
@@ -86,10 +103,14 @@ export function preparePolaroids(hero: HTMLElement): (clientX: number) => void {
       { offset: 1, ...landed, opacity: 0 },
     ], { duration: total, fill: 'both' });
     // Its shadow tightens as it gets closer to the page.
-    polaroid.animate([{ boxShadow: '0 0 0 1px rgb(5 7 15 / 0.03), 0 4rem 4rem -1rem rgb(5 7 15 / 0.2)' }, {}], { duration: fall, easing: 'ease-in' });
+    const landing = polaroid.animate([{ boxShadow: '0 0 0 1px rgb(5 7 15 / 0.03), 0 4rem 4rem -1rem rgb(5 7 15 / 0.2)' }, {}], { duration: fall, easing: 'ease-in' });
 
-    // Stays put while the pointer is on it, so it can be clicked.
-    polaroid.addEventListener('pointerenter', () => animation.pause());
+    // Once landed, it stays while the pointer is on it, so it can be clicked.
+    landing.finished.then(() => polaroid.classList.add('is-landed'), () => {});
+    polaroid.addEventListener('pointerenter', () => {
+      animation.pause();
+      animation.currentTime = Math.min(Number(animation.currentTime), fall + rest);
+    });
     polaroid.addEventListener('pointerleave', () => animation.play());
     animation.finished.then(() => polaroid.remove(), () => {});
   };

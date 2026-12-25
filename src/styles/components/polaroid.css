@@ -11,7 +11,10 @@
   color: var(--color-text);
   text-decoration: none;
   box-shadow: 0 0 0 1px rgb(5 7 15 / 0.06), 0 0.5rem 1.25rem -0.4rem rgb(5 7 15 / 0.35);
-  pointer-events: auto;
+  transform: rotate(0deg) translate(0, 0) scale(1);
+  transition: transform 0.3s ease-out;
 }
+.c-polaroid.is-landed { pointer-events: auto; }
+.c-polaroid.is-landed:hover { z-index: 1; transform: rotate(var(--straighten)) translate(var(--shift-x), var(--shift-y)) scale(var(--viewing-scale)); }
 .c-polaroid__picture { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 .c-polaroid__name { display: block; padding-block: 0.6rem 0.75rem; font-family: var(--font-script); font-size: 1.1rem; line-height: 1.2; text-align: center; }
