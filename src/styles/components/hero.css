@@ -28,7 +28,9 @@
 .c-hero__title { width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
 .c-hero__figure { display: flex; justify-content: center; gap: var(--space-s); padding: var(--space-m) var(--space-s) 0; }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
-.c-hero__words { position: relative; max-width: 24rem; margin-block-start: calc(var(--portrait) * 0.24); }
+/* The ear shows from 29.5% of the portrait's width down. Capitals start 0.325em
+   into the first line, so pulling the words up by that lines the two up. */
+.c-hero__words { position: relative; max-width: 24rem; margin-block-start: calc(var(--portrait) * 0.295 - 0.325em); }
 .c-hero__tagline { font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .c-hero__aside { margin-block-start: var(--space-s); line-height: 1.35; text-wrap: balance; opacity: 0.65; }
 
