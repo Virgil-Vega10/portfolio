@@ -22,6 +22,7 @@
   --start-tagline: 3.2s; /* once the photo has replaced the drawing */
   --start-aside: 3.8s;
   position: relative;
+  isolation: isolate; /* keeps the polaroids behind the hero, but above the page */
   overflow: clip;
   padding-block-start: var(--space-top);
 }
@@ -62,6 +63,9 @@
     inset-inline-start: calc(50% + var(--portrait) * 0.19 + var(--space-l));
   }
 }
+
+/* Lets the mouse reach the polaroids behind. Only the person reacts to it. */
+.c-hero:has(.is-hoverable) .c-hero__stage { pointer-events: none; }
 
 .c-hero.is-waiting .c-hero__words { visibility: hidden; }
 .c-hero.is-playing .c-hero__tagline { animation: rise-in 0.5s var(--start-tagline) ease-out both; }

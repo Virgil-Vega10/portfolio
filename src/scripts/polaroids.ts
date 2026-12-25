@@ -1,4 +1,4 @@
-// Drops polaroids of websites around the portrait.
+// Polaroids of websites that grow into place behind the portrait and the words.
 
 import { HOVER_SCREEN } from './blotches';
 
@@ -7,10 +7,11 @@ interface Site { name: string; url: string; image: string }
 
 const MOST_AT_ONCE = 6; // past this, the oldest one starts to fade
 const LOADED_AHEAD = 6;
-const FALLING_SCALE = 1.35; // how much bigger it looks before it lands
+const STARTING_SCALE = 0.15; // how small it is when it starts to grow
 const VIEWING_SCALE = 1.75; // while the pointer is on it
-const MOST_OVER_PHOTO = 0.1; // share of a polaroid that may cover the person
-const TIMES = { fall: 650, rest: 3800, fade: 1400 }; // ms
+const MOST_BEHIND_PHOTO = 0.3; // share of a polaroid that the person may hide
+const PEEKING = 0.5; // how often one peeks out from behind the person
+const TIMES = { grow: 600, rest: 3800, fade: 1400 }; // ms
 
 const between = (low: number, high: number) => low + Math.random() * Math.max(0, high - low);
 
@@ -18,13 +19,14 @@ function shuffle<T>(items: T[]): T[] {
   return items.map((item) => [Math.random(), item] as const).sort(([a], [b]) => a - b).map(([, item]) => item);
 }
 
-/** Returns a function that drops the next polaroid. */
+/** Returns a function that shows the next polaroid. */
 export function preparePolaroids(hero: HTMLElement): () => void {
   const layer = hero.querySelector<HTMLElement>('.js-polaroids');
   const template = layer?.querySelector('template');
   const portrait = hero.querySelector<HTMLElement>('.c-portrait');
+  const words = hero.querySelector<HTMLElement>('.c-hero__words');
   const sites: Site[] = JSON.parse(layer?.dataset.sites ?? '[]');
-  if (!layer || !template || !portrait || !sites.length) return () => {};
+  if (!layer || !template || !portrait || !words || !sites.length) return () => {};
 
   const build = (site: Site) => {
     // importNode, because pictures in a plain clone don't load until it's on the page.
@@ -57,6 +59,7 @@ export function preparePolaroids(hero: HTMLElement): () => void {
 
     const area = layer.getBoundingClientRect();
     const body = portrait.getBoundingClientRect();
+    const text = words.getBoundingClientRect();
     const margin = 20;
     const [halfWidth, halfHeight] = [polaroid.offsetWidth / 2, polaroid.offsetHeight / 2];
 
@@ -66,7 +69,7 @@ export function preparePolaroids(hero: HTMLElement): () => void {
       body.left - area.left + left * body.width, body.top - area.top + top * body.height,
       body.left - area.left + right * body.width, body.top - area.top + bottom * body.height,
     ]);
-    /** Share of a polaroid that covers the person, at a given size. */
+    /** Share of a polaroid that is where the person is, at a given size. */
     const overPhoto = (x: number, y: number, scale = 1) => {
       const [w, h] = [halfWidth * scale, halfHeight * scale];
       const covered = person.map(([left, top, right, bottom]) => (
@@ -74,23 +77,30 @@ export function preparePolaroids(hero: HTMLElement): () => void {
       return (covered[0] + covered[1]) / (4 * w * h);
     };
 
-    // Of the random spots that are clear of the person, take the one farthest
-    // from the polaroids already there.
+    // The words are small and dark, so a screenshot behind them would hide them.
+    const overWords = ({ x, y }: Spot) => (
+      x + halfWidth > text.left - area.left && x - halfWidth < text.right - area.left
+      && y + halfHeight > text.top - area.top && y - halfHeight < text.bottom - area.top);
+
+    // Of the random spots where most of it shows, take the one farthest from the
+    // polaroids already there.
     const others = showing.map((other) => other.spot);
     const clearance = (spot: Spot) => Math.min(...others.map((other) => Math.hypot(other.x - spot.x, other.y - spot.y)));
-    const spots = Array.from({ length: 60 }, () => ({
+    const spots = Array.from({ length: 150 }, () => ({
       x: between(margin + halfWidth, area.width - margin - halfWidth),
       y: between(margin + halfHeight, area.height - margin - halfHeight),
     }));
-    const clear = spots.filter((spot) => overPhoto(spot.x, spot.y) <= MOST_OVER_PHOTO).slice(0, 8);
-    const spot = clear.length
-      ? clear.reduce((best, next) => (clearance(next) > clearance(best) ? next : best))
+    const clear = spots.filter((spot) => overPhoto(spot.x, spot.y) <= MOST_BEHIND_PHOTO && !overWords(spot));
+    const peeking = Math.random() < PEEKING ? clear.filter((spot) => overPhoto(spot.x, spot.y) > 0.1) : [];
+    const choice = (peeking.length ? peeking : clear).slice(0, 8);
+    const spot = choice.length
+      ? choice.reduce((best, next) => (clearance(next) > clearance(best) ? next : best))
       : spots.reduce((best, next) => (overPhoto(next.x, next.y) < overPhoto(best.x, best.y) ? next : best));
 
     const tilt = between(2, 9) * (Math.random() < 0.5 ? -1 : 1);
     polaroid.style.translate = `${spot.x - halfWidth}px ${spot.y - halfHeight}px`;
 
-    // On hover it grows, straightens and moves to where it covers the least of
+    // On hover it comes to the front, enlarges, straightens and moves to where it covers the least of
     // the person, within the edges. It still covers its old spot, so it can't
     // slip out from under the pointer.
     const [viewWidth, viewHeight] = [halfWidth * VIEWING_SCALE, halfHeight * VIEWING_SCALE];
@@ -111,31 +121,28 @@ export function preparePolaroids(hero: HTMLElement): () => void {
     polaroid.style.setProperty('--straighten', `${-tilt}deg`);
     polaroid.style.setProperty('--viewing-scale', `${VIEWING_SCALE}`);
 
-    // Seen from above: it shrinks as it falls away from you and lands on the page.
-    const { fall, rest, fade } = TIMES;
-    const total = fall + rest + fade;
-    const landed = { rotate: `${tilt}deg`, scale: 1, opacity: 1 };
+    const { grow, rest, fade } = TIMES;
+    const total = grow + rest + fade;
+    const grown = { rotate: `${tilt}deg`, scale: 1, opacity: 1 };
     const animation = polaroid.animate([
-      { offset: 0, rotate: `${tilt - 6 * Math.sign(tilt)}deg`, scale: FALLING_SCALE, opacity: 0, easing: 'cubic-bezier(0.45, 0, 0.7, 0.9)' },
-      { offset: fall / total, ...landed },
-      { offset: (fall + rest) / total, ...landed },
-      { offset: 1, ...landed, opacity: 0 },
+      { offset: 0, rotate: '0deg', scale: STARTING_SCALE, opacity: 0, easing: 'cubic-bezier(0.2, 0.75, 0.3, 1)' },
+      { offset: grow / total, ...grown },
+      { offset: (grow + rest) / total, ...grown },
+      { offset: 1, ...grown, opacity: 0 },
     ], { duration: total, fill: 'both' });
-    // Its shadow tightens as it gets closer to the page.
-    const landing = polaroid.animate([{ boxShadow: '0 0 0 1px rgb(5 7 15 / 0.03), 0 4rem 4rem -1rem rgb(5 7 15 / 0.2)' }, {}], { duration: fall, easing: 'ease-in' });
 
-    // Once landed, it stays while the pointer is on it, so it can be clicked.
-    landing.finished.then(() => polaroid.classList.add('is-landed'), () => {});
+    // Once grown, it stays while the pointer is on it, so it can be clicked.
+    setTimeout(() => polaroid.classList.add('is-grown'), grow);
     polaroid.addEventListener('pointerenter', () => {
       animation.pause();
-      animation.currentTime = Math.min(Number(animation.currentTime), fall + rest);
+      animation.currentTime = Math.min(Number(animation.currentTime), grow + rest);
     });
     polaroid.addEventListener('pointerleave', () => animation.play());
 
     const entry = {
       polaroid,
       spot,
-      fadeNow: () => { animation.currentTime = Math.max(Number(animation.currentTime), fall + rest); },
+      fadeNow: () => { animation.currentTime = Math.max(Number(animation.currentTime), grow + rest); },
     };
     showing.push(entry);
     animation.finished.then(() => {
