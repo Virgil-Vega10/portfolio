@@ -12,5 +12,6 @@
 @import url("./components/dark-section.css") layer(components);
 @import url("./components/handwriting.css") layer(components);
 @import url("./components/hero.css") layer(components);
+@import url("./components/polaroid.css") layer(components);
 @import url("./components/portrait.css") layer(components);
 @import url("./utilities/visually-hidden.css") layer(utilities);

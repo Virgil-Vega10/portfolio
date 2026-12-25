@@ -7,3 +7,6 @@
 /* The drawing fades just after the photo has covered it, so its guide lines linger. */
 .is-playing .c-portrait__drawing { animation: fade-out 0.7s calc(var(--start-photo) + 0.3s) both; }
 .is-playing .c-portrait__photo { animation: fade-in 0.8s var(--start-photo) ease-in-out both; }
+
+/* The canvas now shows only the blotches that are being hovered over. */
+.c-portrait.is-hoverable .c-portrait__drawing { animation: none; opacity: 1; }

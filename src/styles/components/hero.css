@@ -20,6 +20,7 @@
   --start-photo: 3.8s;
   --start-tagline: 4.8s; /* once the photo has replaced the drawing */
   --start-aside: 5.5s;
+  position: relative;
   overflow: clip;
   padding-block-start: var(--space-top);
 }

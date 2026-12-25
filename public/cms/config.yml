@@ -31,3 +31,33 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Text, widget: text }
               - { name: code, label: Code, widget: text, required: false }
+
+  - name: sites
+    label: Websites and blogs
+    label_singular: Site
+    folder: src/content/sites
+    create: true
+    format: json
+    extension: json
+    slug: "{{name}}"
+    media_folder: /public/uploads/sites
+    public_folder: /uploads/sites
+    summary: "{{name}} ({{kind}})"
+    sortable_fields: [name, kind]
+    view_groups:
+      - { label: Kind, field: kind }
+    fields:
+      - { name: name, label: Name, widget: string, hint: Handwritten on the polaroid. }
+      - { name: url, label: Link, widget: string, pattern: ['^https?://', 'Start with https://'] }
+      - name: kind
+        label: Kind
+        widget: select
+        default: website
+        options:
+          - { label: Website, value: website }
+          - { label: Blog, value: blog }
+      - name: image
+        label: Screenshot
+        widget: image
+        required: false
+        hint: Shown on the polaroid, cropped to 4:3 from the top. Without one, the site isn't dropped as a polaroid.

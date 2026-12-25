@@ -32,6 +32,23 @@ export default defineConfig({
           },
         ],
       },
+      {
+        name: 'sites',
+        label: 'Websites and blogs',
+        path: 'src/content/sites',
+        format: 'json',
+        fields: [
+          { type: 'string', name: 'name', label: 'Name', required: true, isTitle: true },
+          { type: 'string', name: 'url', label: 'Link', required: true },
+          {
+            type: 'string',
+            name: 'kind',
+            label: 'Kind',
+            options: [{ value: 'website', label: 'Website' }, { value: 'blog', label: 'Blog' }],
+          },
+          { type: 'image', name: 'image', label: 'Screenshot' },
+        ],
+      },
     ],
   },
 });

@@ -1,6 +1,7 @@
 ---
 import Handwriting from './Handwriting.astro';
 import Portrait from './Portrait.astro';
+import Polaroids from './Polaroids.astro';
 
 interface Props {
   greeting: string;
@@ -26,9 +27,12 @@ const { greeting, tagline, aside } = Astro.props;
       </div>
     </div>
   </div>
+  <Polaroids />
 </section>
 <script>
-  import { prepareTimelapse } from '../scripts/portrait-timelapse';
+  import { prepareDrawing } from '../scripts/portrait-timelapse';
+  import { enableBlotches } from '../scripts/blotches';
+  import { preparePolaroids } from '../scripts/polaroids';
 
   const hero = document.querySelector<HTMLElement>('.js-hero.is-waiting');
   const canvas = hero?.querySelector<HTMLCanvasElement>('.js-portrait-drawing');
@@ -38,22 +42,29 @@ const { greeting, tagline, aside } = Astro.props;
     // a very slow connection, give up on the drawing and show the photo.
     const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000));
     const ready = Promise.all([
-      prepareTimelapse(canvas).catch(() => null),
+      prepareDrawing(canvas).catch(() => null),
       photo.decode().catch(() => {}),
       document.fonts.ready,
-    ]).then(([play]) => play);
+    ]).then(([drawing]) => drawing);
 
-    Promise.race([ready, timeout]).then((play) => {
-      if (!play) hero.classList.add('has-no-drawing');
+    Promise.race([ready, timeout]).then((drawing) => {
+      if (!drawing) hero.classList.add('has-no-drawing');
       const style = getComputedStyle(hero);
       const seconds = (name: string) => parseFloat(style.getPropertyValue(name));
-      play?.({
+      drawing?.play({
         pencilStart: seconds('--start-pencil'),
         pencilLength: seconds('--length-pencil'),
         colorStart: seconds('--start-color'),
         colorLength: seconds('--length-color'),
       });
       hero.classList.replace('is-waiting', 'is-playing');
+
+      // Once the drawing has faded away, hovering over the photo brings it back.
+      if (drawing) {
+        canvas.addEventListener('animationend', () => {
+          enableBlotches(canvas, photo, drawing, preparePolaroids(hero));
+        }, { once: true });
+      }
     });
   }
 </script>
