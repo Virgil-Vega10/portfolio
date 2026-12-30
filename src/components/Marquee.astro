@@ -1,7 +1,7 @@
 ---
 // A row of polaroids that scrolls by in a loop. The second copy makes the loop
 // seamless and is hidden from the keyboard and screen readers.
-interface Site { name: string; url: string; image?: string }
+interface Site { name: string; url: string; image?: string; designer?: string }
 
 const files = import.meta.glob<Site>('../content/sites/*.json', { eager: true, import: 'default' });
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -11,11 +11,14 @@ const sites = Object.values(files).filter((site) => site.image);
   <div class="c-marquee__track" style={`--items: ${sites.length}`}>
     {[false, true].map((isCopy) => (
       <ul class="c-marquee__list" role="list" aria-hidden={isCopy ? 'true' : undefined}>
-        {sites.map(({ name, url, image }) => (
+        {sites.map(({ name, url, image, designer }) => (
           <li class="c-marquee__item js-marquee-item">
             <a class="c-polaroid" href={url} target="_blank" rel="noopener" tabindex={isCopy ? -1 : undefined}>
               <img class="c-polaroid__picture" src={base + image} alt="" width="640" height="480" loading="lazy" decoding="async" draggable="false">
-              <span class="c-polaroid__name">{name}</span>
+              <span class="c-polaroid__caption">
+                <span class="c-polaroid__name">{name}</span>
+                {designer && <span class="c-polaroid__print">Designed by {designer}</span>}
+              </span>
             </a>
           </li>
         ))}

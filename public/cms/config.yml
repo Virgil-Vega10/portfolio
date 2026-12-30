@@ -62,6 +62,7 @@ collections:
         options:
           - { label: Website, value: website }
           - { label: Blog, value: blog }
+      - { name: designer, label: Designed by, widget: string, required: false, hint: "Printed beside the name when the polaroid is enlarged. Leave empty for none." }
       - name: image
         label: Screenshot
         widget: image

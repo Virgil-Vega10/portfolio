@@ -55,6 +55,7 @@ export default defineConfig({
             label: 'Kind',
             options: [{ value: 'website', label: 'Website' }, { value: 'blog', label: 'Blog' }],
           },
+          { type: 'string', name: 'designer', label: 'Designed by' },
           { type: 'image', name: 'image', label: 'Screenshot' },
         ],
       },
