@@ -46,8 +46,8 @@
   background-size: var(--square) var(--square);
 }
 .c-hero__title { position: relative; z-index: 1; padding: var(--top) var(--margin) 0; font-size: var(--greeting); line-height: 1; letter-spacing: 0; }
-/* Each line of text stands on the graph paper too, half a square apart, starting one
-   square below the greeting. Figtree's baseline is 0.35em below the middle of a line. */
+/* The lines of text are half a square apart, so every other one stands on a line of the
+   graph paper, starting one square below the greeting. Figtree's baseline is 0.35em below the middle of a line. */
 .c-hero__words {
   --line: calc(var(--greeting) * 0.6);
   position: relative;
@@ -55,8 +55,6 @@
   align-self: flex-start;
   padding: calc(var(--greeting) * 0.66 - 0.35em) var(--margin) 0;
   line-height: var(--line);
-  /* The lines halfway down the squares, only behind the text. */
-  background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 calc(var(--line) * 1.5 + 0.35em) / 100% calc(var(--line) * 2) content-box;
 }
 .c-hero__aside { color: var(--color-text-muted); text-wrap: balance; }
 .c-hero__link { display: inline-block; text-decoration: none; }
