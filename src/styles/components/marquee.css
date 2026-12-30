@@ -1,0 +1,11 @@
+/* Set --item-width on the parent. */
+.c-marquee__track { display: flex; width: max-content; animation: scroll-half calc(var(--items) * 8s) linear infinite; }
+.c-marquee__track:hover, .c-marquee__track:focus-within { animation-play-state: paused; }
+.c-marquee__list { display: flex; padding: 0; list-style: none; }
+.c-marquee__item { flex: none; width: var(--item-width); aspect-ratio: 295 / 269; margin-inline-end: calc(var(--item-width) * 0.0712); }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-marquee { overflow-x: auto; }
+  .c-marquee__track { animation: none; }
+  .c-marquee__list[aria-hidden] { display: none; }
+}

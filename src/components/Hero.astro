@@ -1,14 +1,15 @@
 ---
-import Typing from './Typing.astro';
+import Blueprint from './Blueprint.astro';
+import Marquee from './Marquee.astro';
 import Portrait from './Portrait.astro';
-import Polaroids from './Polaroids.astro';
 
 interface Props {
   greeting: string;
   tagline: string;
   aside?: string;
+  link?: { label: string; url: string };
 }
-const { greeting, tagline, aside } = Astro.props;
+const { greeting, tagline, aside, link } = Astro.props;
 ---
 <section class="c-hero js-hero">
   <script is:inline>
@@ -18,26 +19,28 @@ const { greeting, tagline, aside } = Astro.props;
     }
   </script>
   <div class="c-hero__stage">
-    <h1 class="c-hero__title"><Typing text={greeting} /></h1>
-    <div class="c-hero__figure">
-      <div class="c-hero__portrait"><Portrait alt="Portrait of Virgil, smiling, in glasses and a navy polo shirt" /></div>
-      <div class="c-hero__words">
-        <p class="c-hero__tagline">{tagline}</p>
-        {aside && <p class="c-hero__aside">{aside}</p>}
-      </div>
+    <h1 class="c-hero__title"><Blueprint text={greeting} /></h1>
+    <div class="c-hero__words">
+      <p class="c-hero__tagline">{tagline}</p>
+      {aside && <p class="c-hero__aside">{aside}</p>}
+      {link?.label && <a class="c-hero__link" href={link.url}>&gt; {link.label}</a>}
     </div>
+    <div class="c-hero__marquee"><Marquee /></div>
+    <div class="c-hero__portrait"><Portrait alt="Portrait of Virgil, smiling, in glasses and a navy polo shirt" /></div>
   </div>
-  <Polaroids />
 </section>
 <script>
   import { prepareDrawing } from '../scripts/portrait-timelapse';
-  import { enableBlotches } from '../scripts/blotches';
-  import { preparePolaroids } from '../scripts/polaroids';
+  import { enableSketchLens } from '../scripts/sketch-lens';
 
   const hero = document.querySelector<HTMLElement>('.js-hero.is-waiting');
   const canvas = hero?.querySelector<HTMLCanvasElement>('.js-portrait-drawing');
   const photo = hero?.querySelector<HTMLImageElement>('.js-portrait-photo');
+  const portrait = document.querySelector<HTMLElement>('.js-portrait');
   if (hero && canvas && photo) {
+    // The sketch would spoil the drawing, so the lens waits for the photo.
+    photo.addEventListener('animationend', () => portrait && enableSketchLens(portrait), { once: true });
+
     // Start once everything has loaded, so no part of the drawing is missed. On
     // a very slow connection, give up on the drawing and show the photo.
     const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000));
@@ -58,13 +61,8 @@ const { greeting, tagline, aside } = Astro.props;
         colorLength: seconds('--length-color'),
       });
       hero.classList.replace('is-waiting', 'is-playing');
-
-      // Once the drawing has faded away, hovering over the photo brings it back.
-      if (drawing) {
-        canvas.addEventListener('animationend', () => {
-          enableBlotches(canvas, photo, drawing, preparePolaroids(hero));
-        }, { once: true });
-      }
     });
+  } else if (portrait) {
+    enableSketchLens(portrait);
   }
 </script>

@@ -22,6 +22,15 @@ export default defineConfig({
           { type: 'string', name: 'aside', label: 'Faded line under it' },
           {
             type: 'object',
+            name: 'link',
+            label: 'Link',
+            fields: [
+              { type: 'string', name: 'label', label: 'Label', required: true },
+              { type: 'string', name: 'url', label: 'Goes to', required: true },
+            ],
+          },
+          {
+            type: 'object',
             name: 'dark',
             label: 'Black section',
             fields: [

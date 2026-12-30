@@ -4,9 +4,6 @@
 // 1 (last): red for pencil lines, green for shading, blue for coloring in
 // (one pencil color after another).
 // A small shader shows each spot once its time has come.
-// A second one turns a blotch of the finished photo back into the drawing.
-
-import { BLOTCHES } from './blotches';
 
 const VERTEX = `
 attribute vec2 corner; varying vec2 uv;
@@ -25,41 +22,6 @@ void main() {
   vec4 line = texture2D(pencil, uv) * strength;
   vec4 fill = texture2D(color, uv) * drawn(at.b, colorTime);
   gl_FragColor = fill + line * (1.0 - fill.a);
-}`;
-
-// A blotch is a scribble: slanted pencil strokes with ragged ends. Paper goes
-// underneath to hide the photo.
-const BLOTCH_FRAGMENT = `
-precision highp float;
-varying vec2 uv;
-uniform sampler2D pencil, color;
-uniform vec3 paper;
-uniform vec3 blotch;
-uniform float id;
-const float STROKE = 0.0145;
-float random(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-float scribble() {
-  float angle = -0.65 + 0.35 * (random(vec2(id, 3.0)) - 0.5);
-  vec2 at = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * (uv - blotch.xy);
-  at.y += 0.004 * sin(at.x * 38.0 + id * 2.0) + 0.05 * at.x * at.x / blotch.z;
-  float row = floor(at.y / STROKE);
-  float across = abs(fract(at.y / STROKE) - 0.5) * 2.0;
-  float height = (row + 0.5) * STROKE / blotch.z;
-  if (abs(height) > 1.0) return 0.0;
-  // Every stroke has its own length and starts a little off-center.
-  float reach = blotch.z * sqrt(1.0 - height * height) * (0.72 + 0.6 * random(vec2(row, id)));
-  float along = (at.x + 0.035 * (random(vec2(id, row + 7.0)) - 0.5)) / reach;
-  if (abs(along) > 1.0) return 0.0;
-  // Strokes overlap in the middle and thin out into separate lines at the ends.
-  float thickness = mix(1.25, 0.35, smoothstep(0.45, 1.0, abs(along)));
-  float grain = 0.35 * (random(floor(uv * 520.0)) - 0.5);
-  return smoothstep(0.0, 0.25, thickness - across + grain);
-}
-void main() {
-  vec4 line = texture2D(pencil, uv);
-  vec4 fill = texture2D(color, uv);
-  vec4 drawing = fill + line * (1.0 - fill.a);
-  gl_FragColor = vec4(drawing.rgb + paper * (1.0 - drawing.a), 1.0) * scribble();
 }`;
 
 const FRAMES_PER_SECOND = 18; // Slightly choppy on purpose, like a timelapse.
@@ -81,8 +43,6 @@ export interface Timings {
 export interface Drawing {
   /** Plays the timelapse. */
   play(timings: Timings): void;
-  /** Shows only the given blotch, or nothing for -1. */
-  showBlotch(index: number): void;
 }
 
 function createProgram(gl: WebGLRenderingContext, fragment: string): WebGLProgram | null {
@@ -109,9 +69,8 @@ export async function prepareDrawing(canvas: HTMLCanvasElement): Promise<Drawing
   if (!gl) return null;
   const images = await Promise.all([pencil, color, timing].map(loadImage));
 
-  const blotchProgram = createProgram(gl, BLOTCH_FRAGMENT);
   const program = createProgram(gl, FRAGMENT);
-  if (!program || !blotchProgram) return null;
+  if (!program) return null;
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -151,18 +110,5 @@ export async function prepareDrawing(canvas: HTMLCanvasElement): Promise<Drawing
     tick();
   };
 
-  const blotchUniform = gl.getUniformLocation(blotchProgram, 'blotch');
-  const idUniform = gl.getUniformLocation(blotchProgram, 'id');
-  const showBlotch = (index: number) => {
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    if (index < 0) return;
-    gl.useProgram(blotchProgram);
-    const paper = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map((c) => Number(c) / 255);
-    gl.uniform3fv(gl.getUniformLocation(blotchProgram, 'paper'), paper);
-    gl.uniform3fv(blotchUniform, BLOTCHES[index]);
-    gl.uniform1f(idUniform, index);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  };
-
-  return { play, showBlotch };
+  return { play };
 }

@@ -1,0 +1,53 @@
+---
+// Drafts a phrase like a technical drawing: guide lines and simple shapes, then
+// outlines, then each letter fills up. It takes two lines, split at the space
+// nearest its middle. The outlines are Red Hat Mono, at 1000 units per em.
+import font from '../assets/red-hat-mono-outlines.json';
+
+interface Props {
+  text: string;
+}
+const LINE_HEIGHT = 1320;
+const BASELINE = 960; // from the top of a line
+
+const text = Astro.props.text.trim();
+const middle = (text.length - 1) / 2;
+const spaces = [...text].flatMap((letter, i) => (letter === ' ' ? [i] : []));
+const split = spaces.length
+  ? spaces.reduce((best, next) => (Math.abs(next - middle) < Math.abs(best - middle) ? next : best))
+  : text.length;
+const lines = [text.slice(0, split), text.slice(split + 1)].filter(Boolean);
+const longest = Math.max(...lines.map((line) => line.length));
+const width = longest * font.advance;
+
+const glyphs = font.glyphs as Record<string, { d: string; shapes: number[][] }>;
+const letters = lines.flatMap((line, row) => [...line].flatMap((letter, column) => {
+  const glyph = glyphs[letter];
+  return glyph ? [{ ...glyph, x: column * font.advance, y: row * LINE_HEIGHT + BASELINE }] : [];
+})).map((letter, i) => ({ ...letter, i }));
+
+// Round parts sit in an ellipse no taller than a lowercase letter, straight ones in a crossed box.
+const construction = ([left, top, right, bottom, isRound]: number[]) => {
+  if (!isRound) return `M${left} ${top}H${right}V${bottom}H${left}ZL${right} ${bottom}M${right} ${top}L${left} ${bottom}`;
+  const [rx, ry] = [(right - left) / 2, (Math.min(bottom, 10) - Math.max(top, -font.xHeight - 10)) / 2];
+  if (ry <= 0) return '';
+  const cy = Math.min(bottom, 10) - ry;
+  return `M${left} ${cy}A${rx} ${ry} 0 1 1 ${right} ${cy}A${rx} ${ry} 0 1 1 ${left} ${cy}ZH${right}M${left + rx} ${cy - ry}V${cy + ry}`;
+};
+const FILLS = ['circle', 'rise', 'slant'];
+---
+<span class="c-blueprint" style={`--letters: ${longest}`}>
+  <span class="u-visually-hidden">{text}</span>
+  <svg class="c-blueprint__drawing" viewBox={`0 0 ${width} ${lines.length * LINE_HEIGHT}`} aria-hidden="true">
+    {lines.flatMap((_, row) => [0, font.xHeight, font.capHeight].map((height, i) => (
+      <path class="c-blueprint__guide" pathLength="1" style={`--i: ${row * 3 + i}`} d={`M-200 ${row * LINE_HEIGHT + BASELINE - height}H${width + 200}`} />
+    )))}
+    {letters.map(({ d, shapes, x, y, i }) => (
+      <g transform={`translate(${x} ${y})`} style={`--i: ${i}`}>
+        {shapes.map(construction).filter(Boolean).map((shape) => <path class="c-blueprint__shape" pathLength="1" d={shape} />)}
+        <path class="c-blueprint__outline" pathLength="1" d={d} />
+        <path class={`c-blueprint__fill c-blueprint__fill--${FILLS[i % FILLS.length]}`} d={d} />
+      </g>
+    ))}
+  </svg>
+</span>

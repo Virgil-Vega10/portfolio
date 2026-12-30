@@ -1,13 +1,17 @@
 /* Breakpoint, written literally in media queries: 48rem. */
 :root {
   --color-midnight-950: #05070f; /* the only black on the site: text and dark areas */
-  --color-cream-50: #fffdf8; /* barely warm off-white */
+  --color-ice-50: #f8faff; /* the paper */
   --color-white: #ffffff;
   --color-grey-300: #c3c8d4;
-  --color-blue-700: #1230a0;
+  --color-grey-700: #565656;
+  --color-blue-700: #0d00bc;
 
   --color-text: var(--color-midnight-950);
-  --color-surface: var(--color-cream-50);
+  --color-text-muted: var(--color-grey-700);
+  --color-surface: var(--color-ice-50);
+  --color-grid: rgb(13 0 188 / 0.08);
+  --color-grid-strong: rgb(13 0 188 / 0.13);
   /* Too dark to read as text on black: use it there as a background only. */
   --color-accent: var(--color-blue-700);
   --color-on-accent: var(--color-white);
@@ -26,6 +30,8 @@
   --space-m: 1.25rem;
   --space-l: 2.5rem;
   --space-xl: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  --size-grid: 1.25rem;
 
   --radius-m: 0.5rem;
   --width-page: 72rem;

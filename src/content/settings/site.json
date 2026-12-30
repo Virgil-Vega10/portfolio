@@ -1,8 +1,12 @@
 {
   "title": "Portfolio",
-  "greeting": "Hi there, I'm Virgil.",
-  "tagline": "I could beat your AI in a fight",
-  "aside": "Seriously though, it doesn't even have hands.",
+  "greeting": "Hi there, I’m Virgil.",
+  "tagline": "I could beat your AI in a fight.",
+  "aside": "Seriously though, it doesn’t even have hands.",
+  "link": {
+    "label": "Let’s talk",
+    "url": "#contact"
+  },
   "dark": {
     "title": "The black section",
     "text": "Placeholder text. Edit this in the site editor.",

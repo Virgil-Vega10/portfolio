@@ -1,5 +1,6 @@
-/* The bottom fades into the page. It covers the drawing too, so they still match. */
-.c-portrait { position: relative; mask-image: linear-gradient(black 66%, rgb(0 0 0 / 0.55) 83%, transparent 99%); }
+/* The photo and its drawing fade out at the bottom, below the polaroids behind them. */
+.c-portrait { container-type: inline-size; position: relative; pointer-events: none; }
+.c-portrait__photo, .c-portrait__drawing { mask-image: linear-gradient(black 90%, transparent 99.5%); }
 .c-portrait__photo { display: block; width: 100%; height: auto; }
 .c-portrait__drawing { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 
@@ -8,13 +9,30 @@
 .is-playing .c-portrait__drawing { animation: fade-out 0.7s calc(var(--start-photo) + 0.3s) both; }
 .is-playing .c-portrait__photo { animation: fade-in 0.8s var(--start-photo) ease-in-out both; }
 
-/* The canvas now shows only the blotches that are being hovered over. */
-.c-portrait.is-hoverable .c-portrait__drawing { animation: none; opacity: 1; }
-/* The person's outline, so the empty corners of the photo don't catch the mouse. */
-.c-portrait.is-hoverable::after {
+/* The person's outline shields the polaroids behind it from the mouse. The empty corners let it through. */
+.c-portrait::after {
   content: '';
   position: absolute;
   inset: 0;
   clip-path: polygon(56% 7%, 62% 11%, 66% 16%, 69% 22%, 69% 28%, 69% 34%, 68% 40%, 66% 46%, 63% 52%, 60% 57%, 65% 61%, 67% 64%, 68% 67%, 72% 70%, 79% 74%, 85% 79%, 89% 85%, 91% 92%, 93% 100%, 2% 100%, 4% 92%, 6% 85%, 8% 79%, 12% 74%, 19% 70%, 25% 67%, 32% 64%, 32% 61%, 36% 57%, 36% 52%, 34% 46%, 32% 40%, 31% 34%, 31% 28%, 32% 22%, 34% 16%, 38% 11%, 44% 7%);
   pointer-events: auto;
 }
+
+/* A round piece of paper with the pencil sketch on it, lined up with the photo. */
+.c-portrait__lens {
+  --radius: 17cqw;
+  --border: 2px;
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(var(--y, 0px) - var(--radius));
+  inset-inline-start: calc(var(--x, 0px) - var(--radius));
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+  border: var(--border) solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--sketch) calc(var(--radius) - var(--x, 0px) - var(--border)) calc(var(--radius) - var(--y, 0px) - var(--border)) / 100cqw auto no-repeat var(--color-surface);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.2s, scale 0.25s ease-out;
+}
+.c-portrait__lens.is-visible { opacity: 1; scale: 1; }
