@@ -2,10 +2,12 @@
    the marquee behind it. On larger screens the portrait is as tall as the hero, and
    the words sit to the left of the head, which spans 31% to 69% of the portrait. */
 .c-hero {
-  --greeting: min(75px, (100cqw - 2 * var(--margin)) / 6.6); /* font size: 11 letters fit the width */
+  /* The font size: 11 letters fit the width. In steps of 5/3 px, so that the squares of
+     the graph paper, 1.2 times as large, are whole pixels and all their lines are sharp. */
+  --greeting: round(min(75px, (100cqw - 2 * var(--margin)) / 6.6), 1.66667px);
   --margin: 1.25rem;
   --top: 1.5rem;
-  --words: calc(var(--greeting) * 2.64 + 11rem); /* height of everything above the portrait */
+  --words: calc(var(--greeting) * 5.46 + 2.5rem); /* height of everything above the portrait */
   --portrait: min(115cqw, max(18rem, 100svh - var(--words)) * 1.036);
   --item-width: 11rem;
   --start-greeting: 0.1s;
@@ -44,13 +46,30 @@
   background-size: var(--square) var(--square);
 }
 .c-hero__title { position: relative; z-index: 1; padding: var(--top) var(--margin) 0; font-size: var(--greeting); line-height: 1; letter-spacing: 0; }
-.c-hero__words { position: relative; z-index: 1; align-self: flex-start; padding: calc(var(--greeting) * 0.24 + 1.375rem) var(--margin) 0; line-height: 1.375rem; }
-.c-hero__aside { margin-block-start: 0.5rem; color: var(--color-text-muted); text-wrap: balance; }
-.c-hero__link { display: inline-block; margin-block-start: 1.375rem; text-decoration: none; }
-.c-hero__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* Each line of text stands on the graph paper too, half a square apart, starting one
+   square below the greeting. Figtree's baseline is 0.35em below the middle of a line. */
+.c-hero__words {
+  --line: calc(var(--greeting) * 0.6);
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: calc(var(--greeting) * 0.66 - 0.35em) var(--margin) 0;
+  line-height: var(--line);
+  /* The lines halfway down the squares, only behind the text. */
+  background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 calc(var(--line) * 1.5 + 0.35em) / 100% calc(var(--line) * 2) content-box;
+}
+.c-hero__aside { color: var(--color-text-muted); text-wrap: balance; }
+.c-hero__link { display: inline-block; text-decoration: none; }
+/* Its underline grows from the first letter to the last. */
+.c-hero__link-label { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.35s ease-out; }
+.c-hero__link:is(:hover, :focus-visible) .c-hero__link-label { background-size: 100% 2px; }
+@media (prefers-reduced-motion: reduce) { .c-hero__link-label { transition: none; } }
 .c-hero__portrait { position: relative; z-index: 1; align-self: center; flex: none; width: var(--portrait); margin-block-start: auto; margin-inline: -50%; pointer-events: none; }
 /* Centered on the head, which is 65% of the portrait's width above the bottom. */
 .c-hero__marquee { position: absolute; inset-inline: 0; inset-block-end: calc(var(--portrait) * 0.65 - var(--item-width) * 0.456); }
+
+/* Wide enough for the longest sentence to take one line. */
+@media (min-width: 26rem) { .c-hero { --words: calc(var(--greeting) * 4.86 + 2.5rem); } }
 
 /* Wide enough for the longest sentence to fit left of the head. One --unit is a
    pixel of the 1440 by 810 design. */
@@ -59,7 +78,7 @@
     --margin: 2.5rem;
     --top: calc(var(--unit) * 39);
     --unit: clamp(0.65px, min(100cqw / 1400, 100svh / 810), 1.6px);
-    --greeting: calc(var(--unit) * 75);
+    --greeting: round(var(--unit) * 75, 1.66667px);
     --portrait: calc(var(--unit) * 839);
     --item-width: calc(var(--unit) * 295);
   }
