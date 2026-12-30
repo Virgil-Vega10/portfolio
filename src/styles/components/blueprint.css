@@ -3,9 +3,9 @@
 .c-blueprint__drawing { display: block; width: calc(var(--letters) * 0.6em); height: auto; overflow: visible; }
 .c-blueprint__guide,
 .c-blueprint__shape,
-.c-blueprint__outline { fill: none; stroke: var(--color-accent); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0; }
-.c-blueprint__outline { stroke: var(--color-text); }
-.c-blueprint__fill { fill: var(--color-text); }
+.c-blueprint__outline { fill: none; stroke: var(--color-pencil-light); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0; }
+.c-blueprint__outline { stroke: var(--color-pencil-dark); opacity: 1; }
+.c-blueprint__fill { fill: var(--color-pencil); }
 
 .is-waiting .c-blueprint { visibility: hidden; }
 .is-playing .c-blueprint :is(.c-blueprint__guide, .c-blueprint__shape, .c-blueprint__outline) { stroke-dasharray: 1; }
@@ -19,7 +19,7 @@
 }
 .is-playing .c-blueprint__outline {
   --opacity: 1;
-  animation: draw-line 0.8s calc(var(--start-greeting) + 0.65s + var(--i) * 0.045s) ease-in-out both, fade-away 0.3s calc(var(--start-greeting) + 1.9s + var(--i) * 0.045s) forwards;
+  animation: draw-line 0.8s calc(var(--start-greeting) + 0.65s + var(--i) * 0.045s) ease-in-out both;
 }
 .is-playing .c-blueprint__fill { animation: 0.6s calc(var(--start-greeting) + 1.3s + var(--i) * 0.045s) ease-in-out both; }
 .is-playing .c-blueprint__fill--circle { animation-name: fill-circle; }

@@ -7,6 +7,11 @@
   --color-grey-700: #565656;
   --color-blue-700: #0d00bc;
 
+  /* Sampled from the pencil portrait: its lines, its shading and its guide marks. */
+  --color-pencil-dark: #1f2229;
+  --color-pencil: #43464d;
+  --color-pencil-light: #76797f;
+
   --color-text: var(--color-midnight-950);
   --color-text-muted: var(--color-grey-700);
   --color-surface: var(--color-ice-50);

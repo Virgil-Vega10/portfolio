@@ -45,8 +45,8 @@ const FILLS = ['circle', 'rise', 'slant'];
     {letters.map(({ d, shapes, x, y, i }) => (
       <g transform={`translate(${x} ${y})`} style={`--i: ${i}`}>
         {shapes.map(construction).filter(Boolean).map((shape) => <path class="c-blueprint__shape" pathLength="1" d={shape} />)}
-        <path class="c-blueprint__outline" pathLength="1" d={d} />
         <path class={`c-blueprint__fill c-blueprint__fill--${FILLS[i % FILLS.length]}`} d={d} />
+        <path class="c-blueprint__outline" pathLength="1" d={d} />
       </g>
     ))}
   </svg>
