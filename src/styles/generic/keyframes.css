@@ -7,5 +7,5 @@
 @keyframes fill-circle { from { clip-path: circle(0%); } to { clip-path: circle(100%); } }
 @keyframes fill-rise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes fill-slant { from { clip-path: polygon(0 0, 0 0, 0 0); } to { clip-path: polygon(0 0, 200% 0, 0 200%); } }
-/* Half the track, because its second half repeats the first. */
-@keyframes scroll-half { to { transform: translateX(-50%); } }
+/* Set --loop to the distance after which the row repeats. */
+@keyframes scroll-loop { to { transform: translateX(var(--loop)); } }

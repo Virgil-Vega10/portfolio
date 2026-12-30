@@ -1,11 +1,33 @@
-/* Set --item-width on the parent. */
-.c-marquee__track { display: flex; width: max-content; animation: scroll-half calc(var(--items) * 8s) linear infinite; }
-.c-marquee__track:hover, .c-marquee__track:focus-within { animation-play-state: paused; }
+/* Set --item-width on the parent. The items move one by one, not as a strip, so that
+   a single one can come to the front, past the portrait. For the same reason,
+   nothing between them and the hero may create a stacking context. */
+.c-marquee {
+  --gap: calc(var(--item-width) * 0.0712);
+  --grown-scale: 1.7;
+  --grow: 0.5s;
+  --to-front: 0.2s; /* how far into growing it passes in front of the portrait */
+}
+.c-marquee__track { display: flex; width: max-content; }
 .c-marquee__list { display: flex; padding: 0; list-style: none; }
-.c-marquee__item { flex: none; width: var(--item-width); aspect-ratio: 295 / 269; margin-inline-end: calc(var(--item-width) * 0.0712); }
+.c-marquee__item {
+  --loop: calc(var(--items) * -1 * (var(--item-width) + var(--gap)));
+  position: relative;
+  z-index: 0;
+  flex: none;
+  width: var(--item-width);
+  aspect-ratio: 295 / 269;
+  margin-inline-end: var(--gap);
+  animation: scroll-loop calc(var(--items) * 8s) linear infinite;
+  transition: z-index 0s var(--to-front);
+}
+.c-marquee__track:is(:hover, :focus-within) .c-marquee__item { animation-play-state: paused; }
+.c-marquee__item:is(:hover, :focus-within) { z-index: 2; }
+/* The item stays put as its polaroid grows, so the polaroid can't slip out from under the mouse. */
+.c-marquee__item:is(:hover, :focus-within) .c-polaroid { transform: translateX(var(--shift, 0px)) scale(var(--grown-scale)); }
+.c-marquee .c-polaroid { transform-origin: 50% 85%; transition: transform var(--grow) cubic-bezier(0.3, 0, 0.2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-marquee { overflow-x: auto; }
-  .c-marquee__track { animation: none; }
+  .c-marquee { --grown-scale: 1; overflow-x: auto; }
+  .c-marquee__item { animation: none; }
   .c-marquee__list[aria-hidden] { display: none; }
 }

@@ -18,21 +18,24 @@
   pointer-events: auto;
 }
 
-/* A round piece of paper with the pencil sketch on it, lined up with the photo. */
+/* The pencil sketch on paper, lined up with the photo and melting into it all around.
+   The second mask keeps it on the person, off the polaroids beside them. */
 .c-portrait__lens {
-  --radius: 17cqw;
-  --border: 2px;
+  --radius: 24cqw;
+  --x: 60cqw; /* its middle, until the mouse moves it: half of the face */
+  --y: 29cqw;
+  --align: calc(var(--radius) - var(--x)) calc(var(--radius) - var(--y)) / 100cqw auto no-repeat;
   position: absolute;
   z-index: 1;
-  inset-block-start: calc(var(--y, 0px) - var(--radius));
-  inset-inline-start: calc(var(--x, 0px) - var(--radius));
+  inset-block-start: calc(var(--y) - var(--radius));
+  inset-inline-start: calc(var(--x) - var(--radius));
   width: calc(var(--radius) * 2);
   height: calc(var(--radius) * 2);
-  border: var(--border) solid var(--color-accent);
-  border-radius: 50%;
-  background: var(--sketch) calc(var(--radius) - var(--x, 0px) - var(--border)) calc(var(--radius) - var(--y, 0px) - var(--border)) / 100cqw auto no-repeat var(--color-surface);
-  opacity: 0;
-  scale: 0.6;
-  transition: opacity 0.2s, scale 0.25s ease-out;
+  background: var(--sketch) var(--align) var(--color-surface);
+  mask: radial-gradient(closest-side, black 30%, rgb(0 0 0 / 0.75) 50%, rgb(0 0 0 / 0.25) 75%, transparent), var(--photo) var(--align);
+  mask-composite: intersect;
 }
-.c-portrait__lens.is-visible { opacity: 1; scale: 1; }
+/* It arrives as part of the photo. */
+.is-playing .c-portrait__lens { animation: fade-in 0.8s var(--start-photo) ease-in-out both; }
+/* Without a mouse it could never move, so only the photo shows. */
+@media not ((hover: hover) and (pointer: fine)) { .c-portrait__lens { display: none; } }

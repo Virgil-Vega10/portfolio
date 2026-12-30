@@ -1,15 +1,15 @@
-/** Shows the pencil sketch in a circle that follows the mouse over the person. */
-export function enableSketchLens(portrait: HTMLElement) {
-  const lens = portrait.querySelector<HTMLElement>('.js-portrait-lens');
-  if (!lens) return;
+/** Moves the circle of pencil sketch along with the mouse, anywhere in the given area. */
+export function enableSketchLens(area: HTMLElement) {
+  const portrait = area.querySelector<HTMLElement>('.js-portrait');
+  const lens = area.querySelector<HTMLElement>('.js-portrait-lens');
+  if (!portrait || !lens) return;
 
-  // Only the person's outline catches the mouse. See portrait.css.
-  portrait.addEventListener('pointermove', (event) => {
+  // It only shows on the person, so it slides off them when the mouse does.
+  area.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     const box = portrait.getBoundingClientRect();
-    lens.style.setProperty('--x', `${event.clientX - box.left}px`);
-    lens.style.setProperty('--y', `${event.clientY - box.top}px`);
-    lens.classList.add('is-visible');
+    // As a share of the portrait's width, so it stays in place when that changes.
+    lens.style.setProperty('--x', `${((event.clientX - box.left) / box.width) * 100}cqw`);
+    lens.style.setProperty('--y', `${((event.clientY - box.top) / box.width) * 100}cqw`);
   });
-  portrait.addEventListener('pointerleave', () => lens.classList.remove('is-visible'));
 }

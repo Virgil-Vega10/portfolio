@@ -7,12 +7,12 @@ const files = import.meta.glob<Site>('../content/sites/*.json', { eager: true, i
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sites = Object.values(files).filter((site) => site.image);
 ---
-<div class="c-marquee" role="region" aria-label="Websites I've worked on">
+<div class="c-marquee js-marquee" role="region" aria-label="Websites I've worked on">
   <div class="c-marquee__track" style={`--items: ${sites.length}`}>
     {[false, true].map((isCopy) => (
       <ul class="c-marquee__list" role="list" aria-hidden={isCopy ? 'true' : undefined}>
         {sites.map(({ name, url, image }) => (
-          <li class="c-marquee__item">
+          <li class="c-marquee__item js-marquee-item">
             <a class="c-polaroid" href={url} target="_blank" rel="noopener" tabindex={isCopy ? -1 : undefined}>
               <img class="c-polaroid__picture" src={base + image} alt="" width="640" height="480" loading="lazy" decoding="async" draggable="false">
               <span class="c-polaroid__name">{name}</span>
@@ -23,3 +23,22 @@ const sites = Object.values(files).filter((site) => site.image);
     ))}
   </div>
 </div>
+<script>
+  // Moves a polaroid that would grow past the edge of the screen back inside it.
+  const EDGE = 20;
+
+  document.querySelectorAll<HTMLElement>('.js-marquee').forEach((marquee) => {
+    const keepInside = (event: Event) => {
+      const item = event.currentTarget as HTMLElement;
+      const { left, width } = item.getBoundingClientRect();
+      const half = (width * parseFloat(getComputedStyle(marquee).getPropertyValue('--grown-scale'))) / 2;
+      const middle = left + width / 2;
+      const inside = Math.max(EDGE + half, Math.min(document.documentElement.clientWidth - EDGE - half, middle));
+      item.style.setProperty('--shift', `${inside - middle}px`);
+    };
+    marquee.querySelectorAll<HTMLElement>('.js-marquee-item').forEach((item) => {
+      item.addEventListener('pointerenter', keepInside);
+      item.addEventListener('focusin', keepInside);
+    });
+  });
+</script>

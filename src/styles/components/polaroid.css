@@ -7,9 +7,6 @@
   color: var(--color-text);
   text-decoration: none;
   box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
-  transform-origin: bottom;
-  transition: transform 0.3s ease-out;
 }
-.c-polaroid:hover, .c-polaroid:focus-visible { position: relative; z-index: 1; transform: scale(1.2); }
 .c-polaroid__picture { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 .c-polaroid__name { display: block; overflow: hidden; margin-block: auto; padding-block: 0.6rem; font-family: var(--font-code); font-size: 0.875rem; line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap; }

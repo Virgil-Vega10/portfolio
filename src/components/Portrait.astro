@@ -15,5 +15,5 @@ const { alt } = Astro.props;
   <img class="c-portrait__photo js-portrait-photo" src={photo.src} alt={alt} width={photo.width} height={photo.height} fetchpriority="high">
   <canvas class="c-portrait__drawing js-portrait-drawing" width={photo.width} height={photo.height} aria-hidden="true"
     data-pencil={pencil.src} data-color={color.src} data-timing={timing.src}></canvas>
-  <span class="c-portrait__lens js-portrait-lens" style={`--sketch: url("${pencil.src}")`} aria-hidden="true"></span>
+  <span class="c-portrait__lens js-portrait-lens" style={`--sketch: url("${pencil.src}"); --photo: url("${photo.src}")`} aria-hidden="true"></span>
 </div>

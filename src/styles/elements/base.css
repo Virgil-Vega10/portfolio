@@ -1,11 +1,5 @@
 body {
-  /* Graph paper: a line per square, and a stronger one every five. */
-  background:
-    linear-gradient(var(--color-grid-strong) 1px, transparent 1px) 0 0 / calc(var(--size-grid) * 5) calc(var(--size-grid) * 5),
-    linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px) 0 0 / calc(var(--size-grid) * 5) calc(var(--size-grid) * 5),
-    linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / var(--size-grid) var(--size-grid),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / var(--size-grid) var(--size-grid),
-    var(--color-surface);
+  background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--font-size-m);

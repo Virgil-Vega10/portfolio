@@ -7,8 +7,8 @@ import font from '../assets/red-hat-mono-outlines.json';
 interface Props {
   text: string;
 }
-const LINE_HEIGHT = 1320;
-const BASELINE = 960; // from the top of a line
+const LINE_HEIGHT = 1200; // two letter widths, so both lines sit on the hero's graph paper
+const BASELINE = 960; // from the top of a line: hero.css uses it too
 
 const text = Astro.props.text.trim();
 const middle = (text.length - 1) / 2;

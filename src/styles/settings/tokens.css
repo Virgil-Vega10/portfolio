@@ -11,7 +11,6 @@
   --color-text-muted: var(--color-grey-700);
   --color-surface: var(--color-ice-50);
   --color-grid: rgb(13 0 188 / 0.08);
-  --color-grid-strong: rgb(13 0 188 / 0.13);
   /* Too dark to read as text on black: use it there as a background only. */
   --color-accent: var(--color-blue-700);
   --color-on-accent: var(--color-white);
@@ -30,8 +29,6 @@
   --space-m: 1.25rem;
   --space-l: 2.5rem;
   --space-xl: clamp(4rem, 2.5rem + 6vw, 8rem);
-
-  --size-grid: 1.25rem;
 
   --radius-m: 0.5rem;
   --width-page: 72rem;

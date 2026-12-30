@@ -2,7 +2,9 @@
    the marquee behind it. On larger screens the portrait is as tall as the hero, and
    the words sit to the left of the head, which spans 31% to 69% of the portrait. */
 .c-hero {
-  --greeting: min(75px, (100cqw - 2.5rem) / 6.6); /* font size: 11 letters fit the width */
+  --greeting: min(75px, (100cqw - 2 * var(--margin)) / 6.6); /* font size: 11 letters fit the width */
+  --margin: 1.25rem;
+  --top: 1.5rem;
   --words: calc(var(--greeting) * 2.64 + 11rem); /* height of everything above the portrait */
   --portrait: min(115cqw, max(18rem, 100svh - var(--words)) * 1.036);
   --item-width: 11rem;
@@ -27,8 +29,22 @@
   flex-direction: column;
   min-height: 100svh;
 }
-.c-hero__title { position: relative; z-index: 1; padding: 1.5rem 1.25rem 0; font-size: var(--greeting); line-height: 1; letter-spacing: 0; }
-.c-hero__words { position: relative; z-index: 1; align-self: flex-start; padding: 1.375rem 1.25rem 0; line-height: 1.375rem; }
+/* Graph paper that lines up with the greeting: a square is two letters wide, and
+   both lines of letters stand on a line. */
+.c-hero__stage::before {
+  --square: calc(var(--greeting) * 1.2);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-position: var(--margin) calc(var(--top) + var(--greeting) * 0.96);
+  background-size: var(--square) var(--square);
+}
+.c-hero__title { position: relative; z-index: 1; padding: var(--top) var(--margin) 0; font-size: var(--greeting); line-height: 1; letter-spacing: 0; }
+.c-hero__words { position: relative; z-index: 1; align-self: flex-start; padding: calc(var(--greeting) * 0.24 + 1.375rem) var(--margin) 0; line-height: 1.375rem; }
 .c-hero__aside { margin-block-start: 0.5rem; color: var(--color-text-muted); text-wrap: balance; }
 .c-hero__link { display: inline-block; margin-block-start: 1.375rem; text-decoration: none; }
 .c-hero__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -39,14 +55,14 @@
    pixel of the 1440 by 810 design. */
 @media (min-width: 66rem) {
   .c-hero {
+    --margin: 2.5rem;
+    --top: calc(var(--unit) * 39);
     --unit: clamp(0.65px, min(100cqw / 1400, 100svh / 810), 1.6px);
     --greeting: calc(var(--unit) * 75);
     --portrait: calc(var(--unit) * 839);
     --item-width: calc(var(--unit) * 295);
   }
   .c-hero__stage { min-height: max(100svh, var(--unit) * 810); }
-  .c-hero__title { padding: calc(var(--unit) * 39) 2.5rem 0; }
-  .c-hero__words { padding-inline: 2.5rem; }
   .c-hero__portrait { position: absolute; inset-block-end: 0; inset-inline-start: 50%; margin: 0; translate: -50%; }
   .c-hero__marquee { inset-block-end: calc(var(--unit) * 90); }
 }
@@ -55,7 +71,7 @@
 .c-hero.is-playing .c-hero__tagline { animation: rise-in 0.5s var(--start-tagline) ease-out both; }
 .c-hero.is-playing .c-hero__aside { animation: fade-in 0.8s var(--start-aside) ease-out both; }
 .c-hero.is-playing .c-hero__link { animation: fade-in 0.8s var(--start-link) ease-out both; }
-.c-hero.is-playing .c-hero__marquee { animation: fade-in 0.8s var(--start-marquee) ease-out both; }
+.c-hero.is-playing .c-hero__marquee { animation: fade-in 0.8s var(--start-marquee) ease-out backwards; }
 
 /* No drawing to wait for, so bring the portrait forward. */
 .c-hero.has-no-drawing { --start-photo: 0.4s; --start-tagline: 2.8s; --start-aside: 3.2s; --start-link: 3.6s; --start-marquee: 1.2s; }

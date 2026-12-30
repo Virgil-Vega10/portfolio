@@ -36,11 +36,8 @@ const { greeting, tagline, aside, link } = Astro.props;
   const hero = document.querySelector<HTMLElement>('.js-hero.is-waiting');
   const canvas = hero?.querySelector<HTMLCanvasElement>('.js-portrait-drawing');
   const photo = hero?.querySelector<HTMLImageElement>('.js-portrait-photo');
-  const portrait = document.querySelector<HTMLElement>('.js-portrait');
+  document.querySelectorAll<HTMLElement>('.js-hero').forEach(enableSketchLens);
   if (hero && canvas && photo) {
-    // The sketch would spoil the drawing, so the lens waits for the photo.
-    photo.addEventListener('animationend', () => portrait && enableSketchLens(portrait), { once: true });
-
     // Start once everything has loaded, so no part of the drawing is missed. On
     // a very slow connection, give up on the drawing and show the photo.
     const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000));
@@ -62,7 +59,5 @@ const { greeting, tagline, aside, link } = Astro.props;
       });
       hero.classList.replace('is-waiting', 'is-playing');
     });
-  } else if (portrait) {
-    enableSketchLens(portrait);
   }
 </script>
