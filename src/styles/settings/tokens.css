@@ -16,13 +16,10 @@
   --color-on-dark-muted: var(--color-grey-300);
 
   --font-body: "Figtree Variable", system-ui, sans-serif;
-  /* Short accents only; hard to read in longer text. */
-  --font-script: "Cedarville Cursive", cursive;
-  --font-code: "VT323", ui-monospace, monospace;
+  --font-code: "Red Hat Mono", ui-monospace, monospace;
 
   --font-size-m: 1.125rem;
-  /* VT323 runs small, so code is set larger than body text. */
-  --font-size-code: 1.5rem;
+  --font-size-code: 1rem;
   --font-size-xl: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
 
   --space-s: 0.75rem;

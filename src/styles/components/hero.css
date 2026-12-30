@@ -6,14 +6,14 @@
 .c-hero {
   --space-top: clamp(2.5rem, 8svh, 5rem);
   /* The height left for the portrait, minus the greeting, with some air around it. */
-  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 48cqw) * 0.9);
+  --portrait-room: calc((100svh - var(--space-top) - var(--space-m) - 38cqw) * 0.9);
   --words: 8.85rem; /* width of the wrapped words: update it if they change */
   /* Small enough to leave at least 1.25rem for each of the three spaces. */
   --portrait: clamp(14rem, var(--portrait-room), min(115cqw, (100cqw - var(--words) - 3.75rem) / 0.38));
   /* From the left of the head to the end of the words: all but two of the spaces. */
   --greeting: calc((100cqw + 2 * (var(--portrait) * 0.38 + var(--words))) / 3);
   --start-greeting: 0.1s;
-  --pen-pace: 0.6; /* 1 writes the greeting at a natural speed, about 4.4 seconds */
+  --typing-pace: 0.11s; /* for each letter */
   --start-pencil: 0.2s;
   --length-pencil: 1.1s;
   --start-color: 1.3s;
@@ -33,7 +33,7 @@
   min-height: calc(100svh - var(--space-top));
 }
 /* Behind the polaroids, which are at -1. The portrait and the words are in front of them. */
-.c-hero__title { position: relative; z-index: -2; width: var(--greeting); margin: auto; font-size: calc(var(--greeting) * 0.1); }
+.c-hero__title { position: relative; z-index: -2; width: var(--greeting); margin: auto; --typing-width: var(--greeting); }
 .c-hero__figure { position: relative; display: flex; justify-content: space-evenly; padding-block-start: var(--space-m); }
 .c-hero__portrait { flex: none; width: var(--portrait); margin-inline: calc(var(--portrait) * -0.31); }
 /* The eyes are 28.2% of the portrait's width down. The words are centered on them. */

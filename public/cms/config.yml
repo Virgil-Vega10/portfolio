@@ -19,7 +19,7 @@ collections:
         fields:
           - { name: title, label: Browser tab title, widget: string }
           - name: greeting
-            label: Handwritten greeting
+            label: Greeting
             widget: string
             hint: Only "Hi there, I'm Virgil." is drawn stroke by stroke. Other text wipes in from the left.
           - { name: tagline, label: Tagline, widget: string }
@@ -47,7 +47,7 @@ collections:
     view_groups:
       - { label: Kind, field: kind }
     fields:
-      - { name: name, label: Name, widget: string, hint: Handwritten on the polaroid. }
+      - { name: name, label: Name, widget: string, hint: Written on the polaroid. }
       - { name: url, label: Link, widget: string, pattern: ['^https?://', 'Start with https://'] }
       - name: kind
         label: Kind

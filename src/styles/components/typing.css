@@ -1,0 +1,36 @@
+/* Fills --typing-width. Every character of the font is 0.6em wide. */
+.c-typing {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-code);
+  font-size: calc(var(--typing-width) / (var(--longest-line) * 0.6));
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.15;
+  white-space: pre;
+}
+.c-typing__line { display: block; }
+.c-typing__letter { position: relative; }
+
+@media (min-width: 35rem) {
+  .c-typing { font-size: calc(var(--typing-width) / (var(--length) * 0.6)); }
+  .c-typing__line { display: inline; }
+}
+
+/* The cursor sits where each letter is about to appear, then blinks after the last one. */
+.is-playing .c-typing__letter::before,
+.is-playing .c-typing__line:last-child .c-typing__letter:last-child::after {
+  content: '';
+  position: absolute;
+  inset-block: 14% 12%;
+  inset-inline-start: 0;
+  width: 0.54em;
+  background: var(--color-accent);
+  opacity: 0;
+}
+.is-playing .c-typing__line:last-child .c-typing__letter:last-child::after { inset-inline-start: 0.66em; width: 0.36em; }
+
+.is-waiting .c-typing { visibility: hidden; }
+.is-playing .c-typing__letter { --typed: calc(var(--start-greeting) + var(--i) * var(--typing-pace)); animation: type-letter 1ms calc(var(--typed) + var(--typing-pace)) both; }
+.is-playing .c-typing__letter::before { animation: show-cursor var(--typing-pace) var(--typed); }
+.is-playing .c-typing__line:last-child .c-typing__letter:last-child::after { animation: blink 0.8s calc(var(--typed) + var(--typing-pace)) steps(1) 4; }

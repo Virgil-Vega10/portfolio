@@ -1,0 +1,24 @@
+---
+// Types a phrase out in the mono font, letter by letter, behind a block cursor.
+// On phones it takes two lines, split at the space nearest its middle.
+interface Props {
+  text: string;
+}
+const text = Astro.props.text.trim();
+const middle = (text.length - 1) / 2;
+const spaces = [...text].flatMap((letter, i) => (letter === ' ' ? [i] : []));
+const split = spaces.length
+  ? spaces.reduce((best, next) => (Math.abs(next - middle) < Math.abs(best - middle) ? next : best))
+  : text.length;
+const lines = [
+  { start: 0, letters: [...text.slice(0, split + 1)] },
+  { start: split + 1, letters: [...text.slice(split + 1)] },
+].filter((line) => line.letters.length);
+const longest = Math.max(...lines.map((line) => line.letters.join('').trimEnd().length));
+---
+<span class="c-typing" style={`--length: ${text.length}; --longest-line: ${longest}`}>
+  <span class="u-visually-hidden">{text}</span>
+  {lines.map(({ start, letters }) => (
+    <span class="c-typing__line" aria-hidden="true">{letters.map((letter, i) => <span class="c-typing__letter" style={`--i: ${start + i}`}>{letter}</span>)}</span>
+  ))}
+</span>

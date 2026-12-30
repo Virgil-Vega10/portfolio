@@ -17,7 +17,7 @@ export default defineConfig({
         ui: { allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'title', label: 'Browser tab title', required: true },
-          { type: 'string', name: 'greeting', label: 'Handwritten greeting', required: true },
+          { type: 'string', name: 'greeting', label: 'Greeting', required: true },
           { type: 'string', name: 'tagline', label: 'Tagline', required: true },
           { type: 'string', name: 'aside', label: 'Faded line under it' },
           {

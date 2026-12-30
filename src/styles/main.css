@@ -3,15 +3,14 @@
 
 @import url("./settings/tokens.css") layer(settings);
 @import url("@fontsource-variable/figtree/index.css") layer(generic);
-@import url("@fontsource/cedarville-cursive/latin.css") layer(generic);
-@import url("@fontsource/vt323/latin.css") layer(generic);
+@import url("@fontsource/red-hat-mono/latin-500.css") layer(generic);
 @import url("./generic/reset.css") layer(generic);
 @import url("./generic/keyframes.css") layer(generic);
 @import url("./elements/base.css") layer(elements);
 @import url("./objects/container.css") layer(objects);
 @import url("./components/dark-section.css") layer(components);
-@import url("./components/handwriting.css") layer(components);
 @import url("./components/hero.css") layer(components);
 @import url("./components/polaroid.css") layer(components);
 @import url("./components/portrait.css") layer(components);
+@import url("./components/typing.css") layer(components);
 @import url("./utilities/visually-hidden.css") layer(utilities);
