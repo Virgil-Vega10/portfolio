@@ -49,7 +49,8 @@
 .c-hero__link { display: inline-block; margin-block-start: 1.375rem; text-decoration: none; }
 .c-hero__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .c-hero__portrait { position: relative; z-index: 1; align-self: center; flex: none; width: var(--portrait); margin-block-start: auto; margin-inline: -50%; pointer-events: none; }
-.c-hero__marquee { position: absolute; inset-inline: 0; inset-block-end: calc(var(--portrait) * 0.1); }
+/* Centered on the head, which is 65% of the portrait's width above the bottom. */
+.c-hero__marquee { position: absolute; inset-inline: 0; inset-block-end: calc(var(--portrait) * 0.65 - var(--item-width) * 0.456); }
 
 /* Wide enough for the longest sentence to fit left of the head. One --unit is a
    pixel of the 1440 by 810 design. */
