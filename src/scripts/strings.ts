@@ -21,8 +21,10 @@ const SAG = 14; // px, how far a full string is pulled down by its polaroids
 const SWING = 5; // rad/s, how fast a polaroid swings
 const SWING_DAMPING = 1.5;
 const DRAG = 0.4; // how much a polaroid lags when its peg moves
-const TUG = 26; // px the string moves towards the mouse
-const TUG_ANGLE = 0.2; // rad the polaroid leans towards it
+const TUG = 32; // px the string moves towards the mouse
+const TUG_ANGLE = 0.24; // rad the polaroid leans towards it
+const TURN = [0.6, 0.45]; // rad it turns to face the mouse: sideways, and up or down
+const TURN_SPEED = 7; // per second, how quickly
 const TUG_REACH = 420; // px
 const SLIDE = 1.5; // seconds a polaroid takes to its place
 const STAGGER = 0.16;
@@ -34,6 +36,7 @@ interface Item {
   x: number; lastX: number; velocity: number;
   px: number; py: number; // where its peg is
   angle: number; spin: number; rest: number;
+  yaw: number; pitch: number; // facing sideways, and up or down
 }
 interface Line {
   path: SVGPathElement;
@@ -147,7 +150,7 @@ export function enableStrings(root: HTMLElement): void {
           const from = isFromRight ? width + itemWidth : -itemWidth;
           // The one that has the farthest to go leaves first.
           const delay = (isFromRight ? place : amount - 1 - place) * STAGGER;
-          return { element, target, from, delay, x: from, lastX: from, velocity: 0, px: 0, py: 0, angle: 0, spin: 0, rest: (((used + place) * 37) % 9 - 4) * 0.007 };
+          return { element, target, from, delay, x: from, lastX: from, velocity: 0, px: 0, py: 0, angle: 0, spin: 0, yaw: 0, pitch: 0, rest: (((used + place) * 37) % 9 - 4) * 0.007 };
         }),
         time: -1,
       };
@@ -180,16 +183,21 @@ export function enableStrings(root: HTMLElement): void {
       push(vy, line, item.x, weight * STEP);
 
       let lean = item.rest;
+      let [yaw, pitch] = [0, 0];
       if (item === tugged && mouse) {
         const [x, y] = [mouse.x - item.px, mouse.y - item.py - itemHeight / 2];
         const distance = Math.hypot(x, y) || 1;
-        const pull = Math.min(1, distance / 60) * Math.max(0, 1 - distance / TUG_REACH);
+        const pull = Math.min(1, distance / 60) * clamp((1 - distance / TUG_REACH) * 2, 0, 1);
         const force = (TUG * 4 * SPEED ** 2 * STEP) / (width * line.step);
         push(vx, line, item.x, (force * pull * x) / distance);
         push(vy, line, item.x, (force * pull * y) / distance);
         lean += (TUG_ANGLE * pull * x) / distance;
+        yaw = (TURN[0] * pull * x) / distance;
+        pitch = (-TURN[1] * pull * y) / distance;
       }
       if (item === held) lean = 0;
+      item.yaw += (yaw - item.yaw) * TURN_SPEED * STEP;
+      item.pitch += (pitch - item.pitch) * TURN_SPEED * STEP;
 
       const x = item.x + read(dx, line, item.x);
       const velocity = (x - item.lastX) / STEP;
@@ -224,7 +232,7 @@ export function enableStrings(root: HTMLElement): void {
     for (const item of line.items) {
       item.px = item.x + read(dx, line, item.x);
       item.py = read(curve, line, item.x) + read(dy, line, item.x);
-      item.element.style.transform = `translate(${item.px.toFixed(2)}px, ${item.py.toFixed(2)}px) rotate(${(-item.angle).toFixed(4)}rad)`;
+      item.element.style.transform = `translate(${item.px.toFixed(2)}px, ${item.py.toFixed(2)}px) perspective(${(itemWidth * 4).toFixed(0)}px) rotate(${(-item.angle).toFixed(4)}rad) rotateX(${item.pitch.toFixed(4)}rad) rotateY(${item.yaw.toFixed(4)}rad)`;
     }
   }
 
@@ -255,7 +263,7 @@ export function enableStrings(root: HTMLElement): void {
       draw(line);
       if (line.time < SLIDE + line.items.length * STAGGER) motion = 99;
       for (const speed of line.vy) motion = Math.max(motion, Math.abs(speed));
-      for (const item of line.items) motion = Math.max(motion, Math.abs(item.spin) * 100);
+      for (const item of line.items) motion = Math.max(motion, Math.abs(item.spin) * 100, item === tugged ? 0 : Math.abs(item.yaw) * 500, item === tugged ? 0 : Math.abs(item.pitch) * 500);
     }
     // Rest once nothing has moved for a while.
     calm = motion < 1.5 ? calm + 1 : 0;
