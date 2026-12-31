@@ -1,39 +1,55 @@
 /* A cream card that slides up over the hero, then stays while the next one covers it. */
 .c-about {
-  --margin: 1.25rem;
+  container-type: inline-size;
+  overflow-x: clip; /* tilted scraps of the collage may reach past a phone's edge */
   position: relative;
   z-index: 1;
   background: var(--color-surface-warm);
 }
+/* The words always span the width, and the letters of the last one spread out to fill it.
+   It may run taller than the screen. */
 .c-about__inner {
+  --width: calc(100cqw - 2.5rem);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-l);
+  justify-content: center;
+  gap: 4rem;
+  width: var(--width);
   min-height: 100svh;
-  padding: min(var(--space-xl), 10svh) var(--margin);
+  margin-inline: auto;
+  padding-block: 6rem;
 }
-.c-about__title { max-width: 12ch; font-family: var(--font-code); font-size: clamp(2.5rem, min(1rem + 7vw, 14svh), 8rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; }
-.c-about__text { max-width: 34ch; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); line-height: 1.4; text-wrap: pretty; }
+.c-about__title { position: relative; font-weight: 400; }
+.c-about__words { display: flex; justify-content: space-between; font-family: var(--font-code); font-size: calc(var(--width) / 14.5); line-height: 1.2; }
+.c-about__last { display: block; margin-block-start: 0.1em; font-family: var(--font-body); font-size: calc(var(--width) / 4.24); line-height: 1; letter-spacing: 0; }
+.c-about__chat { font-size: 0.875rem; }
+.c-about__text { max-width: 23em; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
 
 @media (min-width: 48rem) {
-  .c-about { --margin: 2.5rem; }
-}
-
-/* The words on the left, the chat on the right. */
-@media (min-width: 66rem) {
-  .c-about__inner { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); }
-  .c-about__text { align-self: end; }
-  .c-about__chat { grid-area: 1 / 2 / span 2; align-self: center; }
+  .c-about__inner {
+    --width: min(1100px, 100cqw - 5rem);
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    align-content: center;
+    gap: 8rem calc(var(--width) * 0.057);
+    padding-block: 10rem;
+  }
+  .c-about__title { grid-column: 1 / -1; }
+  /* The window is 30.2em wide, so it keeps its shape. */
+  .c-about__chat { font-size: calc(var(--width) * 0.43 / 30.2); }
+  .c-about__text { align-self: end; padding-block-end: 1.5rem; font-size: clamp(1rem, var(--width) * 0.017, 1.125rem); }
 }
 
 /* On shorter screens the text may not fit, so nothing stays put there. */
 @media (min-height: 36rem) { .c-about { position: sticky; inset-block-start: calc(var(--pin-offset, 0px) - 1px); } } /* -1px hides a sliver of the hero */
 
-/* What is covered drifts up more slowly than the card that covers it. */
+/* What is covered drifts up more slowly than the section that covers it, from the moment
+   that section enters the screen. */
 @media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
-  /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
-  @supports (animation-timeline: scroll()) {
-    .c-about__inner { --scroller: scroll(root); animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: 100svh 200svh; }
+  @supports (timeline-scope: --cover) {
+    :root { timeline-scope: --cover; }
+    .c-about + * { view-timeline-name: --cover; }
+    /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
+    .c-about__inner { --scroller: --cover; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }
   }
 }

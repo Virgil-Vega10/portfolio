@@ -1,0 +1,18 @@
+---
+// A word whose letters keep changing typeface and paper scrap, like a grunge collage,
+// then settle one by one on the plain typeface underneath.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<span class="c-collage js-collage">
+  {[...text].map((letter) => (
+    <span class:list={['c-collage__letter', 'js-collage-letter', { 'c-collage__letter--mark': /\W/.test(letter) }]}>
+      <span class="c-collage__plain">{letter}</span>
+      <span class="c-collage__scrap"><span class="c-collage__paper js-collage-paper">{letter}</span></span>
+    </span>
+  ))}
+</span>
+<script>
+  import { enableCollage } from '../scripts/collage';
+  document.querySelectorAll<HTMLElement>('.js-collage').forEach(enableCollage);
+</script>

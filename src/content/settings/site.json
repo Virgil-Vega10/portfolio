@@ -14,23 +14,27 @@
       "messages": [
         {
           "from": "you",
-          "text": "Can you make my website feel human?"
+          "text": "Can you fix this bug?",
+          "terminal": "grep -n \"bug\" main.js"
         },
         {
           "from": "claude",
-          "text": "Honestly? That part takes a human."
+          "text": "Found it. You were missing a semicolon.",
+          "terminal": "main.js:42: missing ;"
         },
         {
           "from": "you",
-          "text": "Know any?"
+          "text": "Now center the div.",
+          "terminal": "git commit -m \"Fix bug\""
         },
         {
           "from": "claude",
-          "text": "One. Dallas, Texas. 10+ years."
+          "text": "Done. In both directions.",
+          "terminal": "1 file changed"
         }
       ],
-      "command": "ssh virgil@dallas",
-      "reply": "Connected. Hi there, I’m Virgil."
+      "command": "npm run build",
+      "reply": "Build complete. 0 errors."
     }
   },
   "dark": {

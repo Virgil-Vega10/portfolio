@@ -1,16 +1,17 @@
 /* One window that morphs from a chat (--morph: 0) into a terminal (--morph: 1). The
-   letters and bubbles change first (--soft), then the window darkens (--dark). */
+   letters and bubbles change first (--soft), then the window darkens (--dark). All sizes are in em, so the window scales with its font size. */
 @property --morph { syntax: "<number>"; inherits: true; initial-value: 1; }
 
 .c-chat {
-  --length: 8s;
+  --length: 2.8s;
   --morph: 1;
   --soft: clamp(0, var(--morph) / 0.55, 1);
   --dark: clamp(0, (var(--morph) - 0.5) / 0.25, 1);
+  --round: calc(1 - var(--dark)); /* the chat is rounded, the terminal is square */
   --late: clamp(0, (var(--morph) - 0.75) / 0.25, 1);
   --flip: clamp(0, (var(--dark) - 0.45) * 10, 1); /* quick, so the text never matches the grey in between */
-  --ink: color-mix(in oklab, var(--color-on-dark) calc(var(--flip) * 100%), var(--color-text));
-  --ink-soft: color-mix(in oklab, var(--color-on-dark-muted) calc(var(--flip) * 100%), var(--color-text-muted));
+  --ink: color-mix(in oklab, var(--color-terminal-text) calc(var(--flip) * 100%), var(--color-text));
+  --ink-soft: color-mix(in oklab, var(--color-terminal-soft) calc(var(--flip) * 100%), var(--color-text-muted));
   position: relative;
   width: 100%;
 }
@@ -20,37 +21,52 @@
 .c-chat__window {
   display: flex;
   flex-direction: column;
-  height: 25rem;
+  height: 25em;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--color-midnight-950) calc(var(--dark) * 100%), var(--color-chat-line));
-  border-radius: calc(1.25rem - var(--soft) * 0.75rem);
-  background: color-mix(in oklab, var(--color-surface-dark) calc(var(--dark) * 100%), var(--color-chat));
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(5 7 15 / 0.25);
+  position: relative;
+  /* The outline thickens into the monitor's casing. */
+  border: calc(1px + var(--dark) * 1em) solid color-mix(in oklab, var(--color-terminal-case) calc(var(--dark) * 100%), var(--color-chat-line));
+  border-radius: calc(1.25em * var(--round));
+  background: color-mix(in oklab, var(--color-terminal) calc(var(--dark) * 100%), var(--color-chat));
+  box-shadow: 0 1.5em 3em -1.5em rgb(5 7 15 / 0.35);
+  text-shadow: 0 0 0.4em rgb(77 255 136 / calc(var(--late) * 0.4));
   color: var(--ink);
-  font-size: 1rem;
   line-height: 1.5;
 }
-.c-chat__bar { position: relative; flex: none; display: grid; align-items: center; height: 2.75rem; padding-inline: 1.25rem; border-block-end: 1px solid color-mix(in oklab, transparent, var(--ink-soft) 25%); font-size: 0.875rem; }
+/* Scanlines, and the darker edges of curved glass. */
+.c-chat__window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.3) 2px 4px),
+    radial-gradient(ellipse at center, rgb(77 255 136 / 0.07), rgb(0 0 0 / 0.5));
+  box-shadow: inset 0 0 1.5em rgb(0 0 0 / 0.8);
+  opacity: var(--late);
+  pointer-events: none;
+}
+.c-chat__bar { position: relative; flex: none; display: grid; align-items: center; height: 2.75em; padding-inline: 1.25em; border-block-end: 1px solid color-mix(in oklab, transparent, var(--ink-soft) calc(25% * (1 - var(--late)))); font-size: 0.875em; }
 .c-chat__heading { grid-area: 1 / 1; justify-self: center; }
 .c-chat__heading--chat { opacity: calc(1 - var(--dark)); font-weight: 600; }
-.c-chat__heading--terminal { opacity: var(--late); font-family: var(--font-code); }
-.c-chat__dots { grid-area: 1 / 1; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #ff5f57; box-shadow: 1.25rem 0 #febc2e, 2.5rem 0 #28c840; opacity: var(--late); }
+.c-chat__heading--terminal { justify-self: start; opacity: var(--late); color: var(--ink-soft); white-space: pre; }
 
 /* Lets go of the empty space at the end, so the prompt moves up under the last line. */
-.c-chat__messages { flex: calc(1 - var(--late)) 1 auto; display: flex; flex-direction: column; gap: calc(1rem - var(--soft) * 0.5rem); min-height: 0; padding: 1.25rem 1.25rem calc(1.25rem - var(--late) * 1rem); }
+.c-chat__messages { flex: calc(1 - var(--late)) 1 auto; display: flex; flex-direction: column; gap: calc(1em - var(--soft) * 0.5em); min-height: 0; padding: 1.25em 1.25em calc(1.25em - var(--late) * 1em); }
 /* Yours start on the right, in a bubble, and slide to the left edge. */
 .c-chat__message { position: relative; display: flex; width: fit-content; max-width: 100%; }
 .c-chat__message--you {
   inset-inline-start: calc((1 - var(--soft)) * 100%);
   translate: calc((var(--soft) - 1) * 100%);
-  padding: calc((1 - var(--soft)) * 0.5rem) calc((1 - var(--soft)) * 1rem);
-  border-radius: 1.125rem;
+  padding: calc((1 - var(--soft)) * 0.5em) calc((1 - var(--soft)) * 1em);
+  border-radius: 1.125em;
   background: color-mix(in oklab, transparent calc(var(--soft) * 100%), var(--color-chat-bubble));
 }
 .c-chat__message--claude { font-family: var(--font-chat); }
-.c-chat__mark { flex: none; width: calc(var(--soft) * 1.5rem); overflow: hidden; color: var(--ink-soft); font-family: var(--font-code); opacity: var(--soft); }
-.c-chat__letter.is-code, .c-chat:not(.is-chat) .c-chat__message { font-family: var(--font-code); }
-.c-chat__letter.is-code { font-size: 0.9375em; }
+.c-chat__mark { flex: none; width: calc(var(--soft) * 0.8em); overflow: hidden; color: var(--ink-soft); opacity: var(--soft); }
+/* The pixel font is small for its size. */
+.c-chat__letter.is-code,
+.c-chat:not(.is-chat) .c-chat__message,
+.c-chat :is(.c-chat__mark, .c-chat__heading--terminal, .c-chat__prompt, .c-chat__reply) { font-family: var(--font-terminal); font-size: 1.375em; line-height: 1.1; }
 .c-chat__letter.is-hidden { visibility: hidden; }
 
 .c-chat.is-chat .c-chat__message:not(.is-shown) { visibility: hidden; opacity: 0; }
@@ -61,21 +77,21 @@
   position: relative;
   display: grid;
   align-items: center;
-  min-height: calc(3rem - var(--late) * 1.25rem);
-  margin-inline: calc(1.25rem * var(--dark) + 1rem * (1 - var(--dark)));
-  padding-inline: calc((1 - var(--dark)) * 1rem);
+  min-height: calc(3em - var(--late) * 1.25em);
+  margin-inline: calc(1.25em * var(--dark) + 1em * (1 - var(--dark)));
+  padding-inline: calc((1 - var(--dark)) * 1em);
   border: 1px solid color-mix(in oklab, transparent calc(var(--dark) * 100%), var(--color-chat-line));
-  border-radius: 1rem;
+  border-radius: 1em;
 }
 .c-chat__input > * { grid-area: 1 / 1; }
 .c-chat__placeholder { color: var(--ink-soft); opacity: calc(1 - var(--dark)); }
-.c-chat__prompt { font-family: var(--font-code); font-size: 0.9375rem; opacity: var(--late); }
-.c-chat__cursor { display: inline-block; width: 0.6em; height: 1.1em; margin-inline-start: 0.1em; vertical-align: text-bottom; background: currentColor; animation: blink 1.1s steps(1) infinite; }
-.c-chat__send { justify-self: end; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline-end: -0.5rem; border-radius: 0.625rem; background: var(--color-chat-accent); color: var(--color-white); opacity: calc(1 - var(--dark)); scale: calc(1 - var(--dark) * 0.5); }
+.c-chat__prompt { opacity: var(--late); }
+.c-chat__cursor { display: inline-block; width: 0.5em; height: 0.9em; margin-inline-start: 0.1em; vertical-align: text-bottom; background: currentColor; animation: blink 1.1s steps(1) infinite; }
+.c-chat__send { justify-self: end; display: grid; place-items: center; width: 2em; height: 2em; margin-inline-end: -0.5em; border-radius: 0.625em; background: var(--color-chat-accent); color: var(--color-white); opacity: calc(1 - var(--dark)); scale: calc(1 - var(--dark) * 0.5); }
 
-.c-chat__foot { flex: none; display: grid; align-items: center; height: 2.75rem; padding-inline: 1.25rem; }
+.c-chat__foot { flex: none; display: grid; align-items: center; height: 2.75em; padding-inline: 1.25em; }
 .c-chat__foot > * { grid-area: 1 / 1; }
-.c-chat__note { justify-self: center; color: var(--ink-soft); font-size: 0.75rem; opacity: calc(1 - var(--dark)); }
-.c-chat__reply { align-self: start; font-family: var(--font-code); font-size: 0.9375rem; }
+.c-chat__note { justify-self: center; color: var(--ink-soft); font-size: 0.75em; opacity: calc(1 - var(--dark)); }
+.c-chat__reply { align-self: start; }
 .c-chat.is-chat:not(.is-connected) .c-chat__reply { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .c-chat__cursor { animation: none; } }

@@ -52,7 +52,8 @@ collections:
                         options:
                           - { label: You, value: you }
                           - { label: Claude, value: claude }
-                      - { name: text, label: Text, widget: string }
+                      - { name: text, label: Text in the chat, widget: string }
+                      - { name: terminal, label: Text in the terminal, widget: string }
                   - { name: command, label: Command typed in the terminal, widget: string }
                   - { name: reply, label: Reply to the command, widget: string }
           - name: dark

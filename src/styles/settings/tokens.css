@@ -32,6 +32,13 @@
   --color-chat-accent: #c6613f;
   --font-chat: ui-serif, Georgia, serif;
 
+  /* The old terminal it becomes. */
+  --color-terminal: #06140b;
+  --color-terminal-text: #4dff88;
+  --color-terminal-soft: #2fb560;
+  --color-terminal-case: #cdc5b0;
+  --font-terminal: "VT323", var(--font-code);
+
   --font-body: "Figtree Variable", system-ui, sans-serif;
   --font-code: "Red Hat Mono", ui-monospace, monospace;
 

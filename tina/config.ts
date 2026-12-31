@@ -48,7 +48,8 @@ export default defineConfig({
                     list: true,
                     fields: [
                       { type: 'string', name: 'from', label: 'From', options: ['you', 'claude'] },
-                      { type: 'string', name: 'text', label: 'Text' },
+                      { type: 'string', name: 'text', label: 'Text in the chat' },
+                      { type: 'string', name: 'terminal', label: 'Text in the terminal' },
                     ],
                   },
                   { type: 'string', name: 'command', label: 'Command typed in the terminal' },

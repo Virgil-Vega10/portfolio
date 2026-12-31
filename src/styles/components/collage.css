@@ -1,0 +1,52 @@
+.c-collage { display: flex; justify-content: space-between; }
+.c-collage__letter { position: relative; }
+.c-collage__scrap { display: none; }
+/* Punctuation gets a sliver of paper, so it stays clear of its neighbor. */
+.c-collage__letter--mark { --scrap-width: 0.38em; }
+
+.c-collage.is-shuffling .c-collage__letter:not(.is-settled) .c-collage__plain { visibility: hidden; }
+/* The shadow is on the parent, because the torn edge would cut it off. */
+.c-collage.is-shuffling .c-collage__letter:not(.is-settled) .c-collage__scrap {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: block;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0.02em 0.03em rgb(5 7 15 / 0.45));
+}
+.c-collage__paper {
+  --torn-a: polygon(2% 6%, 14% 2%, 27% 7%, 41% 1%, 58% 5%, 73% 0, 88% 6%, 99% 3%, 96% 21%, 100% 38%, 95% 55%, 99% 74%, 94% 97%, 79% 93%, 62% 99%, 47% 94%, 30% 100%, 15% 95%, 1% 98%, 5% 78%, 0 60%, 4% 42%, 1% 24%);
+  --torn-b: polygon(6% 0, 38% 4%, 70% 1%, 97% 8%, 100% 45%, 93% 71%, 97% 100%, 60% 95%, 33% 99%, 0 92%, 4% 66%, 0 31%);
+  --cut: polygon(4% 3%, 98% 0, 94% 96%, 0 100%);
+  display: grid;
+  place-items: center;
+  width: var(--scrap-width, 0.82em);
+  height: 1.02em;
+  rotate: var(--turn, 0deg);
+  translate: 0 var(--nudge, 0);
+  clip-path: var(--torn-a);
+  background: var(--color-white);
+  color: var(--color-midnight-950);
+  line-height: 1;
+}
+/* Newsprint */
+.c-collage__paper--1 { background: repeating-linear-gradient(rgb(5 7 15 / 0.22) 0 0.012em, transparent 0.012em 0.045em), #e9e2cf; font-family: "Abril Fatface", serif; }
+/* Magazine, cut with scissors */
+.c-collage__paper--2 { clip-path: var(--cut); background: #e4311f; color: var(--color-white); font-family: Anton, sans-serif; }
+/* Photocopy */
+.c-collage__paper--3 { clip-path: var(--torn-b); background: radial-gradient(#fff 22%, transparent 25%) 0 0 / 0.05em 0.05em, var(--color-midnight-950); color: var(--color-white); font-family: "Rubik Mono One", sans-serif; font-size: 0.8em; }
+/* Typewriter on kraft paper */
+.c-collage__paper--4 { background: linear-gradient(105deg, transparent 48%, rgb(5 7 15 / 0.14) 50%, transparent 53%), #c9a877; font-family: "Special Elite", monospace; }
+/* Marker on a legal pad */
+.c-collage__paper--5 { clip-path: var(--cut); background: linear-gradient(90deg, transparent 14%, rgb(228 49 31 / 0.6) 14% 16%, transparent 16%), repeating-linear-gradient(transparent 0 0.13em, rgb(13 0 188 / 0.3) 0.13em 0.14em), #fbf0a0; color: var(--color-accent); font-family: "Permanent Marker", cursive; }
+/* Flyer */
+.c-collage__paper--6 { clip-path: var(--torn-b); background: #f7d21e; font-family: UnifrakturCook, serif; font-size: 1.1em; }
+.c-collage__paper--7 { background: var(--color-accent); color: var(--color-white); font-family: "Abril Fatface", serif; }
+/* Striped poster */
+.c-collage__paper--8 { clip-path: var(--torn-b); background: repeating-linear-gradient(-45deg, #ff8a1f 0 0.08em, #ffb35c 0.08em 0.16em); font-family: Anton, sans-serif; }
+/* Halftone */
+.c-collage__paper--9 { background: radial-gradient(rgb(228 49 31 / 0.55) 30%, transparent 34%) 0 0 / 0.07em 0.07em, #fbf4e4; font-family: "Permanent Marker", cursive; }
+/* Graph paper */
+.c-collage__paper--10 { clip-path: var(--cut); background: linear-gradient(rgb(13 0 188 / 0.25) 1px, transparent 1px) 0 0 / 0.09em 0.09em, linear-gradient(90deg, rgb(13 0 188 / 0.25) 1px, transparent 1px) 0 0 / 0.09em 0.09em, var(--color-white); font-family: "Special Elite", monospace; }
+/* Screen */
+.c-collage__paper--11 { background: var(--color-terminal); color: var(--color-terminal-text); font-family: var(--font-terminal); font-size: 1.15em; }
+.c-collage__paper--12 { clip-path: var(--torn-b); background: var(--color-midnight-950); color: var(--color-white); font-family: UnifrakturCook, serif; }

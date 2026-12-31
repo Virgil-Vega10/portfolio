@@ -1,7 +1,7 @@
 ---
 // A chat window that slowly turns into a terminal. It is decoration: screen readers
 // get the conversation as plain text.
-interface Message { from: 'you' | 'claude'; text: string }
+interface Message { from: 'you' | 'claude'; text: string; terminal: string }
 interface Props { messages: Message[]; command: string; reply: string }
 const { messages, command, reply } = Astro.props;
 ---
@@ -12,14 +12,13 @@ const { messages, command, reply } = Astro.props;
   </p>
   <div class="c-chat__window" aria-hidden="true">
     <div class="c-chat__bar">
-      <span class="c-chat__dots"></span>
       <span class="c-chat__heading c-chat__heading--chat">Claude</span>
-      <span class="c-chat__heading c-chat__heading--terminal">claude — terminal</span>
+      <span class="c-chat__heading c-chat__heading--terminal">TTY1  80x24</span>
     </div>
     <div class="c-chat__messages">
-      {messages.map(({ from, text }) => (
+      {messages.map(({ from, text, terminal }) => (
         <p class={`c-chat__message c-chat__message--${from} js-chat-message`}>
-          <span class="c-chat__mark">{from === 'you' ? '>' : '●'}</span><span class="js-chat-text">{text}</span>
+          {from === 'you' && <span class="c-chat__mark">$</span>}<span class="js-chat-text" data-chat={text}>{terminal}</span>
         </p>
       ))}
     </div>

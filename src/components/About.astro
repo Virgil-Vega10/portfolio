@@ -1,22 +1,31 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import ChatTerminal from './ChatTerminal.astro';
+import Collage from './Collage.astro';
 
 interface Props {
   title: string;
   text: string;
-  chat: { messages: { from: string; text: string }[]; command: string; reply: string };
+  chat: { messages: { from: string; text: string; terminal: string }[]; command: string; reply: string };
 }
 const { title, text, chat } = Astro.props;
+// The last word gets a line of its own, much larger.
+const words = title.trim().split(/\s+/);
+const last = words.pop() ?? '';
 ---
 <section class="c-about js-pin-tall">
   <div class="c-about__inner">
-    <h2 class="c-about__title">{title}</h2>
+    <h2 class="c-about__title">
+      <span class="u-visually-hidden">{title}</span>
+      <span class="c-about__words" aria-hidden="true">{words.map((word) => <span>{word}</span>)}</span>
+      <span class="c-about__last" aria-hidden="true"><Collage text={last} /></span>
+    </h2>
     <div class="c-about__chat"><ChatTerminal {...(chat as ComponentProps<typeof ChatTerminal>)} /></div>
     <p class="c-about__text">{text}</p>
   </div>
+  {/* Inside, so the next section is the very next element, as about.css expects. */}
+  <script>
+    import { pinTall } from '../scripts/pin-tall';
+    document.querySelectorAll<HTMLElement>('.js-pin-tall').forEach(pinTall);
+  </script>
 </section>
-<script>
-  import { pinTall } from '../scripts/pin-tall';
-  document.querySelectorAll<HTMLElement>('.js-pin-tall').forEach(pinTall);
-</script>
