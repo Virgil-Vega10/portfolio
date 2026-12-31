@@ -29,7 +29,7 @@ collections:
             widget: object
             fields:
               - { name: label, label: Label, widget: string }
-              - { name: url, label: Goes to, widget: string, hint: "A web address, mailto: plus an email address, or #contact for the black section." }
+              - { name: url, label: Goes to, widget: string, hint: "A web address, mailto: plus an email address, or #contact for the end of the services." }
           - name: about
             label: Cream card
             widget: object
@@ -62,6 +62,61 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Text, widget: text }
+          - name: directory
+            label: Services (phone book)
+            widget: object
+            fields:
+              - name: cover
+                label: Cover
+                widget: object
+                fields:
+                  - { name: title, label: Title, widget: string, hint: "Every word gets its own line. Three short ones fit." }
+                  - { name: text, label: Bottom line, widget: string }
+              - { name: title, label: Title, widget: string }
+              - name: services
+                label: Services
+                label_singular: Service
+                widget: list
+                hint: The first half is on the left page, the rest on the right one.
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: note, label: Note under it, widget: string, required: false }
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Webflow, value: webflow }
+                      - { label: WordPress, value: wordpress }
+                      - { label: Claude, value: claude }
+                      - { label: Chart, value: chart }
+                      - { label: Robot, value: robot }
+                      - { label: Magnifying glass, value: search }
+                      - { label: Signature, value: signature }
+                      - { label: Envelope, value: email }
+                      - { label: HubSpot, value: hubspot }
+                      - { label: Megaphone, value: megaphone }
+                      - { label: Paper plane, value: send }
+                      - { label: Google Analytics, value: analytics }
+                      - { label: Cookie, value: cookie }
+                      - { label: Pen, value: pen }
+                      - { label: Image, value: image }
+                      - { label: Video camera, value: video }
+                      - { label: Share, value: share }
+                      - { label: Shopify, value: shopify }
+                      - { label: Graduation cap, value: training }
+                      - { label: Document, value: document }
+                  - name: look
+                    label: Look
+                    widget: select
+                    default: plain
+                    options:
+                      - { label: Plain listing, value: plain }
+                      - { label: Boxed ad, value: boxed }
+                      - { label: Black ad, value: dark }
+                      - { label: Blue ad, value: blue }
+              - { name: closing, label: Closing text, widget: text }
 
   - name: sites
     label: Websites and blogs

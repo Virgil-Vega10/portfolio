@@ -12,3 +12,6 @@
 @keyframes fill-slant { from { clip-path: polygon(0 0, 0 0, 0 0); } to { clip-path: polygon(0 0, 200% 0, 0 200%); } }
 /* Set --loop to the distance after which the row repeats. */
 @keyframes scroll-loop { to { transform: translateX(var(--loop)); } }
+/* Set --depth to where the page lies in the stack, and --turn to a flipped page. */
+@keyframes turn-page { to { transform: var(--turn) translateZ(var(--depth)); } }
+@keyframes pass-shade { 50% { opacity: 0.35; } }

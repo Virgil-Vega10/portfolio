@@ -21,6 +21,7 @@
 @import url("./components/chat.css") layer(components);
 @import url("./components/collage.css") layer(components);
 @import url("./components/dark-section.css") layer(components);
+@import url("./components/directory.css") layer(components);
 @import url("./components/hero.css") layer(components);
 @import url("./components/marquee.css") layer(components);
 @import url("./components/polaroid.css") layer(components);

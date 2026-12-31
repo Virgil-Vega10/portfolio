@@ -67,6 +67,36 @@ export default defineConfig({
               { type: 'string', name: 'text', label: 'Text', required: true, ui: { component: 'textarea' } },
             ],
           },
+          {
+            type: 'object',
+            name: 'directory',
+            label: 'Services (phone book)',
+            fields: [
+              {
+                type: 'object',
+                name: 'cover',
+                label: 'Cover',
+                fields: [
+                  { type: 'string', name: 'title', label: 'Title', required: true },
+                  { type: 'string', name: 'text', label: 'Bottom line' },
+                ],
+              },
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              {
+                type: 'object',
+                name: 'services',
+                label: 'Services',
+                list: true,
+                fields: [
+                  { type: 'string', name: 'name', label: 'Name', required: true },
+                  { type: 'string', name: 'note', label: 'Note under it' },
+                  { type: 'string', name: 'icon', label: 'Icon', options: ['webflow', 'wordpress', 'claude', 'chart', 'robot', 'search', 'signature', 'email', 'hubspot', 'megaphone', 'send', 'analytics', 'cookie', 'pen', 'image', 'video', 'share', 'shopify', 'training', 'document'] },
+                  { type: 'string', name: 'look', label: 'Look', options: ['plain', 'boxed', 'dark', 'blue'] },
+                ],
+              },
+              { type: 'string', name: 'closing', label: 'Closing text', required: true, ui: { component: 'textarea' } },
+            ],
+          },
         ],
       },
       {

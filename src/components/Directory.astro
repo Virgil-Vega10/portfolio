@@ -1,0 +1,74 @@
+---
+import PromptLink from './PromptLink.astro';
+import icons from '../lib/icons.json'; // from Phosphor (MIT) and Simple Icons (CC0)
+
+interface Service { name: string; note?: string; icon?: string; look?: string }
+interface Props {
+  cover: { title: string; text: string };
+  title: string;
+  services: Service[];
+  closing: string;
+  link?: { label: string; url: string };
+}
+const { cover, title, services, closing, link } = Astro.props;
+const half = Math.ceil(services.length / 2);
+const pages = [services.slice(0, half), services.slice(half)];
+const iconOf = (name?: string) => icons[name as keyof typeof icons];
+const blanks = [1, 2, 3, 4];
+---
+<section class="c-directory">
+  {/* A phone book. The open book is the normal layout; the script closes it first, then flips it open. */}
+  <div class="c-directory__book js-directory" style={`--leaves: ${blanks.length + 2}`}>
+    <div class="c-directory__leaf c-directory__leaf--cover js-directory-cover" style="--leaf: 0" aria-hidden="true">
+      <div class="c-directory__side c-directory__side--front c-directory__cover">
+        <p class="c-directory__cover-title">{cover.title.split(/\s+/).map((word) => <span>{word}</span>)}</p>
+        <svg class="c-directory__phone" viewBox="2 2 20 20"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z" /></svg>
+        <p class="c-directory__cover-text">{cover.text}</p>
+      </div>
+      <div class="c-directory__side c-directory__side--back"></div>
+    </div>
+    {blanks.map((leaf) => (
+      <div class="c-directory__leaf" style={`--leaf: ${leaf}`} aria-hidden="true">
+        <div class="c-directory__side c-directory__side--front c-directory__side--print"></div>
+        <div class="c-directory__side c-directory__side--back c-directory__side--print"></div>
+      </div>
+    ))}
+    {pages.map((list, page) => {
+      const content = (
+        <>
+          {page === 0 && <h2 class="c-directory__title">{title}</h2>}
+          <ul class="c-directory__list" role="list" style={`--rows: ${Math.ceil(list.length / 2)}`}>
+            {list.map(({ name, note, icon, look }) => (
+              <li class:list={['c-directory__entry', look && look !== 'plain' && `c-directory__entry--${look}`]}>
+                {iconOf(icon) && <svg class="c-directory__icon" viewBox={`0 0 ${iconOf(icon).size} ${iconOf(icon).size}`} aria-hidden="true"><path d={iconOf(icon).path} /></svg>}
+                <div>
+                  <h3 class="c-directory__name">{name}</h3>
+                  {note && <p class="c-directory__note">{note}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {page === 1 && (
+            <div class="c-directory__closing" id="contact">
+              <p>{closing}</p>
+              {/* A link to this very spot would do nothing. */}
+              {link?.label && link.url !== '#contact' && <PromptLink {...link} />}
+            </div>
+          )}
+        </>
+      );
+      return page === 0 ? (
+        <div class="c-directory__leaf c-directory__leaf--last js-directory-last" style={`--leaf: ${blanks.length + 1}`}>
+          <div class="c-directory__side c-directory__side--front c-directory__side--print" aria-hidden="true"></div>
+          <div class="c-directory__side c-directory__side--back c-directory__page">{content}</div>
+        </div>
+      ) : (
+        <div class="c-directory__side c-directory__page c-directory__page--right">{content}</div>
+      );
+    })}
+  </div>
+  <script>
+    import { flipOpen } from '../scripts/directory';
+    document.querySelectorAll<HTMLElement>('.js-directory').forEach(flipOpen);
+  </script>
+</section>
