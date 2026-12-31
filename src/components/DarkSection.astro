@@ -1,16 +1,19 @@
 ---
+import PromptLink from './PromptLink.astro';
 import Strings from './Strings.astro';
 
 interface Props {
   title: string;
   text: string;
+  link?: { label: string; url: string };
 }
-const { title, text } = Astro.props;
+const { title, text, link } = Astro.props;
 ---
 <section class="c-dark-section" id="contact">
   <div class="c-dark-section__inner">
     <h2 class="c-dark-section__title js-strings-clear">{title}</h2>
     <p class="c-dark-section__text js-strings-clear">{text}</p>
+    {link?.label && <PromptLink class="c-dark-section__link js-strings-clear" {...link} />}
   </div>
   <Strings />
 </section>

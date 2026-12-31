@@ -1,0 +1,5 @@
+.c-prompt-link { display: inline-block; text-decoration: none; }
+/* Its underline grows from the first letter to the last. */
+.c-prompt-link__label { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.35s ease-out; }
+.c-prompt-link:is(:hover, :focus-visible) .c-prompt-link__label { background-size: 100% 2px; }
+@media (prefers-reduced-motion: reduce) { .c-prompt-link__label { transition: none; } }

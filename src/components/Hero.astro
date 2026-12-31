@@ -1,4 +1,5 @@
 ---
+import PromptLink from './PromptLink.astro';
 import Blueprint from './Blueprint.astro';
 import Marquee from './Marquee.astro';
 import Portrait from './Portrait.astro';
@@ -23,7 +24,7 @@ const { greeting, tagline, aside, link } = Astro.props;
     <div class="c-hero__words">
       <p class="c-hero__tagline">{tagline}</p>
       {aside && <p class="c-hero__aside">{aside}</p>}
-      {link?.label && <a class="c-hero__link" href={link.url}>&gt; <span class="c-hero__link-label">{link.label}</span></a>}
+      {link?.label && <PromptLink class="c-hero__link" {...link} />}
     </div>
     <div class="c-hero__marquee"><Marquee /></div>
     <div class="c-hero__portrait"><Portrait alt="Portrait of Virgil, smiling, in glasses and a navy polo shirt" /></div>

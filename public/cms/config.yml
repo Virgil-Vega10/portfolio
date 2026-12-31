@@ -25,7 +25,7 @@ collections:
           - { name: tagline, label: Tagline, widget: string }
           - { name: aside, label: Faded line under it, widget: string, required: false }
           - name: link
-            label: Link
+            label: Link (top of the page and development room)
             widget: object
             fields:
               - { name: label, label: Label, widget: string }

@@ -66,11 +66,7 @@
   text-shadow: var(--halo), var(--halo), var(--halo), var(--halo);
 }
 .c-hero__aside { margin-block-start: 0.5rem; color: var(--color-text-muted); text-wrap: balance; }
-.c-hero__link { display: inline-block; margin-block-start: 1.375rem; text-decoration: none; }
-/* Its underline grows from the first letter to the last. */
-.c-hero__link-label { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.35s ease-out; }
-.c-hero__link:is(:hover, :focus-visible) .c-hero__link-label { background-size: 100% 2px; }
-@media (prefers-reduced-motion: reduce) { .c-hero__link-label { transition: none; } }
+.c-hero__link { margin-block-start: 1.375rem; }
 .c-hero__portrait { position: relative; z-index: 1; align-self: center; flex: none; width: var(--portrait); margin-block-start: auto; margin-inline: -50%; pointer-events: none; }
 /* Centered on the head, which is 65% of the portrait's width above the bottom. */
 .c-hero__marquee { position: absolute; inset-inline: 0; inset-block-end: calc(var(--portrait) * 0.65 - var(--item-width) * 0.456); }

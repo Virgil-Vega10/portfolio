@@ -1,0 +1,5 @@
+---
+interface Props { label: string; url: string; class?: string }
+const { label, url, class: className } = Astro.props;
+---
+<a class:list={['c-prompt-link', className]} href={url}>&gt; <span class="c-prompt-link__label">{label}</span></a>

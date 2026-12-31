@@ -23,7 +23,7 @@ export default defineConfig({
           {
             type: 'object',
             name: 'link',
-            label: 'Link',
+            label: 'Link (top of the page and development room)',
             fields: [
               { type: 'string', name: 'label', label: 'Label', required: true },
               { type: 'string', name: 'url', label: 'Goes to', required: true },
