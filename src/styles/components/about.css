@@ -42,8 +42,8 @@
   .c-about__last { margin-block-start: 0.14em; padding-inline: calc(var(--width) * 0.0045) calc(var(--width) * 0.01); font-size: calc(var(--width) / 4.66); }
   /* The window is 33.15em wide, so it keeps its shape until the text would get too small. */
   .c-about__chat { font-size: max(0.75rem, var(--width) * 0.4545 / 33.15); }
-  /* In the bottom right corner: level with the window, and ending where the title ends. */
-  .c-about__text { place-self: end; max-width: 23.6em; margin-inline-end: calc(var(--width) * 0.0145); font-size: clamp(1rem, var(--width) * 0.017, 1.125rem); line-height: 1.25; }
+  /* In the bottom right corner: level with the window, and up to the container's edge. */
+  .c-about__text { place-self: end; max-width: 25.6em; font-size: clamp(1rem, var(--width) * 0.017, 1.125rem); line-height: 1.25; }
 }
 
 /* On shorter screens the text may not fit, so nothing stays put there. */
