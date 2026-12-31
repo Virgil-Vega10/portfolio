@@ -21,14 +21,14 @@ const SAG = 14; // px, how far a full string is pulled down by its polaroids
 const SWING = 5; // rad/s, how fast a polaroid swings
 const SWING_DAMPING = 1.5;
 const DRAG = 0.4; // how much a polaroid lags when its peg moves
-const TUG = 32; // px the string moves towards the mouse
-const TUG_ANGLE = 0.24; // rad the polaroid leans towards it
-const TURN = [0.6, 0.45]; // rad it turns to face the mouse: sideways, and up or down
+const TUG = 40; // px the string moves towards the mouse
+const TUG_ANGLE = 0.16; // rad the polaroid leans towards it
+const TURN = [0.16, 0.12]; // rad the side near the mouse comes forward: sideways, and up or down
 const TURN_SPEED = 7; // per second, how quickly
 const TUG_REACH = 420; // px
 const SLIDE = 1.5; // seconds a polaroid takes to its place
 const STAGGER = 0.16;
-const EDGE = 16; // px that a grown polaroid keeps from the edge of the screen
+const EDGE = 28; // px that a grown polaroid keeps from the edge of the screen
 
 interface Item {
   element: HTMLElement;
@@ -36,7 +36,7 @@ interface Item {
   x: number; lastX: number; velocity: number;
   px: number; py: number; // where its peg is
   angle: number; spin: number; rest: number;
-  yaw: number; pitch: number; // facing sideways, and up or down
+  yaw: number; pitch: number; // turned sideways, and up or down
 }
 interface Line {
   path: SVGPathElement;
@@ -80,6 +80,7 @@ export function enableStrings(root: HTMLElement): void {
   let isVisible = false;
   let mouse: { x: number; y: number } | null = null; // from the section's corner
   let held: Item | null = null; // the one that is hovered or focused
+  let heldCenter = { x: 0, y: 0 }; // of the grown polaroid, from its peg
   let tugged: Item | null = null;
 
   /** A value of the string at x, between its two nearest points. */
@@ -185,17 +186,17 @@ export function enableStrings(root: HTMLElement): void {
       let lean = item.rest;
       let [yaw, pitch] = [0, 0];
       if (item === tugged && mouse) {
-        const [x, y] = [mouse.x - item.px, mouse.y - item.py - itemHeight / 2];
+        const center = item === held ? heldCenter : { x: 0, y: itemHeight / 2 };
+        const [x, y] = [mouse.x - item.px - center.x, mouse.y - item.py - center.y];
         const distance = Math.hypot(x, y) || 1;
-        const pull = Math.min(1, distance / 60) * clamp((1 - distance / TUG_REACH) * 2, 0, 1);
+        const pull = Math.min(1, distance / (item === held ? 120 : 60)) * clamp((1 - distance / TUG_REACH) * 2, 0, 1);
         const force = (TUG * 4 * SPEED ** 2 * STEP) / (width * line.step);
         push(vx, line, item.x, (force * pull * x) / distance);
         push(vy, line, item.x, (force * pull * y) / distance);
-        lean += (TUG_ANGLE * pull * x) / distance;
-        yaw = (TURN[0] * pull * x) / distance;
-        pitch = (-TURN[1] * pull * y) / distance;
+        lean += (TUG_ANGLE * (item === held ? 0.5 : 1) * pull * x) / distance; // less when it's large, to stay readable
+        yaw = (-TURN[0] * pull * x) / distance;
+        pitch = (TURN[1] * pull * y) / distance;
       }
-      if (item === held) lean = 0;
       item.yaw += (yaw - item.yaw) * TURN_SPEED * STEP;
       item.pitch += (pitch - item.pitch) * TURN_SPEED * STEP;
 
@@ -237,7 +238,7 @@ export function enableStrings(root: HTMLElement): void {
   }
 
   function findTugged(): void {
-    tugged = null;
+    tugged = held;
     if (!mouse || held) return;
     let nearest = TUG_REACH;
     for (const line of lines) for (const item of line.items) {
@@ -263,7 +264,7 @@ export function enableStrings(root: HTMLElement): void {
       draw(line);
       if (line.time < SLIDE + line.items.length * STAGGER) motion = 99;
       for (const speed of line.vy) motion = Math.max(motion, Math.abs(speed));
-      for (const item of line.items) motion = Math.max(motion, Math.abs(item.spin) * 100, item === tugged ? 0 : Math.abs(item.yaw) * 500, item === tugged ? 0 : Math.abs(item.pitch) * 500);
+      for (const item of line.items) motion = Math.max(motion, Math.abs(item.spin) * 100, item === tugged && mouse ? 0 : Math.max(Math.abs(item.yaw), Math.abs(item.pitch)) * 500);
     }
     // Rest once nothing has moved for a while.
     calm = motion < 1.5 ? calm + 1 : 0;
@@ -289,6 +290,7 @@ export function enableStrings(root: HTMLElement): void {
     const half = (itemWidth * scale) / 2;
     const x = clamp(held.px, EDGE + half, Math.max(EDGE + half, width - EDGE - half)) - held.px;
     const y = Math.min(0, Math.max(EDGE - top, innerHeight - EDGE - itemHeight * scale - top));
+    heldCenter = { x, y: y + (itemHeight * scale) / 2 };
     element.style.setProperty('--shift-x', `${x}px`);
     element.style.setProperty('--shift-y', `${y}px`);
   }
