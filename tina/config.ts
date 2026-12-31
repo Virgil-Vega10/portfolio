@@ -61,11 +61,10 @@ export default defineConfig({
           {
             type: 'object',
             name: 'dark',
-            label: 'Black section',
+            label: 'Development room (dark section)',
             fields: [
               { type: 'string', name: 'title', label: 'Title', required: true },
               { type: 'string', name: 'text', label: 'Text', required: true, ui: { component: 'textarea' } },
-              { type: 'string', name: 'code', label: 'Code', ui: { component: 'textarea' } },
             ],
           },
         ],

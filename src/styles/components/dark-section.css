@@ -1,13 +1,19 @@
-/* Slides over the cream card. */
-.c-dark-section { position: relative; z-index: 1; padding-block: var(--space-xl); background: var(--color-surface-dark); color: var(--color-on-dark); }
-.c-dark-section__inner { display: grid; gap: var(--space-l); align-items: center; }
-.c-dark-section__title { font-size: var(--font-size-xl); }
-.c-dark-section__text { margin-block-start: var(--space-m); color: var(--color-on-dark-muted); }
-.c-dark-section__code {
-  overflow-x: auto;
-  padding: var(--space-m);
-  border-radius: var(--radius-m);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+/* Slides over the cream card. The strings lie over the whole section, text included. */
+.c-dark-section {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+  background: linear-gradient(var(--color-room-top), var(--color-room-bottom));
+  color: var(--color-on-dark);
 }
-@media (min-width: 48rem) { .c-dark-section__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.c-dark-section__inner { width: calc(100cqw - 2.5rem); margin-inline: auto; padding-block-start: 5rem; }
+/* About 20 letters fit on one line of a phone. */
+.c-dark-section__title { width: fit-content; font-family: var(--font-code); font-size: calc((100cqw - 2.5rem) / 12.2); font-weight: 400; line-height: 1.2; }
+.c-dark-section__text { max-width: 25em; margin-block-start: 1.25rem; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
+
+@media (min-width: 48rem) {
+  .c-dark-section__inner { width: min(1100px, 92cqw); padding-block-start: clamp(5rem, 10cqw, 9rem); }
+  .c-dark-section__title { font-size: 2.875rem; }
+  .c-dark-section__text { margin-block-start: 1.375rem; line-height: 1.25; }
+}

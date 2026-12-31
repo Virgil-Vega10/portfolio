@@ -57,12 +57,11 @@ collections:
                   - { name: command, label: Command typed in the terminal, widget: string }
                   - { name: reply, label: Reply to the command, widget: string }
           - name: dark
-            label: Black section
+            label: Development room (dark section)
             widget: object
             fields:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Text, widget: text }
-              - { name: code, label: Code, widget: text, required: false }
 
   - name: sites
     label: Websites and blogs

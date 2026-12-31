@@ -25,6 +25,10 @@
   --color-on-dark: var(--color-white);
   --color-on-dark-muted: var(--color-grey-300);
 
+  /* The dark section fades from almost black to a touch of navy. */
+  --color-room-top: #010108;
+  --color-room-bottom: #010013;
+
   /* The chat window, before it becomes a terminal. */
   --color-chat: #faf9f5;
   --color-chat-bubble: #ece9df;

@@ -1,0 +1,322 @@
+// Hangs polaroids from strings that behave like real ones. Each string settles into a
+// curve from the design. What is simulated is how far it is from that curve: a wave
+// equation with damping, on which the polaroids pull with their weight. Each polaroid
+// is a pendulum hanging from its string.
+
+// The curves, drawn on the design's section of 566 wide. Further strings repeat the
+// last two, mirrored.
+const DESIGN_WIDTH = 566;
+const CURVES = [
+  'M0 172C100 187 240 190 325 159S480 96 566 56',
+  'M0 285C195 348 355 341 566 297',
+  'M0 416C110 431 190 444 285 444S470 434 566 427',
+];
+
+const STEP = 1 / 240; // seconds per step of the simulation
+const NODE = 24; // px between the points of a string
+const SPEED = 1300; // px/s, how fast a wave runs along a string: its tension
+const SPRING = 5; // pulls a string back to its curve
+const DAMPING = 1.7;
+const SAG = 14; // px, how far a full string is pulled down by its polaroids
+const SWING = 5; // rad/s, how fast a polaroid swings
+const SWING_DAMPING = 1.5;
+const DRAG = 0.4; // how much a polaroid lags when its peg moves
+const TUG = 26; // px the string moves towards the mouse
+const TUG_ANGLE = 0.2; // rad the polaroid leans towards it
+const TUG_REACH = 420; // px
+const SLIDE = 1.5; // seconds a polaroid takes to its place
+const STAGGER = 0.16;
+const EDGE = 16; // px that a grown polaroid keeps from the edge of the screen
+
+interface Item {
+  element: HTMLElement;
+  target: number; from: number; delay: number; // sliding along the string, in px
+  x: number; lastX: number; velocity: number;
+  px: number; py: number; // where its peg is
+  angle: number; spin: number; rest: number;
+}
+interface Line {
+  path: SVGPathElement;
+  curve: number[]; step: number;
+  dx: Float32Array; dy: Float32Array; vx: Float32Array; vy: Float32Array;
+  items: Item[];
+  time: number; // since its polaroids started sliding, negative before
+}
+
+const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
+
+/** The height of a curve at evenly spaced points from left to right. */
+function sample(d: string, count: number): number[] {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', d);
+  const length = path.getTotalLength();
+  const points = Array.from({ length: 201 }, (_, index) => path.getPointAtLength((length * index) / 200));
+  let at = 1;
+  return Array.from({ length: count }, (_, index) => {
+    const x = (DESIGN_WIDTH * index) / (count - 1);
+    while (at < 200 && points[at].x < x) at += 1;
+    const [a, b] = [points[at - 1], points[at]];
+    return a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x || 1);
+  });
+}
+
+export function enableStrings(root: HTMLElement): void {
+  const section = root.parentElement!;
+  const drawing = root.querySelector<SVGSVGElement>('.js-strings-drawing')!;
+  const elements = [...root.querySelectorAll<HTMLElement>('.js-strings-item')];
+  const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!elements.length) return;
+
+  let lines: Line[] = [];
+  let width = 0;
+  let itemWidth = 0;
+  let itemHeight = 0;
+  let frame = 0;
+  let last = 0;
+  let calm = 0;
+  let isVisible = false;
+  let mouse: { x: number; y: number } | null = null; // from the section's corner
+  let held: Item | null = null; // the one that is hovered or focused
+  let tugged: Item | null = null;
+
+  /** A value of the string at x, between its two nearest points. */
+  const read = (values: ArrayLike<number>, line: Line, x: number) => {
+    const at = clamp(x / line.step, 0, values.length - 1.001);
+    const index = Math.floor(at);
+    return values[index] + (values[index + 1] - values[index]) * (at - index);
+  };
+
+  /** Pushes the string at x, spread over its two nearest points. */
+  const push = (values: Float32Array, line: Line, x: number, amount: number) => {
+    const at = x / line.step;
+    const index = Math.floor(at);
+    if (index < 0 || index >= values.length - 1) return;
+    values[index] += amount * (1 - at + index);
+    values[index + 1] += amount * (at - index);
+  };
+
+  function layout(): void {
+    root.classList.add('is-strung');
+    width = root.clientWidth;
+    itemWidth = elements[0].offsetWidth;
+    itemHeight = elements[0].offsetHeight;
+    const settled = new Set(lines.filter((line) => line.time >= 0).flatMap((line) => line.items.map((item) => item.element)));
+
+    const perLine = Math.max(2, Math.floor(width / (itemWidth * 1.18)));
+    const count = Math.ceil(elements.length / perLine);
+    const nodes = clamp(Math.round(width / NODE), 16, 90) + 1;
+    const unit = Math.min(width, 1440) / DESIGN_WIDTH;
+    const room = itemHeight * 1.32; // between strings
+    const top = section.getBoundingClientRect().top;
+
+    drawing.replaceChildren();
+    lines = [];
+    let shift = 0;
+    let used = 0;
+    for (let index = 0; index < count; index += 1) {
+      const isExtra = index >= CURVES.length;
+      let curve = sample(CURVES[isExtra ? 1 + ((index - 1) % 2) : index], nodes).map((y) => y * unit);
+      if (isExtra && Math.floor((index - 1) / 2) % 2) curve.reverse();
+
+      if (index === 0) {
+        // Stay clear of the text.
+        section.querySelectorAll('.js-strings-clear').forEach((element) => {
+          const box = element.getBoundingClientRect();
+          curve.forEach((y, node) => {
+            const x = (width * node) / (nodes - 1);
+            if (x > box.left - 20 && x < box.right + 20) shift = Math.max(shift, box.bottom - top + 48 - y);
+          });
+        });
+      } else {
+        const above = lines[index - 1].curve;
+        const gap = Math.min(...curve.map((y, node) => y + shift - above[node]));
+        if (isExtra) shift += Math.max(room, 113 * unit) - gap;
+        else shift += Math.max(0, room - gap);
+      }
+      curve = curve.map((y) => y + shift);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      drawing.append(path);
+      const amount = Math.ceil((elements.length - used) / (count - index));
+      const isFromRight = index % 2 === 1;
+      const line: Line = {
+        path, curve, step: width / (nodes - 1),
+        dx: new Float32Array(nodes), dy: new Float32Array(nodes), vx: new Float32Array(nodes), vy: new Float32Array(nodes),
+        items: elements.slice(used, used + amount).map((element, place) => {
+          const target = (width * (place + 0.5)) / amount;
+          const from = isFromRight ? width + itemWidth : -itemWidth;
+          // The one that has the farthest to go leaves first.
+          const delay = (isFromRight ? place : amount - 1 - place) * STAGGER;
+          return { element, target, from, delay, x: from, lastX: from, velocity: 0, px: 0, py: 0, angle: 0, spin: 0, rest: (((used + place) * 37) % 9 - 4) * 0.007 };
+        }),
+        time: -1,
+      };
+      if (isStill || line.items.some((item) => settled.has(item.element))) finish(line);
+      lines.push(line);
+      used += amount;
+    }
+
+    const lowest = Math.max(...lines[lines.length - 1].curve);
+    section.style.minHeight = `${Math.round(lowest + itemHeight + 58 * unit)}px`;
+    lines.forEach(draw);
+    wake();
+  }
+
+  /** Puts all polaroids of a string in their places at once. */
+  function finish(line: Line): void {
+    line.time = 60;
+    line.items.forEach((item) => { item.x = item.lastX = item.target; item.velocity = 0; item.angle = item.rest; });
+  }
+
+  function step(line: Line): void {
+    const { dx, dy, vx, vy } = line;
+    const tension = (SPEED / line.step) ** 2;
+    const weight = (SAG * 8 * SPEED ** 2) / (line.items.length * width * line.step);
+    line.time += STEP;
+
+    for (const item of line.items) {
+      const progress = clamp((line.time - item.delay) / SLIDE, 0, 1);
+      item.x = item.from + (item.target - item.from) * (1 - (1 - progress) ** 3);
+      push(vy, line, item.x, weight * STEP);
+
+      let lean = item.rest;
+      if (item === tugged && mouse) {
+        const [x, y] = [mouse.x - item.px, mouse.y - item.py - itemHeight / 2];
+        const distance = Math.hypot(x, y) || 1;
+        const pull = Math.min(1, distance / 60) * Math.max(0, 1 - distance / TUG_REACH);
+        const force = (TUG * 4 * SPEED ** 2 * STEP) / (width * line.step);
+        push(vx, line, item.x, (force * pull * x) / distance);
+        push(vy, line, item.x, (force * pull * y) / distance);
+        lean += (TUG_ANGLE * pull * x) / distance;
+      }
+      if (item === held) lean = 0;
+
+      const x = item.x + read(dx, line, item.x);
+      const velocity = (x - item.lastX) / STEP;
+      const acceleration = (velocity - item.velocity) / STEP;
+      item.lastX = x;
+      item.velocity = velocity;
+      item.spin += (SWING ** 2 * (lean - item.angle) - SWING_DAMPING * item.spin - (DRAG * acceleration) / (itemHeight * 0.6)) * STEP;
+      item.angle = clamp(item.angle + item.spin * STEP, -0.7, 0.7);
+    }
+
+    for (let node = 1; node < dx.length - 1; node += 1) {
+      vx[node] += (tension * (dx[node - 1] + dx[node + 1] - 2 * dx[node]) - SPRING * dx[node] - DAMPING * vx[node]) * STEP;
+      vy[node] += (tension * (dy[node - 1] + dy[node + 1] - 2 * dy[node]) - SPRING * dy[node] - DAMPING * vy[node]) * STEP;
+    }
+    for (let node = 1; node < dx.length - 1; node += 1) {
+      dx[node] += vx[node] * STEP;
+      dy[node] += vy[node] * STEP;
+    }
+  }
+
+  function draw(line: Line): void {
+    const { curve, dx, dy, path } = line;
+    // Through the middles between the points, which makes the string smooth.
+    let d = `M0 ${curve[0].toFixed(1)}`;
+    for (let node = 1; node < curve.length - 1; node += 1) {
+      const [x, y] = [node * line.step + dx[node], curve[node] + dy[node]];
+      const [nextX, nextY] = [(node + 1) * line.step + dx[node + 1], curve[node + 1] + dy[node + 1]];
+      d += `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nextX) / 2).toFixed(1)} ${((y + nextY) / 2).toFixed(1)}`;
+    }
+    path.setAttribute('d', `${d}L${width} ${curve[curve.length - 1].toFixed(1)}`);
+
+    for (const item of line.items) {
+      item.px = item.x + read(dx, line, item.x);
+      item.py = read(curve, line, item.x) + read(dy, line, item.x);
+      item.element.style.transform = `translate(${item.px.toFixed(2)}px, ${item.py.toFixed(2)}px) rotate(${(-item.angle).toFixed(4)}rad)`;
+    }
+  }
+
+  function findTugged(): void {
+    tugged = null;
+    if (!mouse || held) return;
+    let nearest = TUG_REACH;
+    for (const line of lines) for (const item of line.items) {
+      const distance = Math.hypot(mouse.x - item.px, mouse.y - item.py - itemHeight / 2);
+      if (distance < nearest) { nearest = distance; tugged = item; }
+    }
+  }
+
+  function tick(now: number): void {
+    frame = 0;
+    const steps = Math.round(Math.min((now - last) / 1000, 1 / 20) / STEP);
+    if (steps < 1) { frame = requestAnimationFrame(tick); return; }
+    last = now;
+    const top = section.getBoundingClientRect().top;
+    findTugged();
+
+    let motion = 0;
+    for (const line of lines) {
+      const y = top + line.curve[0];
+      if (line.time < 0 && y < innerHeight * 0.8) line.time = 0;
+      if (line.time < 0 || y < -innerHeight || y > innerHeight * 2) continue;
+      for (let count = 0; count < steps; count += 1) step(line);
+      draw(line);
+      if (line.time < SLIDE + line.items.length * STAGGER) motion = 99;
+      for (const speed of line.vy) motion = Math.max(motion, Math.abs(speed));
+      for (const item of line.items) motion = Math.max(motion, Math.abs(item.spin) * 100);
+    }
+    // Rest once nothing has moved for a while.
+    calm = motion < 1.5 ? calm + 1 : 0;
+    if (isVisible && calm < 30) frame = requestAnimationFrame(tick);
+  }
+
+  function wake(): void {
+    if (isStill || !isVisible) return;
+    calm = 0;
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
+  /** Moves a grown polaroid back inside the screen. */
+  function hold(element: HTMLElement | null): void {
+    const item = element && lines.flatMap((line) => line.items).find((other) => other.element === element);
+    if (item === held) return;
+    held = item || null;
+    if (!held || !element) return;
+    const scale = parseFloat(getComputedStyle(root).getPropertyValue('--grown-scale'));
+    const top = section.getBoundingClientRect().top + held.py;
+    const half = (itemWidth * scale) / 2;
+    const x = clamp(held.px, EDGE + half, Math.max(EDGE + half, width - EDGE - half)) - held.px;
+    const y = Math.min(0, Math.max(EDGE - top, innerHeight - EDGE - itemHeight * scale - top));
+    element.style.setProperty('--shift-x', `${x}px`);
+    element.style.setProperty('--shift-y', `${y}px`);
+  }
+  const itemOf = (target: EventTarget | null) => (target as Element | null)?.closest?.<HTMLElement>('.js-strings-item') ?? null;
+
+  section.addEventListener('pointermove', (event) => {
+    const box = section.getBoundingClientRect();
+    const next = { x: event.clientX - box.left, y: event.clientY - box.top };
+    if (event.pointerType === 'mouse') hold(itemOf(event.target));
+    // Brushing past a string sets it moving.
+    if (mouse && !held) for (const line of lines) {
+      const y = read(line.curve, line, next.x) + read(line.dy, line, next.x);
+      const isCrossed = (mouse.y - y) * (next.y - y) <= 0 || Math.abs(next.y - y) < 10;
+      if (!isCrossed) continue;
+      for (let offset = -3; offset <= 3; offset += 1) {
+        push(line.vy, line, next.x + offset * line.step, clamp((next.y - mouse.y) * 14, -420, 420) * Math.exp(-offset * offset / 4));
+      }
+    }
+    mouse = next;
+    wake();
+  });
+  const release = () => { mouse = null; hold(null); wake(); };
+  section.addEventListener('pointerleave', release);
+  section.addEventListener('pointercancel', release);
+  root.addEventListener('focusin', (event) => {
+    const element = itemOf(event.target);
+    if (!element?.querySelector(':focus-visible')) return;
+    const line = lines.find((other) => other.items.some((item) => item.element === element))!;
+    if (line.time < SLIDE + line.items.length * STAGGER) { finish(line); draw(line); }
+    hold(element);
+    wake();
+  });
+  root.addEventListener('focusout', () => { hold(null); wake(); });
+
+  new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; wake(); }).observe(section);
+  addEventListener('scroll', wake, { passive: true });
+  new ResizeObserver(() => { if (root.clientWidth !== width) layout(); }).observe(root);
+  document.fonts.ready.then(layout);
+}

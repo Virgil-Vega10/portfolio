@@ -25,4 +25,5 @@
 @import url("./components/marquee.css") layer(components);
 @import url("./components/polaroid.css") layer(components);
 @import url("./components/portrait.css") layer(components);
+@import url("./components/strings.css") layer(components);
 @import url("./utilities/visually-hidden.css") layer(utilities);

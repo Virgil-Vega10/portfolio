@@ -1,0 +1,13 @@
+---
+import type { Site } from '../lib/sites';
+
+interface Props extends Site { tabindex?: number }
+const { name, url, image, designer, tabindex } = Astro.props;
+---
+<a class="c-polaroid" href={url} target="_blank" rel="noopener" tabindex={tabindex} draggable="false">
+  <img class="c-polaroid__picture" src={image} alt="" width="640" height="480" loading="lazy" decoding="async" draggable="false">
+  <span class="c-polaroid__caption">
+    <span class="c-polaroid__name">{name}</span>
+    {designer && <span class="c-polaroid__print">Designed by {designer}</span>}
+  </span>
+</a>

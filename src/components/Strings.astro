@@ -1,0 +1,16 @@
+---
+// Every website as a polaroid, hanging from strings like prints in a darkroom. The
+// script lays out as many strings as they need; without it they form a plain grid.
+import Polaroid from './Polaroid.astro';
+import { sites } from '../lib/sites';
+---
+<div class="c-strings js-strings">
+  <svg class="c-strings__drawing js-strings-drawing" aria-hidden="true"></svg>
+  <ul class="c-strings__list" role="list">
+    {sites.map((site) => <li class="c-strings__item js-strings-item"><Polaroid {...site} /></li>)}
+  </ul>
+</div>
+<script>
+  import { enableStrings } from '../scripts/strings';
+  document.querySelectorAll<HTMLElement>('.js-strings').forEach(enableStrings);
+</script>
