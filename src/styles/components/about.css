@@ -25,19 +25,25 @@
 .c-about__chat { font-size: 0.875rem; }
 .c-about__text { max-width: 23em; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
 
-@media (min-width: 48rem) {
+/* Everything but phones. All measures are shares of the design's 1100px container. */
+@media (min-width: 36rem) {
   .c-about__inner {
-    --width: min(1100px, 100cqw - 5rem);
+    --width: min(1100px, 92cqw);
     display: grid;
-    grid-template-columns: 43% 1fr;
+    grid-template-columns: 45.45% 1fr;
     align-content: center;
-    gap: 8rem calc(var(--width) * 0.057);
+    gap: calc(var(--width) * 0.065) calc(var(--width) * 0.05);
     padding-block: 10rem;
   }
   .c-about__title { grid-column: 1 / -1; }
-  /* The window is 30.2em wide, so it keeps its shape. */
-  .c-about__chat { font-size: calc(var(--width) * 0.43 / 30.2); }
-  .c-about__text { align-self: end; padding-block-end: 1.5rem; font-size: clamp(1rem, var(--width) * 0.017, 1.125rem); }
+  /* The two lines have different white space around their letters, hence the different
+     insets: the visible edges of "Y" and "h" line up. */
+  .c-about__words { padding-inline: calc(var(--width) * 0.0145); }
+  .c-about__last { margin-block-start: 0.14em; padding-inline: calc(var(--width) * 0.0045) calc(var(--width) * 0.01); font-size: calc(var(--width) / 4.66); }
+  /* The window is 33.15em wide, so it keeps its shape until the text would get too small. */
+  .c-about__chat { font-size: max(0.75rem, var(--width) * 0.4545 / 33.15); }
+  /* In the bottom right corner: level with the window, and ending where the title ends. */
+  .c-about__text { place-self: end; max-width: 23.6em; margin-inline-end: calc(var(--width) * 0.0145); font-size: clamp(1rem, var(--width) * 0.017, 1.125rem); line-height: 1.25; }
 }
 
 /* On shorter screens the text may not fit, so nothing stays put there. */
