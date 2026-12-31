@@ -23,6 +23,15 @@
   position: relative;
   overflow: clip;
 }
+/* Stays put while the next section slides over it, and drifts up a little. On short
+   screens the hero may be taller than the screen, so it scrolls as usual there. */
+@media (min-height: 36rem) { .c-hero { position: sticky; inset-block-start: 0; } }
+@media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
+  @supports (animation-timeline: scroll()) {
+    .c-hero__stage { --scroller: scroll(root); animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: 0 100svh; }
+  }
+}
 .c-hero__stage {
   container-type: inline-size;
   isolation: isolate;

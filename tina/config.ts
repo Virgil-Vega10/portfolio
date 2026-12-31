@@ -31,6 +31,15 @@ export default defineConfig({
           },
           {
             type: 'object',
+            name: 'about',
+            label: 'Cream card',
+            fields: [
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              { type: 'string', name: 'text', label: 'Text', required: true, ui: { component: 'textarea' } },
+            ],
+          },
+          {
+            type: 'object',
             name: 'dark',
             label: 'Black section',
             fields: [

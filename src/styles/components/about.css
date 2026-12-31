@@ -1,0 +1,33 @@
+/* A cream card that slides up over the hero, then stays while the next one covers it. */
+.c-about {
+  --margin: 1.25rem;
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface-warm);
+}
+.c-about__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+  min-height: 100svh;
+  padding: min(var(--space-xl), 10svh) var(--margin);
+}
+.c-about__title { max-width: 12ch; font-family: var(--font-code); font-size: clamp(2.5rem, min(1rem + 7vw, 14svh), 8rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; }
+.c-about__text { max-width: 34ch; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); line-height: 1.4; text-wrap: pretty; }
+
+@media (min-width: 48rem) {
+  .c-about { --margin: 2.5rem; }
+  .c-about__text { align-self: flex-end; }
+}
+
+/* On shorter screens the text may not fit, so nothing stays put there. */
+@media (min-height: 36rem) { .c-about { position: sticky; inset-block-start: -1px; } } /* -1px hides a sliver of the hero */
+
+/* What is covered drifts up more slowly than the card that covers it. */
+@media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
+  @supports (animation-timeline: scroll()) {
+    .c-about__inner { --scroller: scroll(root); animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: 100svh 200svh; }
+  }
+}

@@ -30,6 +30,12 @@ collections:
             fields:
               - { name: label, label: Label, widget: string }
               - { name: url, label: Goes to, widget: string, hint: "A web address, mailto: plus an email address, or #contact for the black section." }
+          - name: about
+            label: Cream card
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
           - name: dark
             label: Black section
             widget: object

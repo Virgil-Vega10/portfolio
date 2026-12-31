@@ -8,6 +8,7 @@
 @import url("./generic/keyframes.css") layer(generic);
 @import url("./elements/base.css") layer(elements);
 @import url("./objects/container.css") layer(objects);
+@import url("./components/about.css") layer(components);
 @import url("./components/blueprint.css") layer(components);
 @import url("./components/dark-section.css") layer(components);
 @import url("./components/hero.css") layer(components);

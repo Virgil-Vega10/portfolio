@@ -7,6 +7,10 @@
     "label": "Let’s talk",
     "url": "#contact"
   },
+  "about": {
+    "title": "You want something human.",
+    "text": "Based in Dallas, Texas, I’ve been a web developer for 10+ years. The websites I build are the bridge that connects companies to the people who need them."
+  },
   "dark": {
     "title": "The black section",
     "text": "Placeholder text. Edit this in the site editor.",

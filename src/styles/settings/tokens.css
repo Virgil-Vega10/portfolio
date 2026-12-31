@@ -2,6 +2,7 @@
 :root {
   --color-midnight-950: #05070f; /* the only black on the site: text and dark areas */
   --color-ice-50: #f8faff; /* the paper */
+  --color-cream-50: #fffdf8; /* barely warm off-white */
   --color-white: #ffffff;
   --color-grey-300: #c3c8d4;
   --color-grey-700: #565656;
@@ -15,6 +16,7 @@
   --color-text: var(--color-midnight-950);
   --color-text-muted: var(--color-grey-700);
   --color-surface: var(--color-ice-50);
+  --color-surface-warm: var(--color-cream-50);
   --color-grid: rgb(13 0 188 / 0.08);
   /* Too dark to read as text on black: use it there as a background only. */
   --color-accent: var(--color-blue-700);
