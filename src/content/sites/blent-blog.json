@@ -2,5 +2,6 @@
   "name": "Blent blog",
   "url": "https://www.blent.io/blog",
   "kind": "blog",
+  "order": 240,
   "image": "/uploads/sites/blent-blog.webp"
 }

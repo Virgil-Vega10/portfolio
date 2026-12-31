@@ -74,7 +74,9 @@ collections:
     media_folder: /public/uploads/sites
     public_folder: /uploads/sites
     summary: "{{name}} ({{kind}})"
-    sortable_fields: [name, kind]
+    sortable_fields:
+      fields: [order, name, kind]
+      default: { field: order, direction: Ascending }
     view_groups:
       - { label: Kind, field: kind }
     fields:
@@ -87,6 +89,7 @@ collections:
         options:
           - { label: Website, value: website }
           - { label: Blog, value: blog }
+      - { name: order, label: Position, widget: number, value_type: int, required: false, hint: "Lower numbers come first. They go up in tens, so that 15 fits between 10 and 20." }
       - { name: designer, label: Designed by, widget: string, required: false, hint: "Printed beside the name when the polaroid is enlarged. Leave empty for none." }
       - name: image
         label: Screenshot

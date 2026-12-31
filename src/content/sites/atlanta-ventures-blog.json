@@ -2,5 +2,6 @@
   "name": "Atlanta Ventures resources",
   "url": "https://atlanta-ventures-2025.webflow.io/resources",
   "kind": "blog",
+  "order": 200,
   "image": "/uploads/sites/atlanta-ventures-blog.webp"
 }

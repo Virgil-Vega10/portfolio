@@ -2,6 +2,7 @@
   "name": "pagegap",
   "url": "https://pagegap.webflow.io/",
   "kind": "website",
+  "order": 10,
   "image": "/uploads/sites/pagegap.webp",
   "designer": "Cooth"
 }

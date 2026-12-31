@@ -2,5 +2,6 @@
   "name": "ReitCircles",
   "url": "https://reitcircles.webflow.io/",
   "kind": "website",
+  "order": 160,
   "image": "/uploads/sites/reitcircles.webp"
 }

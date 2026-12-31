@@ -2,6 +2,7 @@
   "name": "Certus Core",
   "url": "https://www.certuscore.com/",
   "kind": "website",
+  "order": 60,
   "image": "/uploads/sites/certus-core.webp",
   "designer": "Cooth"
 }

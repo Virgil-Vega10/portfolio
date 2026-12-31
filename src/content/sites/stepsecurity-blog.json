@@ -2,5 +2,6 @@
   "name": "StepSecurity blog",
   "url": "https://www.stepsecurity.io/blogs",
   "kind": "blog",
+  "order": 230,
   "image": "/uploads/sites/stepsecurity-blog.webp"
 }

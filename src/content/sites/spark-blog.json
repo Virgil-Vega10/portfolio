@@ -2,5 +2,6 @@
   "name": "Spark blog",
   "url": "https://www.sparkwealthadvisors.com/blog",
   "kind": "blog",
+  "order": 260,
   "image": "/uploads/sites/spark-blog.webp"
 }

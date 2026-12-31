@@ -2,5 +2,6 @@
   "name": "Innovate Charlotte",
   "url": "https://www.innovatecharlotte.org/",
   "kind": "website",
+  "order": 70,
   "image": "/uploads/sites/innovate-charlotte.webp"
 }

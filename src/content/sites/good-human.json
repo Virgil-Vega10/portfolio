@@ -2,5 +2,6 @@
   "name": "Good Human",
   "url": "https://www.goodhumaninvest.com/",
   "kind": "website",
+  "order": 110,
   "image": "/uploads/sites/good-human.webp"
 }

@@ -2,6 +2,7 @@
   "name": "House Harmon",
   "url": "https://www.househarmon.com/",
   "kind": "website",
+  "order": 50,
   "image": "/uploads/sites/house-harmon.webp",
   "designer": "Cooth"
 }

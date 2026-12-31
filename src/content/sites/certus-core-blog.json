@@ -2,6 +2,7 @@
   "name": "Certus Core blog",
   "url": "https://www.certuscore.com/blog",
   "kind": "blog",
+  "order": 250,
   "image": "/uploads/sites/certus-core-blog.webp",
   "designer": "Cooth"
 }

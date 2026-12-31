@@ -2,5 +2,6 @@
   "name": "Lea Berni blog",
   "url": "https://www.leaberni.com/blog",
   "kind": "blog",
+  "order": 180,
   "image": "/uploads/sites/lea-berni-blog.webp"
 }

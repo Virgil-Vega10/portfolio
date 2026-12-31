@@ -2,5 +2,6 @@
   "name": "BlastWave blog",
   "url": "https://www.blastwave.com/blog",
   "kind": "blog",
+  "order": 220,
   "image": "/uploads/sites/blastwave-blog.webp"
 }

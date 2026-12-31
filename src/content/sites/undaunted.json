@@ -2,5 +2,6 @@
   "name": "Undaunted",
   "url": "https://www.getundaunted.com/",
   "kind": "website",
+  "order": 40,
   "image": "/uploads/sites/undaunted.webp"
 }

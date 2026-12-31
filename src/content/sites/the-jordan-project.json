@@ -2,5 +2,6 @@
   "name": "The Jordan Project",
   "url": "https://www.jordanproject.net/",
   "kind": "website",
+  "order": 140,
   "image": "/uploads/sites/the-jordan-project.webp"
 }

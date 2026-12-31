@@ -2,6 +2,7 @@
   "name": "Top Hat",
   "url": "https://www.tophatengineering.com/",
   "kind": "website",
+  "order": 100,
   "image": "/uploads/sites/top-hat.webp",
   "designer": "Cooth"
 }

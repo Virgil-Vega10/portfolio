@@ -2,5 +2,6 @@
   "name": "Kathryn O'Day blog",
   "url": "https://kathryn-oday.webflow.io/#Blog",
   "kind": "blog",
+  "order": 210,
   "image": "/uploads/sites/kathryn-oday-blog.webp"
 }
