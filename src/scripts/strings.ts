@@ -64,7 +64,7 @@ function sample(d: string, count: number): number[] {
 }
 
 export function enableStrings(root: HTMLElement): void {
-  const section = root.parentElement!;
+  const stage = root.parentElement!;
   const drawing = root.querySelector<SVGSVGElement>('.js-strings-drawing')!;
   const elements = [...root.querySelectorAll<HTMLElement>('.js-strings-item')];
   const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,7 +111,7 @@ export function enableStrings(root: HTMLElement): void {
     const nodes = clamp(Math.round(width / NODE), 16, 90) + 1;
     const unit = Math.min(width, 1440) / DESIGN_WIDTH;
     const room = itemHeight * 1.32; // between strings
-    const top = section.getBoundingClientRect().top;
+    const top = stage.getBoundingClientRect().top;
 
     drawing.replaceChildren();
     lines = [];
@@ -124,7 +124,7 @@ export function enableStrings(root: HTMLElement): void {
 
       if (index === 0) {
         // Stay clear of the text.
-        section.querySelectorAll('.js-strings-clear').forEach((element) => {
+        stage.querySelectorAll('.js-strings-clear').forEach((element) => {
           const box = element.getBoundingClientRect();
           curve.forEach((y, node) => {
             const x = (width * node) / (nodes - 1);
@@ -161,7 +161,7 @@ export function enableStrings(root: HTMLElement): void {
     }
 
     const lowest = Math.max(...lines[lines.length - 1].curve);
-    section.style.minHeight = `${Math.round(lowest + itemHeight + 58 * unit)}px`;
+    stage.style.minHeight = `${Math.round(lowest + itemHeight + 58 * unit)}px`;
     lines.forEach(draw);
     wake();
   }
@@ -252,7 +252,7 @@ export function enableStrings(root: HTMLElement): void {
     const steps = Math.round(Math.min((now - last) / 1000, 1 / 20) / STEP);
     if (steps < 1) { frame = requestAnimationFrame(tick); return; }
     last = now;
-    const top = section.getBoundingClientRect().top;
+    const top = stage.getBoundingClientRect().top;
     findTugged();
 
     let motion = 0;
@@ -286,7 +286,7 @@ export function enableStrings(root: HTMLElement): void {
     held = item || null;
     if (!held || !element) return;
     const scale = parseFloat(getComputedStyle(root).getPropertyValue('--grown-scale'));
-    const top = section.getBoundingClientRect().top + held.py;
+    const top = stage.getBoundingClientRect().top + held.py;
     const half = (itemWidth * scale) / 2;
     const x = clamp(held.px, EDGE + half, Math.max(EDGE + half, width - EDGE - half)) - held.px;
     const y = Math.min(0, Math.max(EDGE - top, innerHeight - EDGE - itemHeight * scale - top));
@@ -296,8 +296,8 @@ export function enableStrings(root: HTMLElement): void {
   }
   const itemOf = (target: EventTarget | null) => (target as Element | null)?.closest?.<HTMLElement>('.js-strings-item') ?? null;
 
-  section.addEventListener('pointermove', (event) => {
-    const box = section.getBoundingClientRect();
+  stage.addEventListener('pointermove', (event) => {
+    const box = stage.getBoundingClientRect();
     const next = { x: event.clientX - box.left, y: event.clientY - box.top };
     if (event.pointerType === 'mouse') hold(itemOf(event.target));
     // Brushing past a string sets it moving.
@@ -313,8 +313,8 @@ export function enableStrings(root: HTMLElement): void {
     wake();
   });
   const release = () => { mouse = null; hold(null); wake(); };
-  section.addEventListener('pointerleave', release);
-  section.addEventListener('pointercancel', release);
+  stage.addEventListener('pointerleave', release);
+  stage.addEventListener('pointercancel', release);
   root.addEventListener('focusin', (event) => {
     const element = itemOf(event.target);
     if (!element?.querySelector(':focus-visible')) return;
@@ -325,7 +325,7 @@ export function enableStrings(root: HTMLElement): void {
   });
   root.addEventListener('focusout', () => { hold(null); wake(); });
 
-  new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; wake(); }).observe(section);
+  new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; wake(); }).observe(stage);
   addEventListener('scroll', wake, { passive: true });
   new ResizeObserver(() => { if (root.clientWidth !== width) layout(); }).observe(root);
   document.fonts.ready.then(layout);

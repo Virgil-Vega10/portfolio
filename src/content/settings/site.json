@@ -152,6 +152,53 @@
         "look": "plain"
       }
     ],
-    "closing": "If you’re interested in any of these services and would like to see examples of them, please don’t hesitate to reach out!"
+    "closing": "If you’re interested in any of these services and would like to see examples of them, please don’t hesitate to",
+    "reach": "reach out!"
+  },
+  "screen": {
+    "file": "notes.txt",
+    "title": "Here is how I’ve helped others.",
+    "link": {
+      "label": "Check the reviews out on Fiverr",
+      "url": "https://www.fiverr.com/virgilvega"
+    },
+    "reviews": [
+      {
+        "name": "Albert Acevedo",
+        "from": "United States",
+        "stars": 5,
+        "text": "Working with Virgil has been a fantastic experience! He exceeded our expectations by delivering high-quality work quickly and ahead of the deadline. We are very happy with the Webflow pages he created for us. His professionalism and understanding have made collaboration seamless, and we look forward to continuing our partnership. Highly recommend!"
+      },
+      {
+        "name": "Mev",
+        "from": "Sri Lanka",
+        "stars": 5,
+        "text": "Virgil stayed patient, kind and professional throughout, and he went out of his way to look after me. That kind of character is rare."
+      },
+      {
+        "name": "blackwidow4104",
+        "from": "Switzerland",
+        "stars": 5,
+        "text": "Very quick (nearly instant) response after my inquiry, very friendly, fast and professional communication as well! Completed the work even one day before it was due and created two custom tutorials for me on how to setup/use everything... Outstanding work and outstanding effort as well, thank you!"
+      },
+      {
+        "name": "zinnialauren",
+        "from": "United States",
+        "stars": 5,
+        "text": "Virgil is the best! We use him for everything!"
+      },
+      {
+        "name": "cooperp123",
+        "from": "Indonesia",
+        "stars": 5,
+        "text": "Working with Virgil was an absolute pleasure. I’m new to active campaign, and he solved all my issues in less than an hour. I will be working with him again soon! Highly recommended."
+      },
+      {
+        "name": "akurmi",
+        "from": "United States",
+        "stars": 5,
+        "text": "Virgil is my go to person for all webflow needs, he is awesome. I highly recommend him."
+      }
+    ]
   }
 }

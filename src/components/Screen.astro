@@ -1,0 +1,63 @@
+---
+import PromptLink from './PromptLink.astro';
+
+interface Review { name: string; from?: string; stars?: number; text?: string }
+interface Props { file: string; title: string; link?: { label: string; url: string }; reviews: Review[] }
+const { file, title, link, reviews } = Astro.props;
+
+// A review without its text only shows while working on the site, never on the real one.
+const notes = reviews
+  .map((review) => ({ ...review, text: review.text || (import.meta.env.DEV ? `[${review.name}’s review goes here]` : '') }))
+  .filter((review) => review.text);
+
+// Spreads the notes over a column on either side of the window and a row below it: each
+// goes where there is most room left. Heights are rough guesses in rem.
+const columns = [
+  { side: 'left', color: 0, height: 0, notes: [] as typeof notes },
+  { side: 'right', color: 1, height: 0, notes: [] as typeof notes },
+  { side: 'below', color: 3, height: 17, notes: [] as typeof notes },
+];
+for (const note of notes) {
+  const column = columns.reduce((shortest, other) => (other.height < shortest.height ? other : shortest));
+  column.notes.push(note);
+  column.height += Math.max(16, 10 + note.text.length / 21) / (column.side === 'below' ? 2 : 1);
+}
+const COLORS = ['yellow', 'pink', 'green', 'blue'];
+const SHORT = 90; // letters: these reviews are written larger
+---
+{/* A computer screen that fills the section: a note, the bubbles over it, and sticky notes
+    on the glass. */}
+<section class="c-screen js-lift-area">
+  <div class="c-screen__window">
+    <p class="c-screen__bar" aria-hidden="true">
+      <span>{file}</span>
+      <svg class="c-screen__buttons" viewBox="0 0 64 12"><path d="M1 10h10M27 2h9v8h-9zM53 2l9 8M62 2l-9 8" /></svg>
+    </p>
+    <div class="c-screen__text">
+      <h2 class="c-screen__title">{title}</h2>
+      {link?.label && <PromptLink class="c-screen__link" {...link} />}
+    </div>
+  </div>
+  <canvas class="c-screen__bubbles js-bubbles" aria-hidden="true"></canvas>
+  {columns.filter((column) => column.notes.length).map((column) => (
+    <ul class={`c-screen__notes c-screen__notes--${column.side}`} role="list">
+      {column.notes.map((note, i) => (
+        <li class:list={['c-sticky-note js-lift', `c-sticky-note--${COLORS[(column.color + i * 2) % COLORS.length]}`, note.text.length <= SHORT && 'c-sticky-note--short']}>
+          <figure class="c-sticky-note__paper">
+            <blockquote class="c-sticky-note__text">{note.text}</blockquote>
+            <figcaption class="c-sticky-note__name">
+              {note.name}{note.from && `, ${note.from}`}
+              {note.stars && <span class="c-sticky-note__stars" role="img" aria-label={`${note.stars} out of 5 stars`}>{'★'.repeat(note.stars)}</span>}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  ))}
+  <script>
+    import { blowBubbles } from '../scripts/bubbles';
+    import { liftNotes } from '../scripts/lift';
+    document.querySelectorAll<HTMLCanvasElement>('.js-bubbles').forEach(blowBubbles);
+    document.querySelectorAll<HTMLElement>('.js-lift-area').forEach(liftNotes);
+  </script>
+</section>

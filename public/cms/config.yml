@@ -117,6 +117,31 @@ collections:
                       - { label: Black ad, value: dark }
                       - { label: Blue ad, value: blue }
               - { name: closing, label: Closing text, widget: text }
+              - { name: reach, label: Link that ends the closing text, widget: string, required: false, hint: "Goes to the same place as the link at the top of the page." }
+          - name: screen
+            label: Reviews (computer screen)
+            widget: object
+            fields:
+              - { name: file, label: File name on the window, widget: string }
+              - { name: title, label: Text in the note, widget: string }
+              - name: link
+                label: Link in the note
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: url, label: Goes to, widget: string }
+              - name: reviews
+                label: Sticky notes
+                label_singular: Review
+                widget: list
+                hint: They spread themselves around the note. Six fit on one desktop screen. A review without its text stays hidden.
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: from, label: Country, widget: string, required: false }
+                  - { name: stars, label: Stars, widget: number, value_type: int, min: 1, max: 5, required: false }
+                  - { name: text, label: Review, widget: text, required: false }
 
   - name: sites
     label: Websites and blogs

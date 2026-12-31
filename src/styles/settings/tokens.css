@@ -32,9 +32,20 @@
   --color-room-bottom: #010013;
 
   /* The yellow pages: soft paper and worn ink. */
-  --color-directory: #fff3b8;
-  --color-directory-light: #fffbe8;
+  --color-directory: #fff8d2;
+  --color-directory-light: #fffdf2;
   --color-directory-ink: #0b0906;
+
+  /* The computer screen and the paper notes stuck on it. */
+  --color-screen: #1c10d6;
+  --color-screen-deep: #06003f;
+  --color-screen-light: #5a7dff;
+  --color-screen-glow: #4b2fff;
+  --color-screen-bar: #e6e9f5;
+  --color-note: #fff08a;
+  --color-note-pink: #ffc4d6;
+  --color-note-green: #cdf3b2;
+  --color-note-blue: #b8e4ff;
 
   /* The chat window, before it becomes a terminal. */
   --color-chat: #faf9f5;

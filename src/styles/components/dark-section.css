@@ -1,4 +1,4 @@
-/* Slides over the cream card. The strings lie over the whole section, text included. */
+/* Slides over the cream card, then stays while the yellow pages cover it. */
 .c-dark-section {
   container-type: inline-size;
   position: relative;
@@ -7,6 +7,8 @@
   background: linear-gradient(var(--color-room-top), var(--color-room-bottom));
   color: var(--color-on-dark);
 }
+/* The strings lie over all of it, text included. */
+.c-dark-section__stage { position: relative; }
 .c-dark-section__inner { width: calc(100cqw - 2.5rem); margin-inline: auto; padding-block-start: 5rem; }
 /* About 20 letters fit on one line of a phone. */
 .c-dark-section__title { width: fit-content; font-family: var(--font-code); font-size: calc((100cqw - 2.5rem) / 12.2); font-weight: 400; line-height: 1.2; }
@@ -17,4 +19,13 @@
   .c-dark-section__inner { width: min(1100px, 92cqw); padding-block-start: clamp(5rem, 10cqw, 9rem); }
   .c-dark-section__title { font-size: 2.875rem; }
   .c-dark-section__text { margin-block-start: 1.375rem; line-height: 1.25; }
+}
+
+/* The same as the cream card before it: see about.css. */
+@media (min-height: 36rem) { .c-dark-section { position: sticky; inset-block-start: calc(var(--pin-offset, 0px) - 1px); } }
+@media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --cover) {
+    .c-dark-section + * { view-timeline-name: --room-cover; }
+    .c-dark-section__stage { --scroller: --room-cover; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }
+  }
 }

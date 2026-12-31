@@ -53,7 +53,7 @@
    that section enters the screen. */
 @media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   @supports (timeline-scope: --cover) {
-    :root { timeline-scope: --cover; }
+    :root { timeline-scope: --cover, --room-cover, --directory-cover; } /* the others are for the sections after it */
     .c-about + * { view-timeline-name: --cover; }
     /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
     .c-about__inner { --scroller: --cover; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }

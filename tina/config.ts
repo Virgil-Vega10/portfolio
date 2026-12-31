@@ -95,6 +95,37 @@ export default defineConfig({
                 ],
               },
               { type: 'string', name: 'closing', label: 'Closing text', required: true, ui: { component: 'textarea' } },
+              { type: 'string', name: 'reach', label: 'Link that ends the closing text' },
+            ],
+          },
+          {
+            type: 'object',
+            name: 'screen',
+            label: 'Reviews (computer screen)',
+            fields: [
+              { type: 'string', name: 'file', label: 'File name on the window', required: true },
+              { type: 'string', name: 'title', label: 'Text in the note', required: true },
+              {
+                type: 'object',
+                name: 'link',
+                label: 'Link in the note',
+                fields: [
+                  { type: 'string', name: 'label', label: 'Label' },
+                  { type: 'string', name: 'url', label: 'Goes to' },
+                ],
+              },
+              {
+                type: 'object',
+                name: 'reviews',
+                label: 'Sticky notes',
+                list: true,
+                fields: [
+                  { type: 'string', name: 'name', label: 'Name', required: true },
+                  { type: 'string', name: 'from', label: 'Country' },
+                  { type: 'number', name: 'stars', label: 'Stars' },
+                  { type: 'string', name: 'text', label: 'Review', ui: { component: 'textarea' } },
+                ],
+              },
             ],
           },
         ],

@@ -1,5 +1,6 @@
 ---
 interface Props { label: string; url: string; class?: string }
 const { label, url, class: className } = Astro.props;
+const away = url.startsWith('http') && { target: '_blank', rel: 'noopener' }; // other websites open in a new tab
 ---
-<a class:list={['c-prompt-link', className]} href={url}>&gt; <span class="c-prompt-link__label">{label}</span></a>
+<a class:list={['c-prompt-link', className]} href={url} {...away}>&gt; <span class="c-prompt-link__label">{label}</span></a>

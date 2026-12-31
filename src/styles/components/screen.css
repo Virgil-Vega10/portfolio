@@ -1,0 +1,48 @@
+/* A computer screen that fills the section. */
+.c-screen {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 4rem 1.25rem;
+  overflow: clip;
+  background:
+    radial-gradient(60% 45% at 78% 108%, var(--color-screen-glow), transparent),
+    radial-gradient(75% 60% at 12% -12%, var(--color-screen-light), transparent),
+    linear-gradient(160deg, var(--color-screen), var(--color-screen-deep));
+}
+
+/* The note that is open on it. */
+.c-screen__window { width: 100%; max-width: 38rem; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 0.5rem; overflow: clip; background: var(--color-white); box-shadow: 0 1.5rem 4rem rgb(1 0 19 / 0.45); }
+.c-screen__bar { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 1rem; background: var(--color-screen-bar); font-size: 0.875rem; }
+.c-screen__buttons { width: 4rem; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.c-screen__text { min-height: 20rem; padding: 1.25rem; }
+.c-screen__title { font-family: var(--font-code); font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); font-weight: 400; line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
+.c-screen__link { margin-block-start: 1rem; color: var(--color-accent); font-size: 1.125rem; }
+
+.c-screen__bubbles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.c-screen__notes { display: flex; position: relative; flex-direction: column; gap: 1.5rem; align-items: center; width: 100%; margin: 1.5rem 0 0; padding: 0; list-style: none; pointer-events: none; }
+.c-screen__notes > * { pointer-events: auto; }
+.c-screen__bubbles + .c-screen__notes { margin-block-start: -5rem; }
+
+@media (min-width: 48rem) {
+  .c-screen { grid-template: "window window" "left right" "below below" / 20rem 20rem; column-gap: 2.5rem; justify-content: center; }
+  .c-screen__window { grid-area: window; }
+  .c-screen__notes--left { grid-area: left; }
+  .c-screen__notes--right { grid-area: right; margin-block-start: -2.5rem; }
+  .c-screen__notes--below { grid-area: below; flex-flow: wrap; gap: 2.5rem; align-items: start; justify-content: center; }
+}
+@media (min-width: 75rem) {
+  /* The notes hang around the window, over its edges, and all of it fits on one screen. */
+  .c-screen { grid-template: "left window right" auto "left below right" 1fr / 20rem minmax(0, 36rem) 20rem; column-gap: 0; padding-block: max(2rem, (100svh - 44rem) / 2); }
+  .c-screen__window { width: calc(100% + 2rem); max-width: none; margin-block-start: 1rem; }
+  .c-screen__text { min-height: 15.5rem; }
+  .c-screen__notes { gap: 1.25rem; }
+  .c-screen .c-screen__notes { margin-block-start: 0; }
+  .c-screen .c-screen__notes--left { margin-block-start: 2.5rem; }
+  .c-screen .c-screen__notes--below { flex-wrap: nowrap; gap: 1rem; margin-block-start: -1.5rem; padding-inline: 1.25rem; }
+  .c-screen__notes--below > :nth-child(even) { margin-block-start: 2rem; }
+  .c-screen .c-sticky-note__paper { min-height: 13rem; }
+}

@@ -1,0 +1,37 @@
+/* A paper note, stuck on by its top edge: the bottom comes off a little. */
+.c-sticky-note { position: relative; width: min(100%, 20rem); perspective: 900px; perspective-origin: 50% 30%; rotate: -3deg; transition: z-index 0s 0.4s; }
+.c-sticky-note:nth-child(even) { rotate: 2.5deg; }
+.c-screen__notes--right .c-sticky-note { rotate: 2deg; }
+.c-screen__notes--right .c-sticky-note:nth-child(even) { rotate: -1.5deg; }
+.c-sticky-note--pink { --color-note: var(--color-note-pink); }
+.c-sticky-note--green { --color-note: var(--color-note-green); }
+.c-sticky-note--blue { --color-note: var(--color-note-blue); }
+.c-sticky-note::before { content: ""; position: absolute; inset: 50% 0.75rem 0.25rem; box-shadow: 0 0.875rem 1.25rem rgb(1 0 19 / 0.55); rotate: 1.5deg; transition: translate 0.5s ease-out, box-shadow 0.5s ease-out; }
+.c-sticky-note__paper {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 15rem;
+  margin: 0;
+  padding: 2.25rem 1.5rem 1.25rem;
+  border-end-end-radius: 3.5rem 0.625rem;
+  background: linear-gradient(rgb(0 0 0 / 0.07), transparent 2.25rem, transparent 70%, rgb(255 255 255 / 0.35) 92%, rgb(0 0 0 / 0.04)), var(--color-note);
+  color: var(--color-text);
+}
+.c-sticky-note__text { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.c-sticky-note--short .c-sticky-note__text { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.c-sticky-note__name { font-family: var(--font-code); font-size: 0.8125rem; }
+.c-sticky-note__stars { display: block; margin-block-start: 0.125rem; font-size: 1rem; letter-spacing: 0.1em; }
+
+/* Lifted by its bottom edge while the top stays stuck: see lift.ts. The shadow stays behind
+   on the screen and softens. */
+.c-sticky-note__paper { transform-origin: 50% 0; transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.c-sticky-note__paper::after { content: ""; position: absolute; z-index: -1; inset: 0; border-end-end-radius: inherit; background: linear-gradient(rgb(0 0 0 / 0.14), transparent 22%, transparent 55%, rgb(255 255 255 / 0.4)); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.c-sticky-note.is-lifted { z-index: 1; transition: none; }
+.is-lifted .c-sticky-note__paper { transform: rotateX(var(--lift)); }
+.is-lifted .c-sticky-note__paper::after { opacity: 1; }
+.c-sticky-note.is-lifted::before { translate: 0 0.75rem; box-shadow: 0 1.75rem 2rem 0.25rem rgb(1 0 19 / 0.5); }
+@media (prefers-reduced-motion: reduce) { .c-sticky-note, .c-sticky-note::before, .c-sticky-note__paper, .c-sticky-note__paper::after { transition: none; } }
