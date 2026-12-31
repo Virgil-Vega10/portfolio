@@ -70,15 +70,15 @@ export default defineConfig({
           {
             type: 'object',
             name: 'directory',
-            label: 'Services (phone book)',
+            label: 'Services (yellow pages)',
             fields: [
               {
                 type: 'object',
-                name: 'cover',
-                label: 'Cover',
+                name: 'header',
+                label: 'Small print along the top',
                 fields: [
-                  { type: 'string', name: 'title', label: 'Title', required: true },
-                  { type: 'string', name: 'text', label: 'Bottom line' },
+                  { type: 'string', name: 'left', label: 'Left page' },
+                  { type: 'string', name: 'right', label: 'Right page' },
                 ],
               },
               { type: 'string', name: 'title', label: 'Title', required: true },

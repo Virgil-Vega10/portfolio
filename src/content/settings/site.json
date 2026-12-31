@@ -42,9 +42,9 @@
     "text": "Based in Dallas, Texas, I’ve been a web developer for 10+ years. The websites I build are the bridge that connects companies to the people who need them."
   },
   "directory": {
-    "cover": {
-      "title": "The Virgil Pages",
-      "text": "Dallas, Texas"
+    "header": {
+      "left": "The Virgil Pages",
+      "right": "Dallas, Texas"
     },
     "title": "Here are some of the services I offer:",
     "services": [
@@ -117,7 +117,7 @@
       },
       {
         "name": "Blog Writing",
-        "note": "No AI assistance here.",
+        "note": "No AI assistance for this one",
         "icon": "pen",
         "look": "dark"
       },

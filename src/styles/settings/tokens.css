@@ -31,10 +31,10 @@
   --color-room-top: #010108;
   --color-room-bottom: #010013;
 
-  /* The phone book: its paper, its page edges and its cover. */
-  --color-directory: #ffdf4f;
-  --color-directory-edge: #d9ae00;
-  --color-directory-cover: #ffcc00;
+  /* The yellow pages: soft paper and worn ink. */
+  --color-directory: #fff3b8;
+  --color-directory-light: #fffbe8;
+  --color-directory-ink: #0b0906;
 
   /* The chat window, before it becomes a terminal. */
   --color-chat: #faf9f5;
