@@ -9,7 +9,29 @@
   },
   "about": {
     "title": "You want something human.",
-    "text": "Based in Dallas, Texas, I’ve been a web developer for 10+ years. The websites I build are the bridge that connects companies to the people who need them."
+    "text": "Based in Dallas, Texas, I’ve been a web developer for 10+ years. The websites I build are the bridge that connects companies to the people who need them.",
+    "chat": {
+      "messages": [
+        {
+          "from": "you",
+          "text": "Can you make my website feel human?"
+        },
+        {
+          "from": "claude",
+          "text": "Honestly? That part takes a human."
+        },
+        {
+          "from": "you",
+          "text": "Know any?"
+        },
+        {
+          "from": "claude",
+          "text": "One. Dallas, Texas. 10+ years."
+        }
+      ],
+      "command": "ssh virgil@dallas",
+      "reply": "Connected. Hi there, I’m Virgil."
+    }
   },
   "dark": {
     "title": "The black section",

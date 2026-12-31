@@ -25,6 +25,13 @@
   --color-on-dark: var(--color-white);
   --color-on-dark-muted: var(--color-grey-300);
 
+  /* The chat window, before it becomes a terminal. */
+  --color-chat: #faf9f5;
+  --color-chat-bubble: #ece9df;
+  --color-chat-line: #dcd8cc;
+  --color-chat-accent: #c6613f;
+  --font-chat: ui-serif, Georgia, serif;
+
   --font-body: "Figtree Variable", system-ui, sans-serif;
   --font-code: "Red Hat Mono", ui-monospace, monospace;
 

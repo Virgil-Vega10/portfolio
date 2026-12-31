@@ -1,13 +1,22 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import ChatTerminal from './ChatTerminal.astro';
+
 interface Props {
   title: string;
   text: string;
+  chat: { messages: { from: string; text: string }[]; command: string; reply: string };
 }
-const { title, text } = Astro.props;
+const { title, text, chat } = Astro.props;
 ---
-<section class="c-about">
+<section class="c-about js-pin-tall">
   <div class="c-about__inner">
     <h2 class="c-about__title">{title}</h2>
+    <div class="c-about__chat"><ChatTerminal {...(chat as ComponentProps<typeof ChatTerminal>)} /></div>
     <p class="c-about__text">{text}</p>
   </div>
 </section>
+<script>
+  import { pinTall } from '../scripts/pin-tall';
+  document.querySelectorAll<HTMLElement>('.js-pin-tall').forEach(pinTall);
+</script>

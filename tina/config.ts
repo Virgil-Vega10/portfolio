@@ -36,6 +36,25 @@ export default defineConfig({
             fields: [
               { type: 'string', name: 'title', label: 'Title', required: true },
               { type: 'string', name: 'text', label: 'Text', required: true, ui: { component: 'textarea' } },
+              {
+                type: 'object',
+                name: 'chat',
+                label: 'Chat that becomes a terminal',
+                fields: [
+                  {
+                    type: 'object',
+                    name: 'messages',
+                    label: 'Messages',
+                    list: true,
+                    fields: [
+                      { type: 'string', name: 'from', label: 'From', options: ['you', 'claude'] },
+                      { type: 'string', name: 'text', label: 'Text' },
+                    ],
+                  },
+                  { type: 'string', name: 'command', label: 'Command typed in the terminal' },
+                  { type: 'string', name: 'reply', label: 'Reply to the command' },
+                ],
+              },
             ],
           },
           {

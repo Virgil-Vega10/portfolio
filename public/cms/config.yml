@@ -36,6 +36,25 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Text, widget: text }
+              - name: chat
+                label: Chat that becomes a terminal
+                widget: object
+                fields:
+                  - name: messages
+                    label: Messages
+                    widget: list
+                    hint: Four short ones fit the window.
+                    fields:
+                      - name: from
+                        label: From
+                        widget: select
+                        default: you
+                        options:
+                          - { label: You, value: you }
+                          - { label: Claude, value: claude }
+                      - { name: text, label: Text, widget: string }
+                  - { name: command, label: Command typed in the terminal, widget: string }
+                  - { name: reply, label: Reply to the command, widget: string }
           - name: dark
             label: Black section
             widget: object

@@ -18,11 +18,17 @@
 
 @media (min-width: 48rem) {
   .c-about { --margin: 2.5rem; }
-  .c-about__text { align-self: flex-end; }
+}
+
+/* The words on the left, the chat on the right. */
+@media (min-width: 66rem) {
+  .c-about__inner { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); }
+  .c-about__text { align-self: end; }
+  .c-about__chat { grid-area: 1 / 2 / span 2; align-self: center; }
 }
 
 /* On shorter screens the text may not fit, so nothing stays put there. */
-@media (min-height: 36rem) { .c-about { position: sticky; inset-block-start: -1px; } } /* -1px hides a sliver of the hero */
+@media (min-height: 36rem) { .c-about { position: sticky; inset-block-start: calc(var(--pin-offset, 0px) - 1px); } } /* -1px hides a sliver of the hero */
 
 /* What is covered drifts up more slowly than the card that covers it. */
 @media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
