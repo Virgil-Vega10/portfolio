@@ -1,9 +1,9 @@
-// Shuffles the scraps of the collage when it comes into view, then settles each letter
-// on its plain typeface, left to right. With reduced motion only the plain word shows.
+// When the collage comes into view, each letter switches scraps a few times on its own
+// timing, then settles on its plain typeface. With reduced motion only the plain word shows.
 const SCRAPS = 12; // c-collage__paper--1 and up, in collage.css
-const SHUFFLE = 3200;
-const TICK = 110;
-const SETTLE = 260;
+const SWITCHES = 5;
+const HOLD = [250, 650]; // shortest and longest time a scrap stays, in ms
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function enableCollage(collage: HTMLElement): void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -25,21 +25,20 @@ export function enableCollage(collage: HTMLElement): void {
   letters.forEach((_, index) => swap(index));
   collage.classList.add('is-shuffling');
 
+  const hold = () => wait(HOLD[0] + Math.random() * (HOLD[1] - HOLD[0]));
+  const play = async (letter: HTMLElement, index: number) => {
+    for (let count = 0; count < SWITCHES; count += 1) {
+      await hold();
+      swap(index);
+    }
+    await hold();
+    letter.classList.add('is-settled');
+  };
+
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    const start = performance.now();
-    let turn = 0;
-    const timer = setInterval(() => {
-      const settled = Math.floor((performance.now() - start - SHUFFLE) / SETTLE);
-      letters.forEach((letter, index) => {
-        if (index <= settled) letter.classList.add('is-settled');
-        // A third of the letters change on each tick, so the word never holds still.
-        else if ((index + turn) % 3 === 0) swap(index);
-      });
-      turn += 1;
-      if (settled >= letters.length - 1) clearInterval(timer);
-    }, TICK);
+    letters.forEach(play);
   }, { threshold: 0.8 });
   observer.observe(collage);
 }
