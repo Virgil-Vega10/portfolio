@@ -28,13 +28,19 @@
 .c-directory__entry--ad .c-directory__icon { width: 2.25rem; height: 2.25rem; }
 .c-directory__entry--ad .c-directory__name { font-size: 1.375rem; font-weight: 800; }
 .c-directory__entry--boxed { --paper: rgb(255 251 232 / 0.55); --ink: var(--color-directory-ink); outline: 1px solid; outline-offset: -8px; }
-.c-directory__entry--dark { --paper: rgb(11 9 6 / 0.96); --ink: var(--color-directory); border-color: transparent; }
-.c-directory__entry--blue { --paper: rgb(24 24 136 / 0.96); --ink: var(--color-directory-light); border-color: transparent; }
+.c-directory__entry--dark { --paper: rgb(11 9 6 / 0.85); --ink: var(--color-directory); border-color: transparent; }
+.c-directory__entry--blue { --paper: rgb(24 24 136 / 0.85); --ink: var(--color-directory-light); border-color: transparent; }
 /* The line of a listing would double the edge of the ad above it. */
 .c-directory__entry--ad + .c-directory__entry:not(.c-directory__entry--ad) { border-block-start-color: transparent; }
 .c-directory__page--right .c-directory__entry:first-child:not(.c-directory__entry--ad) { border-block-start-color: transparent; }
 
 .c-directory__closing { display: grid; gap: 0.75rem; margin-block: 0.75rem 1.5rem; padding: 1.5rem; border: 0.375rem solid; background: rgb(255 251 232 / 0.55); font-size: 1.25rem; font-weight: 700; line-height: 1.35; text-wrap: pretty; scroll-margin-block-start: 45vh; }
+
+/* Hovering over a service lets the others recede. Those still without ink stay blank. */
+@media (hover: hover) {
+  .c-directory__entry { transition: opacity 0.5s, filter 0.5s; }
+  .c-directory:has(.c-directory__entry:hover) .c-directory__entry:not(:hover, .is-blank) { opacity: 0.4; filter: blur(1.5px); }
+}
 
 /* Ink soaking into the paper: a few blots spread until they have run together. The line
    between the columns is ruled instead. */
