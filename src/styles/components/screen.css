@@ -6,7 +6,7 @@
   align-content: center;
   justify-items: center;
   min-height: 100svh;
-  padding: 4rem 1.25rem;
+  padding: 4rem 1.25rem var(--space-xl);
   overflow: clip;
   background:
     radial-gradient(60% 45% at 78% 108%, var(--color-screen-glow), transparent),
@@ -35,14 +35,20 @@
   .c-screen__notes--below { grid-area: below; flex-flow: wrap; gap: 2.5rem; align-items: start; justify-content: center; }
 }
 @media (min-width: 75rem) {
-  /* The notes hang around the window, over its edges, and all of it fits on one screen. */
-  .c-screen { grid-template: "left window right" auto "left below right" 1fr / 20rem minmax(0, 36rem) 20rem; column-gap: 0; padding-block: max(2rem, (100svh - 44rem) / 2); }
-  .c-screen__window { width: calc(100% + 2rem); max-width: none; margin-block-start: 1rem; }
+  /* The notes spread out to the edges of the screen, and all of it fits on one. */
+  .c-screen {
+    grid-template: "left window right" auto "left below right" 1fr / 20rem minmax(0, 1fr) 20rem;
+    column-gap: clamp(0rem, 5vw - 3rem, 4rem);
+    align-content: stretch;
+    padding: 2rem max(1.25rem, 4vw, (100vw - 112rem) / 2) var(--space-xl);
+  }
+  .c-screen__window { max-width: 36rem; margin-block-start: clamp(0rem, 8svh - 2rem, 4rem); }
   .c-screen__text { min-height: 15.5rem; }
-  .c-screen__notes { gap: 1.25rem; }
-  .c-screen .c-screen__notes { margin-block-start: 0; }
-  .c-screen .c-screen__notes--left { margin-block-start: 2.5rem; }
-  .c-screen .c-screen__notes--below { flex-wrap: nowrap; gap: 1rem; margin-block-start: -1.5rem; padding-inline: 1.25rem; }
-  .c-screen__notes--below > :nth-child(even) { margin-block-start: 2rem; }
+  .c-screen .c-screen__notes { gap: 1.25rem; justify-content: space-between; margin-block-start: 0; }
+  .c-screen .c-screen__notes--left { padding-block-start: clamp(0rem, 6svh - 1.5rem, 3rem); }
+  .c-screen .c-screen__notes--right { padding-block-end: clamp(0rem, 10svh - 3rem, 5rem); }
+  .c-screen .c-screen__notes--below { flex-wrap: nowrap; align-items: end; max-width: 48rem; }
+  .c-screen__notes--below > * { max-width: 17.5rem; }
+  .c-screen__notes--below > :nth-child(odd) { margin-block-end: clamp(1rem, 8svh - 2rem, 5rem); }
   .c-screen .c-sticky-note__paper { min-height: 13rem; }
 }

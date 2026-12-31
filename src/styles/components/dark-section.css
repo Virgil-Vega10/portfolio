@@ -4,6 +4,7 @@
   position: relative;
   z-index: 1;
   overflow-x: clip;
+  padding-block-end: var(--space-xl);
   background: linear-gradient(var(--color-room-top), var(--color-room-bottom));
   color: var(--color-on-dark);
 }

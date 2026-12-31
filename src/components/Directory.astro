@@ -20,7 +20,7 @@ const pages = [
 const iconOf = (name?: string) => icons[name as keyof typeof icons];
 ---
 {/* Yellow pages that fill the section. The ink soaks into them on scroll. */}
-<section class="c-directory js-ink-paper js-pin-tall">
+<section id="services" class="c-directory js-ink-paper js-pin-tall">
   {pages.map(({ list, header }, page) => (
     <div class:list={['c-directory__page', page === 0 ? 'c-directory__page--left' : 'c-directory__page--right']}>
       <div class="c-directory__inner">

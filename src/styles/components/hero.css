@@ -6,8 +6,8 @@
      the graph paper, 1.2 times as large, are whole pixels and all their lines are sharp. */
   --greeting: round(min(75px, (100cqw - 2 * var(--margin)) / 6.6), 1.66667px);
   --margin: 1.25rem;
-  --top: 1.5rem;
-  --words: calc(var(--greeting) * 2.64 + 11rem); /* height of everything above the portrait */
+  --top: 7rem; /* leaves room for the row with the logo */
+  --words: calc(var(--greeting) * 2.64 + 16.5rem); /* height of everything above the portrait */
   --portrait: min(115cqw, max(18rem, 100svh - var(--words)) * 1.036);
   --item-width: 11rem;
   --start-greeting: 0.1s;
@@ -76,13 +76,14 @@
 @media (min-width: 66rem) {
   .c-hero {
     --margin: 2.5rem;
-    --top: calc(var(--unit) * 39);
+    --top: calc(5rem + var(--unit) * 24);
     --unit: clamp(0.65px, min(100cqw / 1400, 100svh / 810), 1.6px);
     --greeting: round(var(--unit) * 75, 1.66667px);
     --portrait: calc(var(--unit) * 839);
     --item-width: calc(var(--unit) * 295);
   }
   .c-hero__stage { min-height: max(100svh, var(--unit) * 810); }
+  .c-hero__aside { max-width: calc(var(--unit) * 440); } /* ends before the face */
   .c-hero__portrait { position: absolute; inset-block-end: 0; inset-inline-start: 50%; margin: 0; translate: -50%; }
   .c-hero__marquee { inset-block-end: calc(var(--unit) * 90); }
 }

@@ -1,0 +1,71 @@
+/* A row at the top of the hero, and the menu that grows out of its button. */
+.c-nav {
+  --edge: 1.25rem;
+  --row: 3rem;
+  --ease-menu: cubic-bezier(0.6, 0, 0.3, 1);
+  position: absolute;
+  inset: 1.25rem var(--edge) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-end: 3.125rem; /* the button */
+  height: var(--row);
+}
+.c-nav__button {
+  position: fixed;
+  z-index: 50;
+  inset-block-start: 1.25rem;
+  inset-inline-end: calc(var(--edge) - 0.6875rem); /* the lines, not the button, line up with the margin */
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: var(--row);
+  height: var(--row);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color 0.3s, translate 0.35s ease-out;
+}
+.c-nav__button.is-on-dark { color: var(--color-on-dark); }
+.c-nav__button.is-away:not(:focus-visible) { translate: 0 -5rem; }
+.c-nav__line { width: 1.625rem; height: 2px; background: currentColor; transition: transform 0.45s var(--ease-menu), opacity 0.2s; }
+.c-nav__button:hover .c-nav__line:nth-child(2) { transform: scaleX(0.6); }
+.is-menu-open .c-nav__button { color: var(--color-on-dark); translate: none; }
+.is-menu-open .c-nav__line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.is-menu-open .c-nav__line:nth-child(2) { opacity: 0; }
+.is-menu-open .c-nav__line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.c-nav__link { position: relative; z-index: 1; }
+.c-nav__logo { position: relative; z-index: 1; color: var(--color-text); }
+
+.c-nav__shade { position: fixed; z-index: 39; inset: 0; background: rgb(5 7 15 / 0.4); opacity: 0; visibility: hidden; transition: opacity 0.6s, visibility 0s 0.6s; }
+.is-menu-open .c-nav__shade { opacity: 1; visibility: visible; transition: opacity 0.6s; }
+
+.c-nav__menu {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto auto;
+  width: min(32rem, 100%);
+  height: 100dvh;
+  overflow: auto;
+  background: var(--color-surface-dark);
+  box-shadow: inset 1px 0 rgb(255 255 255 / 0.14); /* its edge, over the dark sections */
+  color: var(--color-on-dark);
+  visibility: hidden;
+  clip-path: circle(0 at var(--x, 0) var(--y, 0));
+  transition: clip-path 0.6s var(--ease-menu), visibility 0s 0.6s;
+}
+.is-menu-open .c-nav__menu { visibility: visible; clip-path: circle(var(--reach, 150vmax) at var(--x, 0) var(--y, 0)); transition: clip-path 0.9s var(--ease-menu); }
+.c-nav__list { display: flex; flex-direction: column; justify-content: center; min-height: 100%; margin: 0; padding: 5.5rem var(--edge) 3rem; list-style: none; }
+.c-nav__item { opacity: 0; translate: 0 1rem; transition: opacity 0.2s, translate 0s 0.6s; }
+.is-menu-open .c-nav__item { --wait: calc(0.3s + var(--index) * 0.06s); opacity: 1; translate: none; transition: opacity 0.4s var(--wait), translate 0.5s var(--wait) ease-out; }
+.c-nav__place { display: flex; align-items: baseline; gap: 1.25rem; padding-block: 0.12em; color: inherit; font-size: clamp(1.5rem, 8svh, 4rem); line-height: 1.15; text-decoration: none; }
+.c-nav__number { font-family: var(--font-code); font-size: 0.875rem; }
+.c-nav__label { background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.35s ease-out; }
+.c-nav__place:is(:hover, :focus-visible) .c-nav__label { background-size: 100% 3px; }
+.c-nav__menu :focus-visible, .is-menu-open .c-nav__button:focus-visible { outline-color: currentColor; }
+
+@media (min-width: 66rem) { .c-nav { --edge: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .c-nav * { transition: none !important; } }

@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import PromptLink from './PromptLink.astro';
+
+interface Props { link?: { label: string; url: string } }
+const { link } = Astro.props;
+const places = [
+  { label: 'About', url: '#about' },
+  { label: 'Work', url: '#work' },
+  { label: 'Services', url: '#services' },
+  { label: 'Reviews', url: '#reviews' },
+  { label: 'Contact', url: '#contact' },
+];
+---
+<header class="c-nav js-nav">
+  <a class="c-nav__logo" href="#" aria-label="Virgil V, back to the top"><Logo /></a>
+  {link?.label && <PromptLink class="c-nav__link" {...link} />}
+  <button class="c-nav__button js-menu-button" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+    <span class="c-nav__line"></span><span class="c-nav__line"></span><span class="c-nav__line"></span>
+  </button>
+  <div class="c-nav__shade js-menu-shade"></div>
+  <nav class="c-nav__menu js-menu" id="menu" aria-label="Main" inert>
+    <ul class="c-nav__list">
+      {places.map(({ label, url }, index) => (
+        <li class="c-nav__item" style={`--index: ${index}`}>
+          <a class="c-nav__place" href={url}><span class="c-nav__number" aria-hidden="true">0{index + 1}</span><span class="c-nav__label">{label}</span></a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<script>
+  import { prepareMenu } from '../scripts/menu';
+  document.querySelectorAll<HTMLElement>('.js-nav').forEach(prepareMenu);
+</script>

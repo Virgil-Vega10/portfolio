@@ -13,7 +13,7 @@ const { title, text, chat } = Astro.props;
 const words = title.trim().split(/\s+/);
 const last = words.pop() ?? '';
 ---
-<section class="c-about js-pin-tall">
+<section id="about" class="c-about js-pin-tall">
   <div class="c-about__inner">
     <h2 class="c-about__title">
       <span class="u-visually-hidden">{title}</span>

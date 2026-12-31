@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Directory from '../components/Directory.astro';
@@ -8,11 +9,11 @@ import DarkSection from '../components/DarkSection.astro';
 import site from '../content/settings/site.json';
 ---
 <Base title={site.title}>
+  <Nav link={site.link} />
   <Hero
     greeting={site.greeting}
     tagline={site.tagline}
     aside={site.aside}
-    link={site.link}
   />
   <About {...site.about} />
   <DarkSection {...site.dark} link={site.link} />
