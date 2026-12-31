@@ -6,6 +6,7 @@
   --color-white: #ffffff;
   --color-grey-300: #c3c8d4;
   --color-grey-700: #565656;
+  --color-blue-400: #6f66ff; /* the same blue, bright enough to read on black */
   --color-blue-700: #0d00bc;
 
   /* Sampled from the pencil portrait: its lines, its shading and its guide marks. */
@@ -24,6 +25,7 @@
   --color-surface-dark: var(--color-midnight-950);
   --color-on-dark: var(--color-white);
   --color-on-dark-muted: var(--color-grey-300);
+  --color-accent-on-dark: var(--color-blue-400);
 
   /* The dark section fades from almost black to a touch of navy. */
   --color-room-top: #010108;
