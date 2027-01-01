@@ -2,6 +2,11 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# A newer PHP for this folder only. The account stays on the old one, which other sites need.
+<IfModule LiteSpeed>
+AddHandler application/x-httpd-alt-php83 .php
+</IfModule>
+
 # Only the contact form's script may run.
 <FilesMatch "\.(php|php[0-9]|phtml|phar)$">
 Require all denied
