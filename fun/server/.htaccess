@@ -1,0 +1,28 @@
+# The rules of fun.virgilv.com.
+Options -Indexes
+DirectoryIndex index.html
+
+# A newer PHP for this folder only. The account stays on the old one, which other sites need.
+<IfModule LiteSpeed>
+AddHandler application/x-httpd-alt-php83 .php
+</IfModule>
+
+# Only the script of the form may run.
+<FilesMatch "\.(php|php[0-9]|phtml|phar)$">
+Require all denied
+</FilesMatch>
+<FilesMatch "^contact\.php$">
+Require all granted
+</FilesMatch>
+# The uploader's own notes.
+<FilesMatch "^\.ftp-deploy-sync-state\.json$">
+Require all denied
+</FilesMatch>
+
+# The Android app of Basil Brawl.
+AddType application/vnd.android.package-archive .apk
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

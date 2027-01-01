@@ -1,0 +1,7 @@
+/* The row at the top without a menu button. */
+.c-nav.c-nav--plain { z-index: 2; padding-inline-end: 0; }
+/* The smallest phones. */
+@media (max-width: 22rem) {
+  .c-nav--plain .c-nav__logo { --logo-height: 1.0625rem; }
+  .c-nav--plain .c-nav__link { font-size: 0.8125rem; white-space: nowrap; }
+}

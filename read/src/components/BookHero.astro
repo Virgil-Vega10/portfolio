@@ -15,7 +15,7 @@ const split = spaces.sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))
 const halves = [greeting.slice(0, split), greeting.slice(split + 1)].filter(Boolean);
 const letters = Math.max(...halves.map((half) => half.length));
 ---
-<section class="c-book-hero" style={`--longest: ${letters}`}>
+<section class="c-book-hero js-book-hero" style={`--longest: ${letters}`}>
   <script is:inline>
     // Without JavaScript, or with reduced motion, the finished hero just shows.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('is-playing');
@@ -31,3 +31,8 @@ const letters = Math.max(...halves.map((half) => half.length));
     </div>
   </div>
 </section>
+
+<script>
+  import { tiltToMouse } from '../../../src/scripts/tilt';
+  tiltToMouse(document.querySelector<HTMLElement>('.js-book-hero .js-book')!);
+</script>

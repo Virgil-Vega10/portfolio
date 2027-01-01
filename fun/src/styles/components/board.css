@@ -1,0 +1,61 @@
+/* The cards lie flat on a table that is tilted away. --size is the width and height of the whole drawing. */
+.c-board {
+  --card: calc(var(--size) * 0.152);
+  --gap: calc(var(--card) * 0.07);
+  --high: calc(var(--card) * 0.012); /* how thick a card is */
+  --lift: calc(var(--card) * 0.035); /* of its shadow */
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: calc(var(--size) * 0.8);
+  perspective: calc(var(--size) * 2.4);
+}
+.c-board__table { display: grid; grid-template-columns: repeat(5, var(--card)); gap: var(--gap); transform: rotateX(50deg) rotateZ(-30deg); transform-style: preserve-3d; }
+.c-board__spot { position: relative; aspect-ratio: 7 / 5; transform-style: preserve-3d; }
+/* The shadows are the thickness: in this direction they point straight down on the screen. */
+.c-board__card { position: absolute; inset: 0; border-radius: 9%/12.6%; box-shadow: calc(var(--high) * -0.5) calc(var(--high) * 0.87) 0 #d6c5a3, calc(var(--high) * -1) calc(var(--high) * 1.73) 0 #c2af8a, calc(var(--lift) * -2.5) calc(var(--lift) * 5) calc(var(--lift) * 4) rgb(59 41 28 / 0.35); transform-style: preserve-3d; }
+.c-board__back,
+.c-board__front { position: absolute; inset: 0; border-radius: inherit; backface-visibility: hidden; }
+/* Both are drawings of a playing card that lies on its side. */
+.c-board__back, .c-board__front { background: #fffdf7; font: 700 1rem "Zilla Slab", Rockwell, serif; }
+.c-board__card svg { display: block; width: 100%; height: 100%; }
+.c-board__front { transform: rotateX(180deg); }
+.c-board__card--up { transform: rotateX(180deg); box-shadow: calc(var(--high) * -0.5) calc(var(--high) * -0.87) 0 #d6c5a3, calc(var(--high) * -1) calc(var(--high) * -1.73) 0 #c2af8a, calc(var(--lift) * -2.5) calc(var(--lift) * -5) calc(var(--lift) * 4) rgb(59 41 28 / 0.35); }
+
+.c-board__piece {
+  --tall: calc(var(--card) * 0.03);
+  --color: #4c2f1d;
+  --side: #2e1b0f;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: inset 0 0 0 calc(var(--card) * 0.012) rgb(255 253 247 / 0.35), calc(var(--tall) * -0.5) calc(var(--tall) * 0.87) 0 var(--side), calc(var(--tall) * -1) calc(var(--tall) * 1.73) 0 var(--side), calc(var(--tall) * -1.5) calc(var(--tall) * 2.6) 0 var(--side), calc(var(--tall) * -2.5) calc(var(--tall) * 5) calc(var(--tall) * 4) rgb(59 41 28 / 0.5);
+  color: #fffdf7;
+  transform: translateZ(calc(var(--card) * 0.1));
+}
+.c-board__piece--blue { --color: #3d5191; --side: #26356a; border-radius: 24%; }
+.c-board__piece svg { width: 70%; height: 70%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .c-board__spot { animation: deal 0.6s calc(0.5s + var(--i) * 0.035s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .is-playing .c-board__card--up { animation: turn-over 0.7s calc(1.9s + var(--i) * 0.03s) ease-in-out backwards; }
+  .is-playing .c-board__piece { animation: land 0.5s calc(2.8s + var(--i) * 0.02s) cubic-bezier(0.3, 0, 0.3, 1.3) backwards; }
+  /* One piece keeps moving: to the card beside it, and back. */
+  .is-playing .c-board__piece--hops { animation: land 0.5s calc(2.8s + var(--i) * 0.02s) cubic-bezier(0.3, 0, 0.3, 1.3) backwards, hop 7s 5s ease-in-out infinite; }
+}
+@keyframes deal { from { opacity: 0; transform: translate3d(calc(var(--size) * 0.5), calc(var(--size) * -0.4), calc(var(--size) * 0.3)) rotateZ(50deg); } }
+@keyframes turn-over { from { transform: rotateX(0deg); } 50% { transform: translateZ(calc(var(--card) * 0.5)) rotateX(90deg); } }
+@keyframes land { from { opacity: 0; transform: translateZ(calc(var(--card) * 1.6)); } }
+@keyframes hop {
+  0%, 30%, 100% { transform: translateZ(calc(var(--card) * 0.1)); }
+  36% { transform: translate3d(calc((var(--card) + var(--gap)) * 0.5), 0, calc(var(--card) * 0.75)); }
+  42%, 80% { transform: translate3d(calc(var(--card) + var(--gap)), 0, calc(var(--card) * 0.1)); }
+  86% { transform: translate3d(calc((var(--card) + var(--gap)) * 0.5), 0, calc(var(--card) * 0.75)); }
+  92% { transform: translateZ(calc(var(--card) * 0.1)); }
+}

@@ -1,0 +1,398 @@
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14151a;--mute:#5b5e69;--panel:#f6f6f4;--edge:#14151a;--line:#d9dade;--P:#d8342b;--K:#1c8a4c;--L:#f2b91d;--ok:#0b6e86;--bad:#c4161c;--dots:radial-gradient(circle,#14151a 1.100px,transparent 1.500px) 0 0/8px 8px}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree Variable",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Figtree Variable",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.lede{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.first{display:grid;gap:24px;margin-top:22px}
+@media(min-width:900px){.first{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.panel{border:1.500px solid var(--edge);border-radius:4px;background:var(--bg);padding:14px}
+.slots{display:grid;gap:12px}
+.slot{border:1.500px solid var(--edge);border-radius:4px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+.slot.empty{border-style:dashed;color:var(--mute)}
+.slotrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+select,button,input{font:inherit;font-size:16px;color:var(--ink)}
+select,input{border:1px solid var(--edge);border-radius:4px;background:var(--bg);padding:8px 10px;min-height:44px;width:100%}
+button{border:1.500px solid var(--edge);border-radius:4px;background:var(--bg);padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700}
+button:hover{background:var(--panel)}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--K);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg)}
+button.primary:hover{opacity:.88}
+.x{padding:8px 12px}
+.meta{font-size:14px;color:var(--mute);line-height:1.45}
+.meta b{color:var(--ink);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fig{position:relative;min-height:300px;border:1.500px solid var(--edge);border-radius:4px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scale{margin-top:16px}
+.track{position:relative;height:18px;border:1px solid var(--edge);border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--K) 25%,var(--bg)),var(--bg) 50%,color-mix(in srgb,var(--P) 25%,var(--bg)))}
+.zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 30%,transparent);border-inline:2px solid var(--ok)}
+.pin{position:absolute;top:-8px;width:6px;height:30px;background:var(--ink);transform:translateX(-50%);transition:left .25s}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.power{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:16px}
+.plbl{font-family:"Figtree Variable",system-ui,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,26px)}
+.pnum{font-family:"Figtree Variable",system-ui,sans-serif;font-weight:800;font-size:clamp(32px,4vw,44px);line-height:.9;font-variant-numeric:tabular-nums}
+.pnum.over{color:var(--bad)}
+.pcap{font-size:16px;font-weight:700;color:var(--mute)}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:12px}
+.big{font-family:"Figtree Variable",system-ui,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1}
+.dd{display:grid;gap:2px;font-size:13px;font-weight:700;color:var(--mute)}
+.dd select{width:auto;min-width:9em;color:var(--ink);font-weight:400}
+.dd input{width:260px;max-width:100%;color:var(--ink);font-weight:400}
+.filters{align-items:end}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15px}
+.tag{font-size:13px;font-weight:700;padding:1px 7px;border:1px solid currentColor;border-radius:3px;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.info{color:var(--mute)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 7px;margin:2px 3px 0 0;border:1px solid var(--edge);border-radius:4px;white-space:nowrap}
+.chip.na{opacity:.4;text-decoration:line-through;border-style:dashed}
+.tP{background:var(--P);color:#fff}.tK{background:var(--K);color:#fff}.tL{background:var(--L);color:#111}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.filters input{max-width:260px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.card{text-align:left;display:grid;gap:4px;padding:10px;border:1.500px solid var(--edge);border-radius:4px;background:var(--bg);font-weight:400}
+.card .nm{font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.card .rk{color:var(--mute);font-size:13px;white-space:nowrap}
+.card.in{background:var(--panel);opacity:.55}
+.presets{display:grid;gap:8px}
+.pre{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-block:6px}
+.pre .n{font-family:"Figtree Variable",system-ui,sans-serif;font-weight:800;font-size:18px}
+.pw{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pw .bar{position:relative;flex:0 1 200px;height:12px;border:1px solid var(--edge);border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--K) 25%,var(--bg)),var(--bg) 50%,color-mix(in srgb,var(--P) 25%,var(--bg)))}
+.pw .bar i{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);transform:translateX(-50%)}
+.pw .bar b{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--mute)}
+.pw .pv{font-family:"Figtree Variable",system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--ink);min-width:2.2ch;text-align:right}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+#msg{min-height:1.4em;font-size:14px;font-weight:700;margin-top:8px}
+@media(max-width:600px){.slotrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slotrow .x{grid-column:1/-1}.pre{grid-template-columns:2em minmax(0,1fr) auto}.fig{min-height:240px}}
+@media(prefers-reduced-motion:reduce){.pin{transition:none}}
+.tP,.tK,.tL{border-color:transparent}.chip.na{border-color:var(--edge)}
+.card,.slot.empty,.pre{transition:background-color .15s}.card{border-color:var(--line);padding:12px}.card:hover{border-color:var(--edge)}.card .chip{margin-top:4px}
+.slot.empty{border-color:#a9abb4}.panel{padding:clamp(14px,2vw,22px)}button{font-weight:600}button.primary{background:var(--ink)}
+/* The opening: dots that fade out, as in a manga panel. */
+.open{position:relative;overflow:hidden;border-bottom:1.500px solid var(--edge)}.open::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.5;mask:linear-gradient(250deg,#000,transparent 46%)}
+.open>*{position:relative}.open .lede{font-size:18px;color:var(--ink);max-width:56ch}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:1.500px solid var(--edge);border-radius:4px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:translate .15s,box-shadow .15s}.btn:hover{translate:-2px -2px;box-shadow:4px 4px 0 var(--P)}.btn:focus-visible,.film:focus-visible{outline:3px solid var(--K);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rule{border-top:1.500px solid var(--edge)}
+section p{max-width:56ch;margin:0 0 20px;font-size:17px}section h2{text-wrap:balance}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.film{position:relative;display:block;aspect-ratio:16/9;border:1.500px solid var(--edge);border-radius:4px;overflow:hidden;background:#000;color:#fff}.film img,.film iframe{display:block;width:100%;height:100%;object-fit:cover;border:0}.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--ink);border:3px solid #fff;display:grid;place-items:center;transition:scale .15s}.play svg{width:34px}.film:hover .play{scale:1.1;background:var(--P)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:24px}.head>div{flex:1 1 420px}.head p{margin:0}
+.panels{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:12px}.panels>div{border:1.500px solid var(--edge);border-radius:4px;background:#fff;padding:20px 22px}.panels h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 10px}.panels dl+h3{margin-top:22px}
+.panels ol{margin:0;padding:0;list-style:none;counter-reset:n}.panels li{counter-increment:n;display:flex;gap:12px;padding:5px 0;border-top:1px solid var(--line)}.panels li::before{content:counter(n);font-weight:800;min-width:1ch}.panels dl{margin:0;display:grid;grid-template-columns:auto 1fr}.panels dd{padding-left:16px!important}.panels dt,.panels dd{margin:0;padding:5px 0;border-top:1px solid var(--line)}.panels dt{font-weight:700}.panels dd{color:var(--mute);text-align:right}
+.talk{position:relative;background:var(--L);border-top:1.500px solid var(--edge);border-bottom:1.500px solid var(--edge)}.talk::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.35;mask:linear-gradient(70deg,transparent 40%,#000)}
+.bubble{position:relative;max-width:640px;background:#fff;border:1.500px solid var(--edge);border-radius:28px;padding:clamp(22px,3vw,36px);margin-bottom:26px}.bubble::after{content:"";position:absolute;left:56px;bottom:-25px;width:34px;height:26px;background:#fff;border:solid var(--edge);border-width:0 0 1.500px 1.500px;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(to bottom right,#fff calc(50% - 1.500px),var(--edge) calc(50% - 1px))}
+.fine{border-top:1px solid var(--line)}.fine p{margin:0}
+@media(max-width:760px){.duo,.panels{grid-template-columns:minmax(0,1fr)}.head .btn,.duo .btn,.bubble .btn{width:100%;justify-content:center}.play{width:60px;height:60px}.open::before{mask:linear-gradient(215deg,#000,transparent 34%)}}
+@media(prefers-reduced-motion:reduce){.btn,.play{transition:none}}
+</style>
+
+<div class="band open"><div class="wrap">
+  <h1>Jump Ultimate Stars</h1>
+  <p class="lede">A fan page for a video game. It's like Smash, but for the Nintendo DS. I spent 30 days learning it and looking for people who still play. Here is what I found.</p>
+</div></div>
+<section class="band" aria-labelledby="videoT"><div class="wrap duo">
+  <a class="film" id="film" href="https://www.youtube.com/watch?v=pB-2hzzhn0w" target="_blank" rel="noopener"><img src="{home}uploads/dead-ds-fighting-game.webp" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></svg></span><span class="sr">Play the video: I Spent 30 Days in a Dead DS Fighting Game</span></a>
+  <div><h2 id="videoT">I spent 30 days in a dead DS fighting game</h2>
+  <p>The whole story, from my first match to the last one, and the people who still play.</p>
+  <a class="btn" href="https://www.youtube.com/watch?v=pB-2hzzhn0w" target="_blank" rel="noopener">Watch on YouTube</a></div>
+</div></section>
+<section class="band rule tools" aria-labelledby="toolsT"><div class="wrap">
+  <div class="head"><div><h2 id="toolsT">Deck making tools</h2>
+  <p>A document with the best version of every character, which supports to bring, and the best way to cause each status effect. These are the top picks.</p></div>
+  <a class="btn" href="https://docs.google.com/document/d/1kfRKRcQK-nImwt5Gf4KVEdbMKLi4v_AQCzmPhGTLPYw/" target="_blank" rel="noopener">Open the document</a></div>
+  <div class="panels">
+    <div><h3>Top tier</h3><ol><li>Taikoubou</li><li>Dio</li><li>Kenshin</li><li>Sasuke</li><li>Raoh</li><li>Kakashi</li><li>Killua</li><li>Hiei</li></ol></div>
+    <div><h3>Popular supports</h3><dl><dt>Trunks 3, Seiya 3</dt><dd>Beaten by one auto-guard help koma</dd><dt>Sena 3</dt><dd>Beaten by Seiya 2</dd></dl><h3>Damage and healing</h3><dl><dt>Kagura 3</dt><dd>Fast damage</dd><dt>Gon 3</dt><dd>Most damage</dd><dt>Satsuki 2</dt><dd>Best healing overall</dd></dl></div>
+    <div><h3>Status effects</h3><dl class="two"><dt>Stop</dt><dd>Sena 3</dd><dt>Paralysis</dt><dd>Shun 3</dd><dt>Confusion</dt><dd>Sena 2</dd><dt>Burn</dt><dd>Shishio 2</dd><dt>Freeze</dt><dd>Atobe 3</dd><dt>Shock</dt><dd>Lambo 3</dd><dt>Blindness</dt><dd>Ryotsu 2</dd><dt>Poison</dt><dd>Bianchi 3</dd></dl></div>
+  </div>
+</div></section>
+<section class="band talk" aria-labelledby="talkT"><div class="wrap">
+  <div class="bubble"><h2 id="talkT">Anyone want to play?</h2>
+  <p>People still play this online. They meet on the Discord server JUMP Ultimate Stars (Wiimmfi), where you can ask questions and find a match.</p>
+  <a class="btn" href="https://discord.gg/rhnf2SQETF" target="_blank" rel="noopener">Join the Discord server</a></div>
+</div></section>
+<main class="band"><div class="wrap">
+  <h2>Team builder</h2>
+  <p class="lede">Build a tournament-legal deck: pick 1–4 battle characters, choose their koma, and keep power at 100 or below. Every deck needs 3 free squares for supports and help.</p>
+
+  <div class="first">
+    <section aria-label="Team">
+      <div class="slots" id="slots"></div>
+      <div class="actions">
+        <button class="primary" id="fill2">Fill pair</button>
+        <button class="primary" id="fill3">Fill trio</button>
+        <button class="primary" id="fill4">Fill quad</button>
+        <button id="rand">Random team</button>
+        <button id="clear">Clear team</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </section>
+
+    <section class="panel" aria-label="Deck and balance">
+      <div class="fig" id="deck"><svg id="deckSvg" role="img" aria-label="Deck grid"></svg></div>
+      <div class="power"><span class="plbl">Power</span><span class="pnum" id="vpow">–</span><span class="pcap" id="vcap"></span></div>
+      <div class="scale">
+        <div class="track"><div class="zone" id="zone"></div><div class="pin" id="pin" hidden></div></div>
+        <div class="ends"><span>0</span><span>100 max</span></div>
+      </div>
+      <div class="verdict"><span class="big" id="vbig">No team yet</span><span class="meta" id="vsub"></span></div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </div>
+</div></main>
+
+<div class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Roster</h2>
+  <div class="filters">
+    <label class="dd">Search<input id="q" type="search" placeholder="Character or form"></label>
+    <label class="dd">Team size<select id="fSize"><option value="any">Any size</option><option value="1">Single</option><option value="2">Pair</option><option value="3">Trio</option><option value="4">Quad</option></select></label>
+    <label class="dd">Tier<select id="fTier"></select></label>
+    <label class="dd">Koma type<select id="fType"><option value="All">All types</option><option value="P">Power</option><option value="K">Knowledge</option><option value="L">Laughter</option></select></label>
+  </div>
+  <div class="roster" id="roster"></div>
+  <p class="meta" id="rcount" style="margin:20px 0 0"></p>
+  <p class="note">Tap a character to add them. Greyed-out koma would break the rules.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Ready-made teams</h2>
+  <p class="meta" style="margin:-6px 0 14px">Load one, then change it.</p>
+  <div class="presets" id="presets"></div>
+</div></div>
+
+<footer class="band fine"><div class="wrap"><p class="meta">This is an unofficial fan page. Jump Ultimate Stars and its characters belong to their owners, who did not make or approve it.</p></div></footer>
+
+<script>
+{
+const TN={P:'Power',K:'Knowledge',L:'Laughter'};
+const TIERS=['Top','High','Mid','Low','Bottom'];
+const RAW=[
+['Taikoubou','Top','5K|4K|6L|6K','Dakki, Sipuxiang, Ramenman','Goes fishing: regains SP while held'],
+['Dio','Top','6P|4P|5P|5K','Jonathan, Giorno, Taizo','Teleports behind an attacker while reading'],
+['Kenshin','Top','6P|6K|5P|4P','Yahiko, Kaoru, Seijuro Hiko','Dashes backward'],
+['Sasuke','Top','7K|8P|8K','Naruto, Orochimaru, Sa-chan','Substitution decoy: no damage for 3–4 s'],
+['Raoh','Top','8P|6P|7P','Toki, Yuria, Cascade','Gains SP; hold for more'],
+['Kakashi','Top','4K|6L|6K|5K','Naruto, Sakura, Sven','Substitution decoy: no damage for 3–4 s'],
+['Killua','Top','5K|4K','Gon, Kurapica, Robin','Restores SP while held'],
+['Hiei','Top','5P|4P','Yusuke, Kurama, Kakashi','Teleports above an attacker'],
+['Ichigo','High','7P:Bankai|8P:Bankai|6P|5P|4P','Ishida, Chad, Orihime · Bankai: Rukia, Renji, Yoruichi','Shout strengthens Y · Bankai: fights the Hollow mask for SP'],
+['Yusuke','High','6P|5P|4P','Kuwabara, Genkai, Neuro','Charge: stronger Y, longer forward+Y'],
+['Dr. Mashirito','High','6L|7L|4L|4K|5L|8L:Caramelman J','Hiruma, Dio, Bo-bobo · Caramelman J: Papillon, Frieza, Luffy','Drops fake items · Caramelman J: reads Jump for SP'],
+['Momotaro','High','6P|6K|5P|4P','Edajima, Jaki, Date','Restores a little SP'],
+['Vegeta','High','4P|6P|5P|5K','Goku, Frieza, Don Patch · Super (5–6): Piccolo, Trunks, Bulma','Hold to regain SP'],
+['Kenshiro','High','8P|7P|4P|5P|6P','Toki, Rei, Yuria','“Omae wa mou shindeiru”: freezes the opponent briefly'],
+['Naruto','High','7P:Kyuubi|8P:Kyuubi|6P|5P|4L|4P','Sakura, Gaara, Jiraiya · Kyuubi: Sakura, Kakashi, Sai','Substitution decoy · Kyuubi: hold to regain SP'],
+['Frieza','High','6P','Dio, Orochimaru, Sasuke','Hold to regain SP'],
+['Seiya','High','7P|8P:Gold|5P|6P|4P','Shiryu, Hyoga, Shun · Gold: Athena, Mu, Ryotsu','Restores a little SP'],
+['Tsuna','High','6L|4L|5L|6P','Takeshi, Hayato, Kinnikuman','Cowers so projectiles fly over'],
+['Rukia','High','5K|4K|6K','Renji, Kon, Byakuya','Sighs: the breath hits for no damage'],
+['Fuusuke','Mid','4K|5L|5K','Hiroyuki, Naruto, Chopper','Strengthens Y attacks'],
+['Sanji','Mid','5L|5P|6P|4P','Zoro, Nami, Bianchi','Makes food that heals the rest of the deck'],
+['Jotaro','Mid','6P|5K|5P|4P','Josuke, Jolyne, Yusuke','Poses for a little SP'],
+['Yoh','Mid','6K|4L|4K|5K','Anna, Manta, Joseph · 6-koma: Anna, Hao, Amidamaru','Up+Y powered without charging'],
+['Luffy','Mid','7P:Gear 2nd|8P:Gear 2nd|6L|6P|5P|4P','Usopp, Shanks, Cobra · Gear 2nd: Usopp, Robin, Cobra','Hold to restore health · Gear 2nd: steam powers forward+Y, up+Y'],
+['Gohan','Mid','4P|5P','Goku, Kuririn, Robin · SSJ2: Goku, Piccolo, Robin','Hold to regain SP'],
+['Gintoki','Mid','5L|7L|6L|6P|4L','Kagura or Katsura (guides differ), Shinpachi, Ryotsu','Reads Jump: hold to fill SP'],
+['Goku','Mid','8P:Vegetto|5P|4L|4P|6P|7P','Gohan, Kamesennin, Arale · SSJ: Vegeta, Gohan, Kuririn · Vegetto: Gotenks, Kamesennin, Mr. Satan','Hold to regain SP'],
+['Yugi','Mid','6K|5K|4K','Kaiba, Anzu, Bo-bobo','Swaps to another battle character'],
+['Don Patch','Mid','7L|5L|6L|4L','Bo-bobo, Tennosuke, Hekkun · 7-koma: Hatenkou, Ko Patch, Vegeta','Hold to regain SP'],
+['Nami','Mid','6K:PCT|5K|4L|4K','Sanji, Ryotsu, Anna · PCT: Sanji, Usopp, Ryotsu','Gains SP when she pokes the opponent'],
+['Eve','Mid','4K|5K','Train, Sven, Akane-chan','Super jump'],
+['Kurama','Mid','5K|4K','Hiei, Kuwabara, Shun','Plants a flower that catches the opponent'],
+['Lenalee','Mid','5K|4K','Allen, Kanda, Komui','Super jump'],
+['Edajima','Mid','8P','Momotaro, Jaki, Wan Taaren','Hold to restore health'],
+['Bo-bobo','Mid','4L|7L|5L|6L|6P','Beauty, Service Man, Yugi · 7-koma: Gaoh, Gyorai Girl, Yugi','Regains a little SP'],
+['Kazuki','Mid','4P|6P|5P','Papillon, Tokiko, Jonathan','Drinks milk to restore health'],
+['Gotenks','Mid','4L|5L|5P','Goku, Vegeta, Bo-bobo · SSJ3: Vegeta, Piccolo, Bo-bobo','Hold to regain SP'],
+['Sakura','Mid','6P|6L|5P|4P','Naruto, Kakashi, Tsunade','Substitution decoy: no damage for 3–4 s'],
+['Jaguar','Mid','5L|6L|4L','Piyo Hiko, Hammer, Hamii','Tap to regain SP'],
+['Neuro','Mid','5K|4P|4K','X, Muhyo, Light','Sleeps: drool that hits gives SP'],
+['Hitsugaya','Low','5K|6K|4K','Hyoga, Aisu, Light','Taunts: gains SP if it hits'],
+['Kinnikuman','Low','8P|7P|6P|5P|4L|4P','Terryman, Meat-kun, Great King Kinniku','Sidestep, invincible for 0.5 s'],
+['Zoro','Low','6P|5P|4P|5L','Sanji, Kenshin, Wan Taaren','Hold to restore health'],
+['Ryotsu','Low','4L|6L|6P|7L|5L','Ohara, Nakagawa, Reiko','Searches for money for SP'],
+['Allen','Low','6P|6K|5K|4K','Lenalee, Kanda, Cross Marian','Timcanpy flies; hits give SP'],
+['Muhyo','Low','6K|7K|5K|4K','Rouji, Page, Neuro','Hold to gain SP'],
+['Arale','Low','7L|6L|6P|5L|4L','Senbee, Obotchaman, Goku','Gains SP if the poo hits'],
+['Majin Buu','Low','6L|6P','Mr. Satan, Gintoki, Neuro','Tap to regain SP'],
+['Renji','Low','4P|5P|6P','Ichigo, Rukia, Byakuya','Regains a little SP'],
+['Kagura','Low','6L|6P|5L|4L','Gintoki, Shinpachi, Vegeta','Hold to regain SP and health'],
+['Robin','Low','4K|5K|6K','Luffy, Sanji, Kurama','Hold to regain SP'],
+['Train','Low','4P|5P|5K','Eve, Sven, Yoruichi','Extra shots on forward+Y, up+Y and air Y'],
+['Anna','Low','5P|5K|4K','Yoh, Manta, Nube','Up+Y without charge-up'],
+['Gon','Bottom','5P|6P|4P','Killua, Kurapica, Hisoka','Charge: X special does more damage'],
+['Piccolo','Bottom','4K|5K','Gohan, Ashuraman, Gatchan','Hold to regain SP'],
+['Franky','Bottom','5L|5P|4L','Chopper, Kiwi & Mozu, Joseph','Colas power up Y attacks']
+];
+const C=RAW.map((r,i)=>({rank:i+1,name:r[0],tier:r[1],boost:r[3],ua:r[4],komas:r[2].split('|').map(s=>{const[c,f]=s.split(':');return{size:+c[0],type:c[1],code:c,form:f||''}})}));
+const PRESETS=[[1,22,56],[2,31,55],[3,26,54],[4,53],[5,51],[6,30,52],[7,25,50],[8,32,49],[9,48],[10,47],[11,46],[12,29],[13,33,45],[14,44],[15,41],[16,28],[17,40],[18,43],[19,42],[20,34],[21,35,36],[23,38],[24,39],[27,37],[19,28,38],[6,30,50],[1,31,53],[2,33,51]];
+// power for an n-character team: 100 = ranks 1..n (strongest possible average), 0 = the n lowest ranks (weakest)
+// power: average rank 40 = 0, average rank 20 = 100 (outside that range goes below 0 or above 100)
+const rawPow=(total,n)=>(40-total/n)/20*100;
+const clamp=v=>Math.max(0,Math.min(100,v));
+const power=p=>Math.round(clamp(rawPow(p.reduce((a,r)=>a+r,0),p.length)));
+const TARGET=28.5,DECK=20,FREE=3,COLS=5,ROWS=4,MAXN=4;
+const AVG_LO=20,AVG_HI=40,SIZE={1:'single',2:'pair',3:'trio',4:'quad'};
+let team=[null,null,null,null];
+const filt={q:'',tier:'All',type:'All',size:'any'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{const s=JSON.parse(localStorage.getItem('jus-team')||'null');if(Array.isArray(s)&&s.length>=3&&s.length<=4)team=[0,1,2,3].map(i=>s[i]||null).map(m=>m&&C[m.r-1]&&C[m.r-1].komas[m.k]?m:null)}catch(e){}
+const save=()=>{try{localStorage.setItem('jus-team',JSON.stringify(team))}catch(e){}};
+const members=()=>team.filter(Boolean).map(m=>({c:C[m.r-1],k:C[m.r-1].komas[m.k]}));
+const kLabel=k=>k.code+(k.form?' '+k.form:'');
+const chip=k=>`<span class="chip t${k.type}" title="${TN[k.type]}">${esc(kLabel(k))}</span>`;
+
+function rules(ms){
+  const n=ms.length,sq=ms.reduce((a,m)=>a+m.k.size,0),total=ms.reduce((a,m)=>a+m.c.rank,0);
+  const raw=n?rawPow(total,n):0;
+  const avg=n?total/n:0;
+  // every deck size needs an average rank of 20 or more (power 100 or less); weaker is always allowed
+  const strong=avg<AVG_LO,weak=avg>AVG_HI,inBand=!strong;
+  return{n,sq,total,avg,raw,pow:Math.round(clamp(raw)),inBand,strong,weak,fit:sq<=DECK-FREE};
+}
+const finalOk=ms=>{const r=rules(ms);return r.n>=1&&r.n<=MAXN&&r.fit&&r.inBand};
+const POOLK=C.flatMap(c=>c.komas.map((k,j)=>({c,k,j}))).sort((a,b)=>b.c.rank-a.c.rank||a.k.size-b.k.size||a.j-b.j);
+const memo=new Map();
+// t=0: can this team become valid at any size; t=1..4: can it become a valid team of exactly t
+function feasible(ms,t=0){
+  const n=ms.length;if(!n&&!t)return true;
+  const key=t+'|'+ms.map(m=>m.c.rank+':'+m.k.code+m.k.form).sort().join(',');
+  if(memo.has(key))return memo.get(key);
+  const has=new Set(ms.map(m=>m.c.rank)),sq=ms.reduce((a,m)=>a+m.k.size,0),lim=t||MAXN;
+  let ok=t?(n===t&&finalOk(ms)):finalOk(ms);
+  if(!ok&&n<lim){const room=DECK-FREE-sq-(lim-n-1)*4;for(const x of POOLK){if(!has.has(x.c.rank)&&x.k.size<=DECK-FREE-sq&&(t?x.k.size<=room:true)&&feasible([...ms,x],t)){ok=true;break}}}
+  memo.set(key,ok);return ok;
+}
+const others=i=>team.map((m,j)=>j!==i&&m?{c:C[m.r-1],k:C[m.r-1].komas[m.k]}:null).filter(Boolean);
+const fitSize=(c,base,t)=>base.length>=(t||MAXN)||base.some(m=>m.c.rank===c.rank)?[]:c.komas.map((k,j)=>({k,j})).filter(o=>feasible([...base,{c,k:o.k}],t));
+const fitKomas=(c,base)=>fitSize(c,base,0);
+const fitFor=(c,base)=>fitSize(c,base,filt.size==='any'?0:+filt.size);
+
+function renderSlots(){
+  $('slots').innerHTML=team.map((m,i)=>{
+    const base=others(i),opts=C.filter(c=>(m&&c.rank===m.r)||fitKomas(c,base).length).map(c=>`<option value="${c.rank}"${m&&c.rank===m.r?' selected':''}>${c.rank} · ${esc(c.name)}</option>`).join('');
+    if(!m)return`<div class="slot empty"><div class="slotrow"><select id="ch${i}" data-i="${i}" aria-label="Character ${i+1}"><option value="">${opts?'Add character '+(i+1):'No one else fits this team'}</option>${opts}</select></div></div>`;
+    const c=C[m.r-1];
+    const ko=fitKomas(c,base).map(({k,j})=>`<option value="${j}"${j===m.k?' selected':''}>${esc(kLabel(k))} · ${TN[k.type]}${j===0?' (best)':''}</option>`).join('');
+    return`<div class="slot"><div class="slotrow"><select id="ch${i}" data-i="${i}" aria-label="Character ${i+1}">${opts}</select><select id="ko${i}" data-k="${i}" aria-label="Koma for ${esc(c.name)}">${ko}</select><button class="x" data-x="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></div>
+    <div class="meta"><b>${esc(c.tier)} tier, rank ${c.rank}.</b> Ally boost: ${esc(c.boost)}.<br>Ultimate action: ${esc(c.ua)}.</div></div>`;
+  }).join('');
+}
+
+function drawDeck(){
+  const s=$('deckSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const ms=members(),cw=W/COLS,ch=H/ROWS,g=4;
+  const blocks=[];let idx=0;
+  ms.forEach(m=>{const runs=[];for(let j=0;j<m.k.size&&idx<DECK;j++,idx++){const r=Math.floor(idx/COLS),c=idx%COLS,last=runs[runs.length-1];if(last&&last.r===r&&last.c1===c-1)last.c1=c;else runs.push({r,c0:c,c1:c})}blocks.push({m,runs})});
+  const over=Math.max(0,ms.reduce((a,m)=>a+m.k.size,0)-DECK);
+  const free=[];for(let i=idx;i<DECK;i++){const r=Math.floor(i/COLS),c=i%COLS,last=free[free.length-1];if(last&&last.r===r&&last.c1===c-1)last.c1=c;else free.push({r,c0:c,c1:c})}
+  const rect=(u,fill,extra)=>`<rect x="${u.c0*cw+g}" y="${u.r*ch+g}" width="${(u.c1-u.c0+1)*cw-2*g}" height="${ch-2*g}" fill="${fill}" ${extra||''}/>`;
+  const longest=rs=>rs.reduce((a,b)=>(b.c1-b.c0)>(a.c1-a.c0)?b:a,rs[0]);
+  const fs=(txt,w,max)=>Math.max(11,Math.min(max,(w-12)/(txt.length*0.58)));
+  let out=`<defs><pattern id="tone" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="var(--mute)" opacity=".55"/></pattern></defs>`;
+  free.forEach(u=>out+=rect(u,'url(#tone)','stroke="var(--mute)" stroke-width="1" rx="3" stroke-dasharray="5 4"'));
+  if(free.length){const u=longest(free),w=(u.c1-u.c0+1)*cw,t=ms.length?(DECK-idx)+' free for supports & help':'20 squares',f=fs(t,w,15);out+=`<text x="${u.c0*cw+w/2}" y="${u.r*ch+ch/2}" text-anchor="middle" dominant-baseline="middle" font-size="${f}" font-weight="700" fill="var(--mute)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(t)}</text>`}
+  blocks.forEach(({m,runs})=>{if(!runs.length)return;const col=`var(--${m.k.type})`,ink=m.k.type==='L'?'#111':'#fff';
+    runs.forEach(u=>out+=rect(u,col,'stroke="var(--edge)" stroke-width="1.500" rx="3"'));
+    const u=longest(runs),w=(u.c1-u.c0+1)*cw,cx=u.c0*cw+w/2,cy=u.r*ch+ch/2,f=fs(m.c.name,w,22);
+    out+=`<text x="${cx}" y="${cy-f*0.35}" text-anchor="middle" font-family="Figtree Variable, sans-serif" font-weight="800" font-size="${f}" fill="${ink}">${esc(m.c.name)}</text><text x="${cx}" y="${cy+f*0.35+12}" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${esc(kLabel(m.k))} · ${TN[m.k.type]}</text>`});
+  if(over)out+=`<text x="${W-10}" y="${H-10}" text-anchor="end" font-size="15" font-weight="700" fill="var(--bad)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${over} over the deck</text>`;
+  s.innerHTML=out;
+  s.setAttribute('aria-label',ms.length?`Deck: ${ms.map(m=>m.c.name+' '+m.k.code).join(', ')}; ${Math.max(0,DECK-idx)} squares free`:'Empty 20-square deck');
+}
+
+function renderVerdict(){
+  const ms=members(),r=rules(ms),pin=$('pin'),zone=$('zone'),pn=$('vpow');
+  const li=(ok,t)=>`<li><span class="tag ${ok===1?'ok':ok===0?'bad':'info'}">${ok===1?'OK':ok===0?'Check':'Note'}</span><span>${esc(t)}</span></li>`;
+  if(!ms.length){pin.hidden=true;zone.hidden=true;pn.textContent='–';pn.classList.remove('over');$('vcap').textContent='';$('vbig').textContent='No team yet';$('vsub').textContent='';$('checks').innerHTML=li(2,'Add a character from the slots or the roster.');return}
+  const done=finalOk(ms),nm=SIZE[r.n];
+  zone.hidden=true;
+  pin.hidden=false;pin.style.left=clamp(r.raw)+'%';
+  pn.textContent=r.pow;pn.classList.toggle('over',!r.inBand);
+  $('vcap').textContent=r.inBand?'':'over the limit';
+  $('vbig').textContent=done?`Balanced ${nm}`:r.strong?`Too strong for a ${nm}`:r.weak?`Too weak for a ${nm}`:'Too many squares';
+  $('vsub').textContent='';
+  let h=li(r.fit?1:0,r.fit?`${DECK-r.sq} squares free for supports and help`:`Only ${Math.max(0,DECK-r.sq)} squares free: swap to smaller koma (need ${FREE})`);
+  h+=li(r.inBand?1:0,r.inBand?'Power is within the limit':'Power is over 100');
+  if(r.strong&&r.n<MAXN)h+=li(2,'Add a weaker character or swap one out.');
+  $('checks').innerHTML=h;
+}
+
+function renderRoster(){
+  const base=members(),full=!team.includes(null),q=filt.q.trim().toLowerCase();
+  const fits=C.map(c=>full?[]:fitFor(c,base)),t=filt.size==='any'?0:+filt.size,grey='';
+  const list=C.filter(c=>fits[c.rank-1].length&&(filt.tier==='All'||c.tier===filt.tier)&&(filt.type==='All'||fits[c.rank-1].some(o=>o.k.type===filt.type))&&(!q||c.name.toLowerCase().includes(q)||c.komas.some(k=>k.form.toLowerCase().includes(q))));
+  const left=fits.filter(f=>f.length).length;
+  $('rcount').textContent=full?'The team is full.':t?(base.length>=t?`You already have ${base.length} characters. Pick a bigger team size or remove someone.`:base.length?`${left} characters can still make a valid ${SIZE[t]} with this team.${grey}`:`${left} characters can be part of a valid ${SIZE[t]}.${grey}`):base.length?`${left} characters can still join this team.${grey}`:'All 56 characters. Pick one to start.';
+  $('roster').innerHTML=list.length?list.map(c=>`<button class="card" data-r="${c.rank}" aria-label="Add ${esc(c.name)}"><span class="nm"><span>${esc(c.name)}</span><span class="rk">#${c.rank} ${esc(c.tier)}</span></span><span>${c.komas.map((k,j)=>fits[c.rank-1].some(o=>o.j===j)?chip(k):`<span class="chip t${k.type} na" title="Can’t be used in this team">${esc(kLabel(k))}</span>`).join('')}</span></button>`).join(''):`<p class="meta">${full?'Remove someone to see who fits.':'No characters match.'}</p>`;
+}
+
+function renderPresets(){
+  $('presets').innerHTML=PRESETS.map((p,i)=>{const pw=power(p);return`<div class="pre"><span class="n">${i+1}</span><span><span>${p.map(r=>{const c=C[r-1],k=c.komas[0];return`<span class="chip t${k.type}">${esc(c.name)} ${k.code}</span>`}).join('')}</span><span class="pw" title="Average rank ${(p.reduce((a,r)=>a+r,0)/p.length).toFixed(1)}">Power <span class="pv">${pw}</span><span class="bar" aria-hidden="true"><b></b><i style="left:${pw}%"></i></span>avg rank ${+(p.reduce((a,r)=>a+r,0)/p.length).toFixed(1)}</span></span><button data-p="${i}">Load</button></div>`}).join('');
+}
+
+const dd=(id,key)=>{$(id).value=filt[key];$(id).onchange=e=>{filt[key]=e.target.value;renderRoster()}};
+
+const say=t=>{$('msg').textContent=t};
+function update(){save();renderSlots();renderVerdict();drawDeck();renderRoster()}
+
+function fill(size){
+  const cur=team.filter(Boolean);
+  if(!cur.length){say('Pick at least one character first.');return}
+  const curMs=members();
+  const name=SIZE[size];
+  if(cur.length===size&&finalOk(curMs)){say('This is already a valid '+name+'.');return}
+  if(cur.length>=size){say(cur.length===size?'This '+name+' isn’t valid. Swap a koma or remove someone.':`You have ${cur.length} characters. Remove some to make a ${name}.`);return}
+  const used=new Set(cur.map(m=>m.r)),pool=POOLK.filter(x=>!used.has(x.c.rank));
+  let best=null;
+  const consider=add=>{const ms=[...curMs,...add];if(!finalOk(ms))return;const avg=ms.reduce((a,m)=>a+m.c.rank,0)/ms.length,sc=Math.abs(avg-TARGET)+add.reduce((a,x)=>a+x.j,0)*0.3;if(!best||sc<best.sc)best={sc,add}};
+  const need=size-cur.length,sq0=curMs.reduce((a,m)=>a+m.k.size,0);
+  const pick=(from,add,sq,left)=>{if(!left){consider(add);return}
+    for(let i=from;i<pool.length;i++){const x=pool[i];if(sq+x.k.size+(left-1)*4>DECK-FREE||add.some(a=>a.c.rank===x.c.rank))continue;pick(i+1,[...add,x],sq+x.k.size,left-1)}};
+  pick(0,[],sq0,need);
+  if(!best){say('No '+name+' works with these picks. Try a different koma.');return}
+  best.add.forEach(a=>{const s=team.indexOf(null);if(s>-1)team[s]={r:a.c.rank,k:a.j}});
+  say('Added '+best.add.map(a=>a.c.name).join(' and ')+'.');update();
+}
+
+$('slots').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.i!==undefined){const i=+t.dataset.i,r=+t.value;if(!r){team[i]=null}else{const f=fitKomas(C[r-1],others(i));if(!f.length){say(C[r-1].name+' can’t join this team.');renderSlots();return}team[i]={r,k:f[0].j}}say('');update()}
+  if(t.dataset.k!==undefined){team[+t.dataset.k].k=+t.value;update()}});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;team[+b.dataset.x]=null;say('');update()});
+$('roster').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r;
+  if(team.some(m=>m&&m.r===r)){say(C[r-1].name+' is already on the team.');return}
+  const s=team.indexOf(null);if(s<0){say('The team is full. Remove someone first.');return}
+  const f=fitFor(C[r-1],members());if(!f.length){say(C[r-1].name+' can’t join this team.');return}
+  team[s]={r,k:f[0].j};say(C[r-1].name+' added with '+kLabel(f[0].k)+'.');update()});
+let lastP=-1;
+const loadPreset=(i,how)=>{const p=PRESETS[i];lastP=i;team=[0,1,2,3].map(j=>p[j]?{r:p[j],k:0}:null);say(how+' team '+(i+1)+' of '+PRESETS.length+'.');update()};
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;loadPreset(+b.dataset.p,'Loaded');document.querySelector('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('rand').onclick=()=>{let i;do{i=Math.floor(Math.random()*PRESETS.length)}while(i===lastP&&PRESETS.length>1);loadPreset(i,'Random pick:')};
+$('fill2').onclick=()=>fill(2);
+$('fill3').onclick=()=>fill(3);
+$('fill4').onclick=()=>fill(4);
+$('clear').onclick=()=>{team=[null,null,null,null];say('Team cleared.');update()};
+$('q').addEventListener('input',e=>{filt.q=e.target.value;renderRoster()});
+$('fTier').innerHTML=['All',...TIERS].map(v=>`<option value="${v}">${v==='All'?'All tiers':v}</option>`).join('');
+dd('fSize','size');dd('fTier','tier');dd('fType','type');
+if(!feasible(members()))team=[null,null,null,null];
+if(!team.some(Boolean))team=[{r:2,k:0},{r:31,k:0},{r:55,k:0},null];
+renderPresets();update();
+const deckObs=new ResizeObserver(drawDeck);deckObs.observe($('deck'));
+}
+
+document.getElementById('film').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();const box=document.createElement('div'),f=document.createElement('iframe');box.className='film';
+  f.src='https://www.youtube-nocookie.com/embed/pB-2hzzhn0w?autoplay=1&rel=0';f.title='I Spent 30 Days in a Dead DS Fighting Game';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
+  box.append(f);e.currentTarget.replaceWith(box);f.focus();
+});
+</script>
+

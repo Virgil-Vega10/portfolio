@@ -1,0 +1,66 @@
+# Puts the games site on fun.virgilv.com. Only runs when started by hand: Actions > Deploy to fun.virgilv.com > Run workflow.
+# It has an FTP account of its own, which only opens the folder of fun.virgilv.com.
+# The details are in Settings > Secrets and variables > Actions. Never write them here.
+name: Deploy to fun.virgilv.com
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Put it live (otherwise this only checks the connection)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-fun
+
+# The name on the hosting server's certificate. With virgilv.com the connection is refused.
+env:
+  FTP_SERVER: az1-ts1.a2hosting.com
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Stops here if the account opens another folder than that of fun.virgilv.com: that one is
+      # empty or holds this site. The log is public, so it does not show what is in there.
+      - name: Check the connection and the folder
+        env:
+          FTP_USERNAME: ${{ secrets.FUN_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FUN_FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then echo "::error::FUN_FTP_USERNAME or FUN_FTP_PASSWORD is missing."; exit 1; fi
+          files=$(curl --silent --show-error --ssl-reqd --list-only --max-time 60 --config - <<< "url = \"ftp://$FTP_SERVER/\"
+          user = \"${FTP_USERNAME//\"/\\\"}:$(sed 's/[\\"]/\\&/g' <<< "$FTP_PASSWORD")\"")
+          echo "Connected."
+          others=$(grep -vxE '\.|\.\.|cgi-bin|\.well-known|\.ftpquota|\.htaccess' <<< "$files" | grep -v '^$' || true)
+          if [ -z "$others" ] || grep -qx 'basil-brawl' <<< "$others"; then echo "This is the folder of the games site."
+          else echo "::error::This is not the folder of fun.virgilv.com, or there is something else in it."; exit 1; fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:fun
+        env:
+          SITE_URL: https://fun.virgilv.com
+          FORM_ENDPOINT: /contact.php
+      # The form for suggesting a tribe uses the same script as the contact form of the portfolio.
+      - run: php -l server/contact.php && cp server/contact.php fun/server/.htaccess dist-fun/
+      # Only removes files that it has put there itself. Fixed to one version (4.4.0), as it is given the password.
+      - if: inputs.upload
+        uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b
+        with:
+          server: ${{ env.FTP_SERVER }}
+          username: ${{ secrets.FUN_FTP_USERNAME }}
+          password: ${{ secrets.FUN_FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./dist-fun/
+          server-dir: ./

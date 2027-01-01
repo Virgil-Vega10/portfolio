@@ -1,0 +1,31 @@
+---
+// Basil Brawl, halfway through a game: 5 by 6 cards, seen at an angle. The cards are dealt,
+// some turn over, and then the pieces land. A dot is a card that is still face down.
+import art from '../assets/pieces.json';
+import faces from '../assets/cards.json'; // drawn by portfolio-artwork/cards.mjs
+const ROWS = ['. 7c . Kh .', 'Qd . . 4s .', '. 7h Ah . 9c', '. . 7s . .', '3d . Jc . 10h', '. 5s . . .'].map((row) => row.split(' '));
+type Piece = { at: string; art: keyof typeof art; blue?: boolean; hops?: boolean };
+const PIECES: Piece[] = [
+  { at: '5,0', art: 'king' }, { at: '4,3', art: 'cube' }, { at: '3,2', art: 'drop', hops: true }, { at: '2,1', art: 'swirl' },
+  { at: '0,4', art: 'king', blue: true }, { at: '1,3', art: 'wave', blue: true }, { at: '2,4', art: 'dome', blue: true }, { at: '0,1', art: 'cone', blue: true },
+];
+const cards = ROWS.flatMap((row, y) => row.map((face, x) => ({ face: face as keyof typeof faces | '.', i: y * 5 + x, piece: PIECES.find(({ at }) => at === `${y},${x}`) })));
+---
+<div class="c-board" role="img" aria-label="A board of playing cards, with the round brown pieces of one player and the square blue ones of the other">
+  <div class="c-board__table js-board" aria-hidden="true">
+    {cards.map(({ face, i, piece }) => (
+      <div class:list={['c-board__spot', piece?.hops && 'c-board__spot--top']} style={`--i: ${i}; rotate: ${((i * 37) % 7 - 3) * 0.5}deg`}>
+        <div class:list={['c-board__card', face !== '.' && 'c-board__card--up']}>
+          <span class="c-board__back" set:html={faces.back} />
+          {face !== '.' && <span class="c-board__front" set:html={faces[face]} />}
+        </div>
+        {piece && <span class:list={['c-board__piece', piece.blue && 'c-board__piece--blue', piece.hops && 'c-board__piece--hops']}><svg viewBox="0 0 24 24" set:html={art[piece.art]} /></span>}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { tiltToMouse } from '../../../src/scripts/tilt';
+  tiltToMouse(document.querySelector<HTMLElement>('.js-board')!);
+</script>

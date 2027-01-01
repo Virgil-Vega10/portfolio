@@ -29,14 +29,14 @@
 @media (min-width: 48rem) and (max-width: 65.99rem) {
   .c-projects__list { row-gap: calc(var(--square) * 2); }
   .c-projects__box { grid-column: span 5; }
-  .c-projects__box:nth-child(even) { grid-column: 8 / -1; }
-  .c-projects__box:nth-child(odd):last-child { grid-column: 1 / -1; }
+  .c-projects__box:nth-child(even of :not([hidden])) { grid-column: 8 / -1; }
+  .c-projects__box:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }
 }
 /* Three in a row, one square apart. */
 @media (min-width: 66rem) {
   .c-projects__box { grid-column: 1 / span 6; }
-  .c-projects__box:nth-child(3n + 2) { grid-column: 8 / span 6; }
-  .c-projects__box:nth-child(3n) { grid-column: 15 / span 6; }
+  .c-projects__box:nth-child(3n + 2 of :not([hidden])) { grid-column: 8 / span 6; }
+  .c-projects__box:nth-child(3n of :not([hidden])) { grid-column: 15 / span 6; }
 }
 
 /* After the title has started (see projects.ts), pencil grey runs down over each box and off at the bottom, and leaves it filled in. */

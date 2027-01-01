@@ -1,3 +1,0 @@
-/* The row at the top without a menu button. */
-.c-nav.c-nav--plain { z-index: 2; padding-inline-end: 0; }
-@media (max-width: 22rem) { .c-nav--plain .c-nav__link { font-size: 0.875rem; } } /* the smallest phones */

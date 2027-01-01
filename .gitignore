@@ -7,3 +7,4 @@ public/admin/
 *.log
 tina/__generated__/
 dist-read/
+dist-fun/

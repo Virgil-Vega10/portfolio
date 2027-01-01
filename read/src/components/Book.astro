@@ -6,7 +6,7 @@ const Tag = readHere || url ? 'a' : 'div';
 const link = readHere ? { href: readHere } : url && { href: url, target: '_blank', rel: 'noopener' };
 ---
 <Tag class:list={['c-book', className]} style={`--spine: ${spine}; --ink: ${ink}`} {...link}>
-  <span class="c-book__body">
+  <span class="c-book__body js-book">
     <img class="c-book__cover" src={cover} alt={withTitle ? '' : `The cover of ${title}`} width="640" height="1000" loading={loading} decoding="async" draggable="false">
     <span class="c-book__spine" aria-hidden="true">{title}</span>
   </span>

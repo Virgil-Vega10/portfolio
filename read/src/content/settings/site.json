@@ -13,5 +13,15 @@
     },
     "featured": "yarden"
   },
-  "shelf": "Bookshelf"
+  "shelf": "Bookshelf",
+  "footer": [
+    {
+      "label": "Yarden",
+      "url": "#"
+    },
+    {
+      "label": "Bookshelf",
+      "url": "#books"
+    }
+  ]
 }

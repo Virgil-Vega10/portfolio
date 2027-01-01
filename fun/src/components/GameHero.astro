@@ -1,0 +1,21 @@
+---
+// The words on the left and a game on the right, or beneath them on phones.
+import Blueprint from '../../../src/components/Blueprint.astro';
+import PromptLink from '../../../src/components/PromptLink.astro';
+import Board from './Board.astro';
+interface Props { greeting: string; tagline: string; link: { label: string; url: string } }
+const { greeting, tagline, link } = Astro.props;
+---
+<section class="c-game-hero">
+  <script is:inline>
+    // Without JavaScript, or with reduced motion, the finished hero just shows.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('is-playing');
+  </script>
+  <div class="c-game-hero__stage">
+    <div class="c-game-hero__copy">
+      <h1 class="c-game-hero__title"><Blueprint text={greeting} /></h1>
+      <p class="c-game-hero__words">{tagline}</p>
+    </div>
+    <figure class="c-game-hero__game"><Board /><figcaption class="c-game-hero__name"><PromptLink {...link} /></figcaption></figure>
+  </div>
+</section>

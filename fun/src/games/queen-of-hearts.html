@@ -1,0 +1,892 @@
+<style>
+:root{color-scheme:dark;--bg:#4b0d1f;--felt:#3a0918;--ink:#fbeef0;--soft:#e7bfc8;--card:#fffdf7;--red:#b3392b;--blk:#3b291c;--gold:#e8b84a;--line:rgba(251,238,240,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree Variable",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header.band{padding-top:22px;padding-bottom:10px;display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px;justify-content:space-between;max-width:1320px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,50px)/1.05 "Abril Fatface",Georgia,serif;margin:0}
+header.band p{margin:4px 0 0;color:var(--soft)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);min-height:44px;padding:8px 14px;font-weight:700}
+button:hover:not(:disabled){background:rgba(255,255,255,.16)}
+button:focus-visible,.card:focus-visible,.col:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+button.go{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-bottom:40px}
+@media(min-width:1040px){.wrap{grid-template-columns:minmax(0,1fr) 290px}}
+.table{background:var(--felt);border-radius:20px;padding:clamp(10px,2vw,22px);display:grid;gap:14px;box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;color:var(--soft)}
+.meta b{color:var(--ink);font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
+.col{border:1.5px dashed var(--line);border-radius:12px;min-height:150px;padding:6px 4px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:flex-start;background:rgba(0,0,0,.12)}
+.col.op{flex-direction:column-reverse}
+.col.tgt{border:2px solid var(--gold);cursor:pointer;background:rgba(232,184,74,.1)}
+.col .cn{font-size:13px;color:var(--soft)}
+.col .shd{font-size:12px;font-weight:600;color:var(--gold);text-align:center;border:1px solid var(--gold);border-radius:6px;padding:1px 4px}
+.col .shd.gd{color:var(--red);border-color:var(--red)}
+.col .tot{font-size:13px;text-align:center;line-height:1.25;color:var(--soft)}
+.col .tot b{color:var(--ink)}
+.stack{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.slot{width:min(100%,64px);aspect-ratio:5/7;border-radius:8px;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:20px;color:var(--line)}
+.mc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 4px;border-radius:5px;background:var(--card);color:var(--blk);font-weight:800;font-size:13px}
+.mc.r{color:var(--red)}
+.mc.st{outline:2px dashed var(--gold);opacity:.85}
+.mc.atk{background:#2b2b2b;color:#fff}
+.card{position:relative;width:clamp(60px,12vw,92px);aspect-ratio:5/7;min-height:0;border-radius:6%/4.3%;background:var(--card);color:var(--blk);border:0;padding:0;box-shadow:0 0 0 1px #d6c5a3,0 3px 0 1px #b9a582;cursor:pointer;transition:transform .12s}
+.card:hover:not(:disabled){background:var(--card)}
+.face{display:block;width:100%;height:100%;font:700 1px "Zilla Slab",Rockwell,serif}
+.card .note{position:absolute;inset:auto 0 -9px;width:max-content;max-width:calc(100% + 10px);margin:auto;padding:2px 7px;border-radius:9px;background:#3b0a18;color:#fff;font-size:12px;font-weight:700;line-height:1.2;box-shadow:0 0 0 1px var(--gold)}
+.card.sel{transform:translateY(-10px);box-shadow:0 0 0 3px var(--gold),0 8px 0 rgba(0,0,0,.3)}
+.card.stg{opacity:.45}
+.card.jk{background:#f8e3ab}
+.card.hc{width:min(100%,66px);cursor:default}.card.hc .note{font-size:11px;padding:1px 4px;white-space:nowrap}
+.card:disabled{cursor:default;opacity:1}
+.card.stg:disabled{opacity:.45}
+.shopband{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;padding:12px;border-block:1px solid var(--line)}
+.shop{padding-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.shop .card.tgt{box-shadow:0 0 0 3px var(--gold)}
+.piles{display:flex;gap:16px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.piles b{color:var(--ink);font-size:18px;display:block}
+.jz{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+.bar{background:rgba(0,0,0,.22);border-radius:14px;padding:12px;display:grid;gap:10px}
+.say{font-size:16px}
+.say b{color:var(--gold)}
+.lvl{display:inline-flex;align-items:center;gap:6px;font-weight:700}.lvl select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font:inherit}
+.err{color:#ffb3b3;font-weight:700;min-height:1.2em;font-size:15px}
+.hand{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding-top:12px;min-height:120px}
+.mine{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;border-top:1px solid var(--line);padding-top:12px}
+.pile{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+.pile b{color:var(--ink);font-size:24px;font-family:"Abril Fatface",Georgia,serif;font-weight:400}
+.discview{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:rgba(0,0,0,.2);border-radius:12px;padding:10px}
+.discview .card.hc{width:52px}
+aside{background:rgba(0,0,0,.2);border-radius:16px;padding:14px 16px;align-self:start}
+aside h2{font:400 22px/1.1 "Abril Fatface",Georgia,serif;margin:0 0 8px}
+aside ol{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px;max-height:520px;overflow:auto}
+aside li{border-bottom:1px solid var(--line);padding-bottom:6px}
+aside li:first-child{color:var(--gold)}
+details{margin-top:16px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:32px}
+details ul{padding-left:18px;margin:6px 0}
+#cover{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;text-align:center;padding:24px;z-index:9}
+#cover.show{display:grid}
+#cover h2{font:400 clamp(30px,5vw,46px)/1.1 "Abril Fatface",Georgia,serif;margin:0 0 12px}
+.n{display:none!important}.w,.n{font-style:normal}
+#sheet{width:min(100%,640px);max-width:none;height:88dvh;max-height:none;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink);overflow:hidden}
+#sheet::backdrop{background:rgb(20 0 6/.65)}#sheet[open]{display:flex;flex-direction:column}
+.stop{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line)}.stop h2{font:400 26px/1 "Abril Fatface",Georgia,serif;margin:0}.stop button{width:44px;padding:0;border:0;background:none;font-size:24px}
+#inside{overflow:auto;overscroll-behavior:contain;padding:16px;display:grid;gap:18px;align-content:start}#inside aside{padding:0;background:none}#inside aside ol{max-height:210px}#inside .lvl{width:100%}#inside .lvl select{flex:1}#inside>.row button{flex:1}#pile h3{font:400 22px/1.1 "Abril Fatface",Georgia,serif;margin:0 0 8px}#pile p{margin:0;color:var(--soft)}
+/* Phones: the whole game on one screen. New games, your discard pile, the log and the rules are in the menu. */
+@media(max-width:700px){
+.w,header.band,.wrap>aside,.table .mine,.table .discview{display:none!important}.n{display:inline!important}button.n{display:grid!important;place-items:center}
+.wrap{padding:0 10px;gap:0}
+.table{background:none;box-shadow:none;border-radius:0;padding:0 0 max(8px,env(safe-area-inset-bottom));gap:6px;height:max(calc(100dvh - 3rem),540px);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto auto}
+.table>section{display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}.table>section:last-of-type .meta{order:0}
+.meta{font-size:13px;gap:0 9px;flex-wrap:nowrap;white-space:nowrap;min-height:22px}.meta b{font-size:15px}.meta .turn{display:none}
+.menu{margin-left:auto;width:44px;min-height:34px;padding:0;border:0;background:none;font-size:22px;line-height:1}
+.cols{margin-top:0!important;gap:5px}.col{min-height:0;padding:3px 2px;gap:3px;border-radius:9px;overflow:hidden}
+.slot,.card.hc{--h:clamp(38px,16dvh - 62px,82px);width:calc(var(--h)/1.4);height:var(--h);flex:0 1 auto;min-height:22px;aspect-ratio:auto}.card.hc{overflow:hidden}.card.hc .face{position:absolute;inset:0 0 auto;width:100%;height:auto}.card.hc .note{font-size:9px;padding:0 3px;inset:auto -6px 0;max-width:none}
+.stack{gap:1px}.mc{min-width:15px;height:16px;padding:0 1px;font-size:10px;letter-spacing:-.03em;border-radius:3px}.col .tot{font-size:11px;line-height:1.15;margin-top:auto;white-space:nowrap}.col.op .tot{margin:0 0 auto}.col .shd{font-size:10px;padding:0 2px;line-height:1.3;white-space:nowrap}
+.shopband{flex-wrap:nowrap;justify-content:space-between;padding:5px 0;gap:8px;background:rgb(0 0 0/.18);margin:0 -10px;padding-inline:10px;border:0}.shop{flex-wrap:nowrap;gap:9px;padding-bottom:9px}.shop .card,.shop .slot{width:clamp(44px,7.400dvh,62px)!important;height:auto}.shop .card .note{font-size:11px;padding:1px 5px}
+.piles{display:grid;gap:1px;font-size:12px;text-align:right}.piles b{display:inline;font-size:14px;margin-right:4px}
+.bar{background:none;padding:0;border-radius:0;gap:6px;grid-template-rows:44px 36px 44px}.bar.done{grid-template-rows:80px 44px 0}.bar .row{flex-wrap:nowrap;gap:5px;min-height:44px}.bar .modes button{flex:1 1 auto;padding:4px;font-size:14px}.bar .extra{overflow-x:auto;scrollbar-width:none}.bar .extra button,.bar .go{flex:1 0 auto;font-size:14px;padding:4px 10px}.bar .extra .say{flex:none}
+.say{font-size:14px;line-height:1.25;align-self:center}.err{font-size:14px;line-height:1.25;min-height:0;grid-area:2/1;align-self:center;background:var(--bg)}.err:empty{display:none}
+.handw>.meta{display:none}.hand{flex-wrap:nowrap;min-height:0;padding-top:10px;gap:0;justify-content:center}.hand .card{flex:0 1 clamp(54px,10dvh,74px);width:clamp(54px,10dvh,74px);aspect-ratio:auto;height:calc(clamp(54px,10dvh,74px)*1.4);margin:0 2.500px}.hand .card .face{width:clamp(54px,10dvh,74px)}.hand:has(>:nth-child(6)) .card{margin:0;overflow:hidden;box-shadow:-1px 0 0 0 #b9a582,0 3px 0 0 #b9a582}.hand:has(>:nth-child(6)) .card.sel{box-shadow:0 0 0 3px var(--gold)}
+}
+@media(max-width:700px) and (max-height:700px){
+.col .tot{font-size:10px}.col .tot br{display:none}.col{padding:2px 1px;gap:2px}.bar{grid-template-rows:40px 34px 40px;gap:4px}.bar button,.bar .row{min-height:40px}.bar.done{grid-template-rows:74px 40px 0}
+.hand .card{flex-basis:54px;width:54px;height:76px}.hand .card .face{width:54px}.say,.err{font-size:13px}.table{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<header class="band">
+  <div>
+    <h1>Queen of Hearts</h1>
+    <p>Plant a heart in all five of your columns, or have the most planted when the shop runs out.</p>
+  </div>
+  <div class="row">
+    <label class="lvl">Computer <select id="lvl" aria-label="Computer difficulty"><option value="1">1 · Beginner</option><option value="2">2 · Easy</option><option value="3" selected>3 · Normal</option><option value="4">4 · Hard</option><option value="5">5 · Expert</option></select></label>
+    <button id="n1">New game vs computer</button>
+    <button id="n2">New game, 2 players</button>
+  </div>
+</header>
+<div class="wrap band">
+  <main class="table" id="board"></main>
+  <aside>
+    <h2>Game log</h2>
+    <ol id="log"></ol>
+    <details>
+      <summary>Quick rules</summary>
+      <ul>
+        <li>Each turn, take one action, then discard any cards you like and draw back up to 5.</li>
+        <li><b>Plant:</b> put hearts into empty heart slots in your columns, paying diamonds worth at least each heart's value. You can plant several hearts in one action. <b>Shade:</b> as part of planting you can also place one heart from your hand, without paying, above one of your columns that has a heart, 2 or more clubs and no spades (one shade per plant action). When you cast it, every heart your opponent has planted goes to their discard pile (their clubs stay). While you have a shade up, your opponent can't plant. The shade heart adds nothing to the column's defence. It breaks when spades on that column total at least its value (it goes to your discard pile), and it's discarded if the column falls.</li>
+        <li><b>Attack:</b> send spades to one or more enemy columns; each column is checked on its own. A column falls when spades total at least its heart plus clubs. If it holds, your spades stay on the column and count toward your next attack there. When it falls, your spades go back to your discard pile. Only a repair clears them. <b>Spade cost:</b> when you knock down a column that has clubs, your lowest spade sent there this turn is trashed (it still counts for the attack). If the column holds, nothing is trashed.</li>
+        <li><b>Defend:</b> add clubs to any of your columns, at most 3 per column. <b>Repair:</b> a club played past the 3-club limit (on a full column, or as the extra club when you add several at once) clears the spades on all your columns (they go to their owner's discard pile); that club goes to your discard pile. Repairing is the only way to clear spades, and you can only repair when at least one of your columns has spades on it.</li>
+        <li><b>Buy:</b> pay diamonds worth at least a shop card's value. You can buy several cards in one buy action. Bought cards go straight into your hand. A joker or a diamond costs any one diamond. Discard one diamond to refresh the whole shop.</li>
+        <li><b>Free refresh:</b> once per turn, you can replace all 4 shop cards for free. It doesn't use your action.</li>
+        <li><b>Pass:</b> skip your action.</li>
+        <li><b>Jokers</b> (free): play one behind your row. On your next turn it moves in front, and then you can use it to change a card in your hand to any suit. The joker then travels with that card.</li>
+        <li><b>The shop running out ends the game.</b> Trashed cards never come back. When the shop has no cards left, the player with more hearts planted wins. If that's tied, whoever has more diamonds in hand wins. If that's also tied, whoever has the Queen of Hearts planted wins. Otherwise it's a draw.</li>
+        <li>J = 11, Q = 12, K = 13, A = 1.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+<dialog id="sheet" aria-labelledby="sheetT"><div class="stop"><h2 id="sheetT">Queen of Hearts</h2><button type="button" id="shut" aria-label="Close">×</button></div><div id="inside"><div id="pile"></div></div></dialog>
+<div id="cover"><div><h2 id="coverT"></h2><p>Hand the device over, then show your cards.</p><button class="go" id="coverB">Show my cards</button></div></div>
+<script src="{games}/cards.js"></script>
+<script>
+Cards.back('#8f2a3f','#b9606f','#5d1324');
+{
+const SHOP=4,CAP=3;// clubs a column holds; one more repairs
+const SY={H:'♥',D:'♦',S:'♠',C:'♣',J:'★'};
+const SN={H:'hearts',D:'diamonds',S:'spades',C:'clubs'};
+const RK=r=>({0:'',1:'A',11:'J',12:'Q',13:'K'}[r]??String(r));
+const isRed=s=>s==='H'||s==='D';
+let G=null,ui={mode:null,sel:[],stage:{},pick:false,err:'',showDisc:false},timer=null,QUIET=false;// QUIET: look-ahead practice games, no drawing or timers
+const later=(f,ms)=>QUIET?null:setTimeout(f,ms);
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sum=a=>a.reduce((t,c)=>t+c.r,0);
+const P=i=>G.p[i];
+const lab=c=>c.s==='J'?'joker':RK(c.r)+SY[c.s];
+const list=cs=>cs.length?cs.map(lab).join(', '):'nothing';
+const log=s=>{G.log.unshift(s);if(G.log.length>80)G.log.length=80};
+const viewer=()=>G.vsAI?0:G.cur;
+const aiTurnNow=()=>G.vsAI&&G.cur===1;
+
+const LVN=['','Beginner','Easy','Normal','Hard','Expert'];
+function lvlNow(){const el=document.getElementById('lvl'),v=el?+el.value:3;return v>=1&&v<=5?v:3}
+function newGame(vsAI){
+  clearTimeout(timer);
+  let id=0;const all=[];
+  for(const s of 'HDSC')for(let r=1;r<=13;r++)all.push({id:id++,r,s,os:s,jk:null});
+  all.push({id:id++,r:0,s:'J',os:'J',jk:null},{id:id++,r:0,s:'J',os:'J',jk:null});
+  const take=(s,r)=>all.splice(all.findIndex(c=>c.s===s&&c.r===r),1)[0];
+  // fixed starts. Set 0 goes to whoever plays first: 2♥5♥ 3♦4♦ 2♠5♠ 3♣4♣. Set 1: 3♥4♥ 2♦5♦ 3♠4♠ 2♣5♣.
+  const first=Math.random()<.5?0:1;
+  const sets=[[take('H',2),take('H',5),take('D',3),take('D',4),take('S',2),take('S',5),take('C',3),take('C',4)],[take('H',3),take('H',4),take('D',2),take('D',5),take('S',3),take('S',4),take('C',2),take('C',5)]];
+  const pairs=first===0?sets:[sets[1],sets[0]];
+  const supply=shuffle(all);
+  const mk=(name,i)=>({name,deck:shuffle([...pairs[i],...supply.splice(0,2)]),hand:[],disc:[],cols:[0,1,2,3,4].map(()=>({h:null,c:[],sp:[]})),jb:[],jf:[]});
+  G={vsAI,supply,shop:[],trash:[],p:[mk(vsAI?'You':'Player 1',0),mk(vsAI?'Computer':'Player 2',1)],cur:first,phase:'action',log:[],winner:null,cover:false,lvl:vsAI?lvlNow():0};
+  for(let i=0;i<SHOP;i++)G.shop.push(G.supply.pop());
+  G.p.forEach(drawUp);
+  G.p.forEach((p,i)=>log(`${p.name} ${p.name==='You'?'start':'starts'} with the ${list(pairs[i])} in ${p.name==='You'?'your':'their'} deck.`));
+  if(vsAI)log(`Computer difficulty: ${G.lvl} (${LVN[G.lvl]}).`);
+  log(`${P(G.cur).name} ${G.cur===0&&vsAI?'go':'goes'} first.`);
+  startTurn(true);
+}
+
+function drawUp(p,n){n=n===10?10:5;while(p.hand.length<n){if(!p.deck.length){if(!p.disc.length)break;p.deck=shuffle(p.disc);p.disc=[]}p.hand.push(p.deck.pop())}}
+function fromHand(p,ids){const out=[];for(const id of ids){const k=p.hand.findIndex(c=>c.id===id);if(k>=0)out.push(p.hand.splice(k,1)[0])}if(G&&G.phase==='action'&&!G.noCount&&G.played)out.forEach(c=>{if(c.s!=='J')G.played[c.s]=(G.played[c.s]||0)+1});return out}
+function put(c,pile){if(c.jk){const j=c.jk;c.jk=null;c.s=c.os;pile.push(j)}pile.push(c)}
+function refill(i){
+  G.shop[i]=G.supply.pop()||null;
+}
+// The game ends as soon as the shop has no cards left (the trash is never reshuffled).
+function shopOut(){
+  if(G.phase==='over'||G.supply.length||G.shop.some(c=>c))return false;
+  const n=G.p.map(p=>p.cols.filter(c=>c.h).length);
+  const q=G.p.findIndex(p=>p.cols.some(c=>c.h&&c.h.os==='H'&&c.h.r===12));let td;
+  G.phase='over';
+  if(n[0]!==n[1]){G.winner=n[0]>n[1]?0:1;G.endWhy=`The shop ran out. ${P(G.winner).name} ${G.winner===0&&G.vsAI?'have':'has'} the most hearts planted, ${n[G.winner]} to ${n[1-G.winner]}.`}
+  else if((td=G.p.map(x=>x.hand.filter(c=>c.s==='D').length))[0]!==td[1]){G.winner=td[0]>td[1]?0:1;G.endWhy=`The shop ran out with hearts tied ${n[0]} to ${n[1]}. ${P(G.winner).name} ${G.winner===0&&G.vsAI?'have':'has'} more diamonds in hand, ${td[G.winner]} to ${td[1-G.winner]}.`}
+  else if(q>=0){G.winner=q;G.endWhy=`The shop ran out with hearts and diamonds in hand tied. ${P(q).name} ${q===0&&G.vsAI?'have':'has'} the Queen of Hearts planted.`}
+  else{G.winner=null;G.endWhy=`The shop ran out with hearts and diamonds in hand tied, and no one has the Queen of Hearts planted. It's a draw.`}
+  log(G.endWhy);return true;
+}
+const def=col=>(col.h?col.h.r:0)+sum(col.c);
+
+function startTurn(first){
+  const p=P(G.cur);
+  if(p.jb.length){p.jf.push(...p.jb);p.jb=[];log(`${p.name} moved a joker in front of the heart row.`)}
+  p.shadeUsed=false;
+  G.phase='action';G.freeUsed=false;G.extra=0;G.played={};G.r3=false;G.dSpent=0;G.dBonus=false;G.hoard=false;G.spT=false;G.owe=0;ui={mode:null,sel:[],stage:{},pick:false,err:'',showDisc:ui.showDisc};
+  G.cover=!G.vsAI&&!first;
+  render();
+  if(aiTurnNow())timer=later(aiTurn,900);
+}
+
+/* ---------- actions ---------- */
+const shadeCol=c=>!!c.h&&c.c.length>=2&&!c.sp.length;
+const shading=p=>p.cols.some(c=>c.shd);
+const shadeSpot=p=>p.cols.filter(c=>shadeCol(c)&&!c.shd).sort((a,b)=>b.c.length-a.c.length)[0];
+function doShade(pi,id){
+  const p=P(pi),c=p.hand.find(x=>x.id===id);
+  if(p.shadeUsed)return 'You can cast shade only once per turn.';
+  const col=shadeSpot(p);
+  if(!col)return p.cols.some(shadeCol)?'All your columns that can cast shade already have one.':'You need a column with a heart, 2 or more clubs and no spades on it to cast shade.';
+  if(!c||c.s!=='H')return 'Select one heart from your hand to cast shade.';
+  col.shd=fromHand(p,[id])[0];p.shadeUsed=true;
+  log(`${p.name} used ${lab(c)} to cast shade over column ${p.cols.indexOf(col)+1}. ${p.name==='You'?'Your opponent':'You'} can't plant until spades on that column reach ${c.r}.`);
+  {const o=P(1-pi),gs=o.cols.filter(x=>x.g);if(gs.length){const all=gs.flatMap(x=>x.g.flat());all.forEach(x=>put(x,o.disc));gs.forEach(x=>x.g=null);log(`The shade scares away ${o.name==='You'?'your':o.name==='Computer'?"the computer's":o.name+"'s"} guard${gs.length>1?'s':''} (${list(all)} to the discard pile).`)}}
+  return null;
+}
+// shade, part of the Plant action: one heart from hand above your column that has a heart, 2+ clubs, no spades and no shade
+function castShade(pi,id,k){
+  const p=P(pi),o=P(1-pi),c=p.cols[k],h=p.hand.find(x=>x.id===id);
+  if(!h||h.s!=='H')return 'Shade costs one heart from your hand.';
+  if(G.shadeNow)return 'You can cast one shade per plant action.';
+  if(!c.h||c.shd||c.sp.length||c.c.length<2)return 'Shade goes above a column of yours with a heart planted, 2 or more clubs, no spades and no shade yet.';
+  fromHand(p,[id]);c.shd=h;G.shadeNow=true;
+  log(`${p.name} cast shade with the ${lab(h)} over column ${k+1}. ${p.name==='You'?'Your opponent':o.name==='You'?'You':o.name} can't plant until spades on that column reach ${h.r}.`);
+  const dead=o.cols.filter(c=>c.h).map(c=>{const x=c.h;c.h=null;put(x,o.disc);return x});
+  if(dead.length)log(`The shade kills ${o.name==='You'?'your':o.name==='Computer'?"the computer's":o.name+"'s"} planted heart${dead.length>1?'s':''}: ${list(dead)} ${dead.length>1?'go':'goes'} to ${o.name==='You'?'your':'their'} discard pile.`);
+  return null;
+}
+function doPlant(pi,ids,col){
+  const p=P(pi),cs=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+  const hs=cs.filter(c=>c.s==='H'),ds=cs.filter(c=>c.s==='D');
+  if(hs.length!==1||ds.length+1!==cs.length)return 'To plant, select one heart and the diamonds to pay for it.';
+  if(p.cols[col].h)return 'That column already has a heart.';
+  if(shading(P(1-pi)))return `Your opponent has shade up, so you can't plant. To break a shade, put spades worth at least its heart on that column.`;
+  if(sum(ds)<hs[0].r)return `The ${lab(hs[0])} costs ${hs[0].r}. Your selected diamonds add up to ${sum(ds)}.`;
+  fromHand(p,ids);p.cols[col].h=hs[0];ds.forEach(c=>put(c,p.disc));
+  log(`${p.name} planted the ${lab(hs[0])} in column ${col+1}, paying ${list(ds)}.`);
+  if(p.cols.every(c=>c.h)){G.winner=pi;G.phase='over';log(`${p.name} ${p.name==='You'?'have':'has'} five hearts planted and ${p.name==='You'?'win':'wins'}!`)}
+  return null;
+}
+function doGuard(pi,ids,k){
+  const p=P(pi),col=p.cols[k],cs=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+  if(!cs.length||cs.some(c=>c.s!=='D'))return 'To guard a heart, select only diamonds.';
+  if(!col.h)return 'A guard goes under a planted heart.';
+  if(shading(P(1-pi)))return `Your opponent has shade up, so you can't guard a heart. To break a shade, put spades worth at least its heart on that column.`;
+  if(sum(cs)<col.h.r)return `A guard for the ${lab(col.h)} needs diamonds worth at least ${col.h.r}. Your selected diamonds add up to ${sum(cs)}.`;
+  fromHand(p,ids);col.g=(col.g||[]).concat([cs]);
+  log(`${p.name} put ${list(cs)} under the ${lab(col.h)} in column ${k+1} as a guard${col.g.length>1?` (${col.g.length} guards now)`:''}.`);return null;
+}
+function doAttack(pi,stage){
+  const p=P(pi),o=P(1-pi),ids=Object.keys(stage).map(Number);
+  if(!ids.length)return 'Send at least one spade to a column first.';
+  const byCol={};
+  for(const id of ids){const c=p.hand.find(x=>x.id===id);if(!c||c.s!=='S')return 'Only spades can attack.';const k=stage[id];const col=o.cols[k];if(!col.h&&!col.c.length)return 'Attacking an empty column does nothing.';(byCol[k]=byCol[k]||[]).push(c)}
+  fromHand(p,ids);
+  for(const k in byCol){
+    const col=o.cols[k];col.sp.push(...byCol[k]);
+    // knocking down a column that had clubs costs your lowest spade sent there: it counts for this attack, then it is trashed
+    const lost=col.c.length?byCol[k].reduce((m,c)=>c.r<m.r?c:m):null;
+    if(col.shd&&sum(col.sp)<col.shd.r)log(`The shade on column ${+k+1} holds: spades there total ${sum(col.sp)}, the shade heart ${lab(col.shd)} needs ${col.shd.r}.`);
+    if(col.shd&&sum(col.sp)>=col.shd.r){put(col.shd,o.disc);log(`${p.name}'s spades on column ${+k+1} reach ${sum(col.sp)} and break the shade there. The ${lab(col.shd)} goes to ${o.name==='You'?'your':'their'} discard pile.`);col.shd=null}
+    const a=sum(col.sp),d=def(col);
+    if(a>=d){
+      const gd=col.g&&col.h,used=gd?col.g.shift():null;col.sp.filter(c=>c!==lost).forEach(c=>put(c,p.disc));if(lost)put(lost,G.trash);if(col.h&&!gd)put(col.h,o.disc);if(col.shd)put(col.shd,o.disc);col.c.forEach(c=>put(c,o.disc));if(used)used.forEach(c=>put(c,o.disc));
+      o.cols[k]={h:gd?col.h:null,c:[],sp:[],g:gd&&col.g.length?col.g:null};
+      log(`${p.name} attacked column ${+k+1} with ${list(byCol[k])}. Attack ${a} beats defence ${d}: the column falls.${lost?` The ${lab(lost)} is trashed for breaking through clubs.`:''}${gd?` The guard (${list(used)}) is spent and the ${lab(col.h)} is replanted at once${col.g.length?` (${col.g.length} guard${col.g.length>1?'s':''} left)`:''}.`:''}`);
+    }else log(`${p.name} sent ${list(byCol[k])} to column ${+k+1}. Attack ${a} against defence ${d}: it holds, and the spades stay there. Spades sent to it later add to them.`)
+  }
+  return null;
+}
+function doWipe(pi,stage){
+  const p=P(pi),o=P(1-pi),ids=Object.keys(stage).map(Number),cards=ids.map(id=>p.hand.find(x=>x.id===id));
+  if(cards.some(c=>!c||c.s!=='S'))return 'Only spades can attack.';
+  const pref=stage[ids[0]],busy=c=>c.h||c.c.length||c.sp.length||c.shd;
+  const order=[pref,...[0,1,2,3,4].filter(k=>k!==pref).sort((a,b)=>((o.cols[b].h||{}).r||0)-((o.cols[a].h||{}).r||0))];
+  const hits=[],held=[];let heart=false;
+  for(const k of order){const c=o.cols[k];if(!busy(c))continue;if(c.h&&!c.g)heart=true;hits.push(k)}
+  if(!hits.length)return 'A wipe needs an opponent column with something in it.';
+  fromHand(p,ids);
+  const gone=[];
+  const saved=[];for(const k of hits){const c=o.cols[k],gd=c.g&&c.h,used=gd?c.g.shift():[];[gd?null:c.h,c.shd,...c.c,...used].filter(Boolean).forEach(x=>{put(x,o.disc);gone.push(x)});c.sp.forEach(x=>put(x,p.disc));if(gd)saved.push(c.h);o.cols[k]={h:gd?c.h:null,c:[],sp:[],g:gd&&c.g.length?c.g:null}}
+  let lost=null;if(heart&&!G.spT){G.spT=true;lost=cards.reduce((m,c)=>c.r<m.r?c:m);put(lost,G.trash)}
+  cards.filter(c=>c!==lost).forEach(c=>put(c,p.disc));
+  log(`${p.name} wiped with ${list(cards)}: column${hits.length>1?'s':''} ${hits.map(k=>k+1).join(', ')} fall${hits.length>1?'':'s'}${gone.length?` (${list(gone)} to the discard pile)`:''}.${lost?` The ${lab(lost)} is trashed.`:''}${saved.length?` Guard${saved.length>1?'s':''} spent: ${list(saved)} stay${saved.length>1?'':'s'} planted.`:''}`);
+  return null;
+}
+function doBribe(pi,ids,k){
+  const p=P(pi),o=P(1-pi),col=o.cols[k],cs=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+  if(!col.c.length)return 'That column has no clubs to bribe.';
+  if(col.c.length>=3)return 'A column with 3 clubs can\'t be bribed.';
+  if(!cs.length||cs.some(c=>c.s!=='D'))return 'To bribe, select only diamonds.';
+  if(cs.length!==1)return 'To bribe, select exactly one diamond.';
+  const low=col.c.reduce((m,c)=>c.r<m.r?c:m);
+  if(cs[0].r<low.r)return `The lowest club there, the ${lab(low)}, needs a diamond worth at least ${low.r}. Your ${lab(cs[0])} is worth ${cs[0].r}.`;
+  fromHand(p,ids);cs.forEach(c=>put(c,p.disc));G.dSpent=(G.dSpent||0)+cs.length;
+  const tgt=col.c.filter(c=>c.r<=cs[0].r).reduce((m,c)=>c.r>m.r?c:m);const gone=col.c.splice(col.c.indexOf(tgt),1);gone.forEach(c=>put(c,o.disc));
+  if(!col.h&&!col.c.length&&col.sp.length){col.sp.forEach(c=>put(c,p.disc));col.sp=[]}
+  log(`${p.name} bribed away ${list(gone)} from ${o.name==='You'?'your':o.name+"'s"} column ${k+1}, paying ${list(cs)}.`);
+  return null;
+}
+function doDefend(pi,stage){
+  const p=P(pi),o=P(1-pi),ids=Object.keys(stage).map(Number);
+  if(!ids.length)return 'Place at least one club in a column.';
+  const add={};
+  for(const id of ids){const c=p.hand.find(x=>x.id===id);if(!c||c.s!=='C')return 'Only clubs can defend.';const k=stage[id];add[k]=(add[k]||0)+1;if(p.cols[k].c.length+add[k]>CAP+1)return `Column ${k+1} can take ${Math.max(0,CAP-p.cols[k].c.length)} more club${CAP-p.cols[k].c.length===1?'':'s'}, plus one more to repair.`}
+  const full=new Set(Object.keys(add).map(Number).filter(k=>p.cols[k].c.length+add[k]>CAP));
+  if(full.size&&!p.cols.some(c=>c.sp.length))return 'A repair only clears spades, and none of your columns has any.';
+  if(ids.length){const cs0=fromHand(p,ids),tops=[...full].map(k=>cs0.filter(c=>stage[c.id]===k).pop()),cs=cs0.filter(c=>!tops.includes(c));
+  cs.forEach(c=>p.cols[stage[c.id]].c.push(c));
+  if(cs.length)log(`${p.name} defended with ${cs.map(c=>lab(c)+' in column '+(stage[c.id]+1)).join(', ')}.`);
+  for(const c of tops){const k=stage[c.id],mine=p.cols[k],your=p.name==='You'?'your':p.name+"'s";
+    put(c,p.disc);
+    const gone=p.cols.flatMap(x=>x.sp);
+    log(gone.length?`${p.name} repaired with the ${lab(c)} on ${your} full column ${k+1}: the ${list(gone)} on ${p.name==='You'?'your':'their'} columns ${gone.length===1?'goes':'go'} back to ${o.name==='You'?'your':'their'} discard pile, and the ${lab(c)} goes to ${p.name==='You'?'your':'their'} discard pile.`:`${p.name} played the ${lab(c)} past the limit on column ${k+1}; the spades were already cleared, so it goes to the discard pile.`);
+    p.cols.forEach(x=>{x.sp.forEach(y=>put(y,o.disc));x.sp=[]})}}
+  return null;
+}
+function doBuy(pi,ids,si){
+  if(G.owe)return 'First trash a card from your hand for the card you just bought.';
+  const p=P(pi),t=G.shop[si];if(!t)return 'That shop slot is empty.';
+  const cs=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+  if(!cs.length||cs.some(c=>c.s!=='D'))return 'To buy, select only diamonds.';
+  if(t.s!=='J'&&t.s!=='D'&&sum(cs)<t.r)return `The ${lab(t)} costs ${t.r}. Your selected diamonds add up to ${sum(cs)}.`;
+  fromHand(p,ids);cs.forEach(c=>put(c,p.disc));G.dSpent=(G.dSpent||0)+cs.length;p.hand.push(t);refill(si);
+  log(`${p.name} bought the ${lab(t)} with ${list(cs)}. It goes into ${p.name==='You'?'your':'their'} hand.`);return null;
+}
+function doOwe(pi,ids){
+  const p=P(pi),cs=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+  if(!G.owe)return 'You have nothing to trash.';
+  if(cs.length!==1)return 'Select exactly one card from your hand to trash.';
+  fromHand(p,ids);put(cs[0],G.trash);G.owe--;
+  log(`${p.name} trashed the ${lab(cs[0])} for the card ${p.name==='You'?'you':'they'} bought.`);return null;
+}
+function aiOwe(me){while(G.owe&&me.hand.length){const nh=me.hand.filter(c=>c.s!=='H'&&c.s!=='J'),pool=nh.length?nh:me.hand,c=pool.reduce((m,c)=>c.r<m.r?c:m);doOwe(1,[c.id])}}
+function doRefresh(pi,ids){
+  if(G.owe)return 'First trash a card from your hand for the card you just bought.';
+  const p=P(pi),cs=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+  if(cs.length!==1||cs[0].s!=='D')return 'To refresh the shop, select exactly one diamond.';
+  fromHand(p,ids);put(cs[0],p.disc);G.dSpent=(G.dSpent||0)+1;
+  G.shop.forEach(c=>c&&G.trash.push(c));G.shop=[];
+  for(let i=0;i<SHOP;i++)refill(i);
+  log(`${p.name} discarded the ${lab(cs[0])} to refresh the shop. The old shop cards went to the trash pile.`);return null;
+}
+function freeRefresh(pi){
+  if(G.freeUsed)return 'You have already used your free refresh this turn.';
+  G.freeUsed=true;G.shop.forEach(c=>c&&G.trash.push(c));G.shop=[];
+  for(let i=0;i<SHOP;i++)refill(i);
+  log(`${P(pi).name} used the free refresh. The old shop cards went to the trash pile.`);
+  if(shopOut()){G.buying=false;render();confetti()}
+  return null;
+}
+function doTrash(pi,ids){
+  G.noCount=true;const p=P(pi),cs=fromHand(p,ids);G.noCount=false;cs.forEach(c=>put(c,G.trash));
+  log(cs.length?`${p.name} trashed ${list(cs)}.`:`${p.name} passed.`);return null;
+}
+function playJoker(pi,id){
+  const p=P(pi),c=p.hand.find(x=>x.id===id);if(!c||c.s!=='J')return 'Select a joker first.';
+  fromHand(p,[id]);p.jb.push(c);log(`${p.name} played a joker behind the heart row. It can be used from next turn.`);return null;
+}
+function useJoker(pi,id,s){
+  const p=P(pi),c=p.hand.find(x=>x.id===id);
+  if(!p.jf.length)return 'You have no joker in front of your row yet.';
+  if(!c||c.s==='J')return 'Select one card (not a joker) to change.';
+  if(c.jk)return 'That card already has a joker on it.';
+  if(c.s===s)return 'That card is already that suit.';
+  const old=lab(c);c.jk=p.jf.pop();c.s=s;
+  log(`${p.name} used a joker to turn the ${old} into the ${lab(c)}.`);return null;
+}
+function endTurn(pi,ids){
+  const p=P(pi),cs=fromHand(p,ids);cs.forEach(c=>put(c,p.disc));
+  if(cs.length)log(`${p.name} discarded ${list(cs)}.`);
+  drawUp(p);G.cur=1-pi;startTurn();
+}
+function afterAction(){
+  G.dSpent=0;
+  G.buying=false;G.planting=false;G.shadeNow=false;shopOut();
+  ui={mode:null,sel:[],stage:{},pick:false,err:'',showDisc:ui.showDisc};
+  if(G.phase!=='over'&&G.extra>0){G.extra--;render();if(aiTurnNow())timer=later(aiTurn,900);return}
+  if(G.phase!=='over')G.phase='discard';
+  render();
+  if(G.phase==='over')confetti();
+  if(G.phase==='discard'&&aiTurnNow())timer=later(()=>endTurn(1,aiDiscard()),900);
+}
+function confetti(){
+  if(QUIET)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelector('#fx')?.remove();
+  const cv=document.createElement('canvas');cv.id='fx';
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20';
+  document.body.appendChild(cv);
+  const x=cv.getContext('2d'),dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;x.scale(dpr,dpr);
+  const cols=['#c8102e','#e8b84a','#fbf8f4','#ff8fa3','#1b1b1b'];
+  const ps=Array.from({length:170},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2.2,vy:2+Math.random()*3.5,r:Math.random()*6,vr:(Math.random()-.5)*.25,s:6+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],h:Math.random()<.3}));
+  const t0=performance.now();
+  const step=t=>{
+    const el=t-t0;x.clearRect(0,0,W,H);
+    x.globalAlpha=el>4200?Math.max(0,1-(el-4200)/1000):1;
+    for(const p of ps){
+      p.x+=p.vx+Math.sin((t/400)+p.s)*.6;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+      if(p.h){x.font=`${p.s*2.2}px serif`;x.fillStyle='#c8102e';x.fillText('♥',-p.s,p.s)}
+      else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+      x.restore();
+    }
+    if(el<5200)requestAnimationFrame(step);else cv.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- computer player ---------- */
+function minSub(cards,need,min1){
+  let best=null;const n=cards.length;
+  for(let m=1;m<(1<<n);m++){const s=cards.filter((_,i)=>m&(1<<i));const t=sum(s);if(t>=need&&(!best||t<best.t||(t===best.t&&s.length<best.s.length)))best={s,t}}
+  if(!best&&!min1&&need<=0)return [];
+  return best?best.s:null;
+}
+// Difficulty. mist: chance of a careless turn. atkAt: how many of your hearts it waits for before attacking first.
+const LV={
+  1:{mist:.3,refresh:false,jokers:false,repair:false,atkAt:5,W:{H:20,D:20,S:20,C:20,J:5}},
+  2:{mist:.12,refresh:true,jokers:false,repair:false,atkAt:4,W:{H:40,D:20,S:10,C:8,J:15}},
+  3:{mist:.04,refresh:true,jokers:true,repair:true,atkAt:3,W:{H:40,D:20,S:10,C:8,J:15}},
+  4:{mist:.04,refresh:true,jokers:true,repair:true,atkAt:2,W:{H:45,D:15,S:20,C:4,J:18},ahead:true,block:true},
+  5:{mist:0,refresh:true,jokers:true,repair:true,atkAt:1,W:{H:40,D:10,S:45,C:0,J:20},buyMin:7,discardBelow:10,ahead:true,block:true,tower:'first',look:true,rollouts:12,depth:8,lookDisc:true,lookPlan:true},// look-ahead: tries each move and each discard-for-a-plan, plays them out with the unseen cards reshuffled, keeps the best
+  x:{mist:0,refresh:true,jokers:true,repair:true,atkAt:1,W:{H:40,D:10,S:45,C:0,J:20},buyMin:7,discardBelow:10,ahead:true,block:true,tower:'first'}// practice-game player for the look-ahead (never chosen directly)
+};
+const lv=()=>LV[G.lvl]||LV[3];
+// shade (part of planting): cast with its highest heart over a column with a heart and 2+ clubs
+function aiShade(me){
+  if(shading(me))return null;const h=me.hand.filter(c=>c.s==='H').sort((a,b)=>b.r-a.r)[0];if(!h)return null;
+  const k=me.cols.map((c,k)=>k).filter(k=>{const c=me.cols[k];return c.h&&!c.shd&&!c.sp.length&&c.c.length>=2})[0];
+  return k==null?null:{id:h.id,k};
+}
+// tower: 2 clubs on a heart column (no spades, no shade) so a shade can be cast
+function aiTower(me){
+  const cl=me.hand.filter(c=>c.s==='C').sort((a,b)=>a.r-b.r);if(!cl.length)return null;
+  const k=me.cols.map((c,k)=>k).filter(k=>{const c=me.cols[k];return c.h&&!c.shd&&!c.sp.length&&c.c.length<2&&cl.length>=2-c.c.length}).sort((a,b)=>me.cols[b].c.length-me.cols[a].c.length)[0];
+  if(k==null)return null;const st={};cl.slice(0,2-me.cols[k].c.length).forEach(c=>st[c.id]=k);return st;
+}
+// block: one low spade on each enemy tower (heart, 2+ clubs, no spades) that won't knock it down, so no shade can be cast there
+function aiBlock(me,op){
+  let sp=me.hand.filter(c=>c.s==='S').sort((a,b)=>a.r-b.r);const st={};
+  op.cols.forEach((c,k)=>{if(!c.h||c.shd||c.sp.length||c.c.length<2)return;const s=sp.find(x=>x.r<def(c));if(s){st[s.id]=k;sp=sp.filter(x=>x!==s)}});
+  return Object.keys(st).length?st:null;
+}
+// plant as many hearts as possible: cheapest hearts first
+function aiPlantMax(me){
+  const op=P(0);if(shading(op))return null;const col=me.cols.findIndex(c=>!c.h);if(col<0)return null;
+  const ds=me.hand.filter(c=>c.s==='D');
+  for(const h of me.hand.filter(c=>c.s==='H').sort((a,b)=>a.r-b.r)){const s=minSub(ds,h.r);if(s)return {ids:[h.id,...s.map(c=>c.id)],col}}
+  return null;
+}
+function aiPlant(me){
+  if(lv().maxPlant&&!aiPlant.inner){aiPlant.inner=true;const r=aiPlantMax(me);aiPlant.inner=false;return r}
+  const op=P(0);if(shading(op))return null;const col=me.cols.findIndex(c=>!c.h);if(col<0)return null;
+  const ds=me.hand.filter(c=>c.s==='D');
+  for(const h of me.hand.filter(c=>c.s==='H').sort((a,b)=>b.r-a.r)){const s=minSub(ds,h.r);if(s)return {ids:[h.id,...s.map(c=>c.id)],col}}
+  return null;
+}
+function aiAttack(me,op){
+  let sp=me.hand.filter(c=>c.s==='S');if(!sp.length)return null;
+  const st={};let any=false;
+  const wantPlant=me.hand.some(c=>c.s==='H');
+  const t=op.cols.map((c,k)=>({k,need:def(c)-sum(c.sp),h:!!c.h,sh:wantPlant&&!!c.shd,ok:c.h||c.c.length})).filter(x=>x.ok).sort((a,b)=>(b.sh-a.sh)||(b.h-a.h)||(a.need-b.need));
+  if(t.length&&t[0].sh&&op.cols.filter(c=>c.shd).length===1){const sc=op.cols[t[0].k],s=minSub(sp,Math.max(1,t[0].need),true)||minSub(sp,Math.max(1,sc.shd.r-sum(sc.sp)),true);if(!s)return null;s.forEach(c=>st[c.id]=t[0].k);return st}
+  for(const x of t){const s=minSub(sp,Math.max(1,x.need),true);if(s){s.forEach(c=>st[c.id]=x.k);sp=sp.filter(c=>!s.includes(c));any=true;if(!sp.length)break}}
+
+  return any?st:null;
+}
+function aiTopple(me){const op=P(0),cl=me.hand.filter(c=>c.s==='C').sort((a,b)=>a.r-b.r);if(!cl.length||!me.cols.some(c=>c.sp.length))return null;const k=me.cols.map((c,k)=>({c,k})).filter(x=>x.c.c.length+cl.length>=CAP+1).sort((a,b)=>b.c.c.length-a.c.c.length).map(x=>x.k)[0]??-1;if(k<0)return null;const st={};cl.slice(0,CAP+1-me.cols[k].c.length).forEach(c=>st[c.id]=k);return st}
+function aiDefend(me){
+  const cl=me.hand.filter(c=>c.s==='C');if(!cl.length)return null;
+  // hearts under threat first; an empty column gets a club so a heart can be planted there
+  // threatened hearts first; then build 3-club blockades opposite the opponent's empty heart slots
+  const op=P(0);
+  // threatened hearts first, then 2-club walls opposite the opponent's empty slots
+  const shade=me.cols.some(shadeCol);
+  // shadeBuild: heart columns short of 2 clubs (and free of spades) come first, so a shade can be cast
+  const cols=me.cols.map((c,k)=>({k,c,th:Math.max(c.h?sum(c.sp)-def(c)+(lv().shadeBuild&&c.c.length<2&&!c.sp.length?50:0):-99)})).filter(x=>x.th>-99).sort((a,b)=>b.th-a.th);
+  if(!cols.length)return null;
+  const st={},cnt={};
+  for(const c of cl){const x=cols.find(x=>x.c.c.length+(cnt[x.k]||0)<CAP);if(!x)break;st[c.id]=x.k;cnt[x.k]=(cnt[x.k]||0)+1;x.th-=c.r;cols.sort((a,b)=>b.th-a.th)}
+  return Object.keys(st).length?st:null;
+}
+function aiBribe(me,op){
+  const ds=me.hand.filter(c=>c.s==='D').sort((a,b)=>a.r-b.r);if(!ds.length)return null;
+  const spades=sum(me.hand.filter(c=>c.s==='S')),opH=op.cols.filter(c=>c.h).length;
+  // strip just enough clubs for the spades in hand to break a heart
+  for(const x of op.cols.map((c,k)=>({k,c})).filter(x=>x.c.h&&x.c.c.length>=1&&x.c.c.length<3&&(opH>=3||spades+sum(x.c.sp)>=x.c.h.r))){
+    const low=Math.min(...x.c.c.map(c=>c.r)),d=ds.find(c=>c.r>=low);if(!d)continue;
+    const tgt=x.c.c.filter(c=>c.r<=d.r).reduce((m,c)=>c.r>m.r?c:m),rest=sum(x.c.c)-tgt.r;
+    if(spades+sum(x.c.sp)>=x.c.h.r+rest)return {ids:[d.id],k:x.k};
+  }
+  return null;
+}
+function aiBuy(me){
+  const ds=me.hand.filter(c=>c.s==='D');if(!ds.length)return null;
+  const W=lv().W;let best=null;
+  G.shop.forEach((c,i)=>{if(!c)return;if(c.s!=='J'&&c.s!=='H'&&c.r<(lv().buyMin||0))return;const s=c.s==='J'||c.s==='D'?minSub(ds,1,true):minSub(ds,c.r,true);if(!s)return;const sc=W[c.s]+c.r;if(!best||sc>best.sc)best={sc,i,ids:s.map(x=>x.id)}});
+  return best;
+}
+function aiTurn(){
+  if(!G||G.phase!=='action'||!aiTurnNow())return;
+  const me=P(1),op=P(0);
+  const L=lv();
+  if(Math.random()<L.mist){// a careless turn: buy whatever it can afford, or pass
+    const ds=me.hand.filter(c=>c.s==='D'),opts=G.shop.map((c,i)=>({c,i})).filter(x=>x.c&&ds.length&&(x.c.s==='J'||x.c.s==='D'||sum(ds)>=x.c.r));
+    const x=opts[Math.floor(Math.random()*opts.length)];G.aiStuck=false;
+    if(x){const s=x.c.s==='J'||x.c.s==='D'?[ds[0]]:minSub(ds,x.c.r,true);if(!s||doBuy(1,s.map(c=>c.id),x.i)){G.aiStuck=true;doTrash(1,[])}}else{G.aiStuck=true;doTrash(1,[])}
+    return afterAction();
+  }
+  if(L.jokers)me.hand.filter(c=>c.s==='J').forEach(j=>playJoker(1,j.id));
+  // free refresh: when the shop has nothing useful, or (Expert) whenever it has more hearts planted, to run down the supply
+  const myHs=me.cols.filter(c=>c.h).length,yourHs=op.cols.filter(c=>c.h).length;
+  if(L.refresh&&!G.freeUsed&&(!G.shop.some(c=>c&&(c.s==='H'||c.s==='J'||c.r>=7))||(L.ahead&&myHs>yourHs)))freeRefresh(1);
+  if(L.jokers&&me.jf.length&&!me.hand.some(c=>c.s==='H')&&me.cols.some(c=>!c.h)){
+    const D=sum(me.hand.filter(c=>c.s==='D'));
+    const c=me.hand.filter(c=>(c.s==='S'||c.s==='C')&&c.r<=D&&c.r>0).sort((a,b)=>b.r-a.r)[0];
+    if(c)useJoker(1,c.id,'H');
+  }
+  if(L.look&&!QUIET)return lookTurn();
+  if(L.rush2){const r=rush2Turn(me,op);G.aiStuck=false;if(r){G.aiStuck=true;doTrash(1,[])}return afterAction()}
+  if(L.rush){const r=rushTurn(me,op);G.aiStuck=false;if(r){G.aiStuck=true;doTrash(1,[])}return afterAction()}
+  if(L.sim){const r=expertTurn(me,op);G.aiStuck=false;if(r){G.aiStuck=true;doTrash(1,[])}return afterAction()}
+  const pl=aiPlant(me),opH=op.cols.filter(c=>c.h).length;
+  let at;{const bl=L.block?aiBlock(me,op):null;if(bl){const keep=me.hand;me.hand=keep.filter(c=>!(c.id in bl));const rest=aiAttack(me,op);me.hand=keep;at=Object.assign({},rest||{},bl)}else at=aiAttack(me,op)}
+  const blockNow=L.block&&at&&Object.keys(at).some(id=>{const c=op.cols[at[id]];return c.h&&c.c.length>=2&&!c.sp.length&&!c.shd});
+  let e='none',br=null,tp=null,sh=null;
+  const plantMore=()=>{let n=0,nx;while(G.phase!=='over'&&n<5&&(nx=aiPlant(me))&&!doPlant(1,nx.ids,nx.col))n++},buyMore=()=>{let b,n=0;while(G.phase!=='over'&&n<6&&(b=aiBuy(me))&&!doBuy(1,b.ids,b.i)){n++;aiOwe(me)}};
+  // shade first when it would kill 2+ hearts, or 1 when it can't plant this turn
+  if(L.repair&&opH>=(pl?2:1)&&(sh=aiShade(me))&&!castShade(1,sh.id,sh.k)){e=null;plantMore()}
+  if(e==='none'&&L.tower==='first'&&(tp=aiTower(me))&&!doDefend(1,tp))e=null;
+  if(e==='none'&&at&&(opH>=L.atkAt||blockNow))e=doAttack(1,at);
+  if(e==='none'&&L.repair&&(tp=aiTopple(me)))e=doDefend(1,tp);
+  else if(e==='none'&&pl){e=doPlant(1,pl.ids,pl.col);if(!e){plantMore();if(L.repair&&opH>=1&&(sh=aiShade(me)))castShade(1,sh.id,sh.k)}}
+  else if(e!=='none'){}
+  else if(L.tower==='afterPlant'&&(tp=aiTower(me))&&!doDefend(1,tp))e=null;
+  else if(L.defendFirst&&(tp=aiDefend(me))&&!doDefend(1,tp))e=null;// Expert: build clubs toward a shade before attacking
+  else if(at)e=doAttack(1,at);
+  else{const d=aiDefend(me);if(d)e=doDefend(1,d);else{let b,n=0;while(n<6&&(b=aiBuy(me))&&!doBuy(1,b.ids,b.i)){n++;aiOwe(me)}if(n)e=null}}
+  G.aiStuck=false;
+  if(e){G.aiStuck=true;doTrash(1,[])}
+  afterAction();
+}
+// Expert: the simulator's club strategy. Shade first if it kills 2+ hearts; attack if you have 4+ hearts;
+// else plant (then shade), defend (repair first, then clubs toward a shade), attack, buy.
+function expertDefend(me){
+  const cl=me.hand.filter(c=>c.s==='C');if(!cl.length)return null;
+  const tp=aiTopple(me);if(tp)return tp;
+  const ready=me.cols.some(c=>c.h&&c.c.length>=2);
+  const cols=me.cols.map((c,k)=>({k,c,th:sum(c.sp)-def(c)+(!ready&&c.c.length<2?2+c.c.length+def(c):0)})).filter(x=>x.c.h);
+  if(!cols.length)return null;cols.sort((a,b)=>b.th-a.th);
+  const st={},cnt={};
+  for(const c of cl){const x=cols.find(x=>x.c.c.length+(cnt[x.k]||0)<CAP);if(!x)break;st[c.id]=x.k;cnt[x.k]=(cnt[x.k]||0)+1;x.th-=c.r;cols.sort((a,b)=>b.th-a.th)}
+  return Object.keys(st).length?st:null;
+}
+function expertTurn(me,op){
+  const opH=op.cols.filter(c=>c.h).length;let sh,x;
+  const plantMore=()=>{let n=0,nx;while(G.phase!=='over'&&n<5&&(nx=aiPlant(me))&&!doPlant(1,nx.ids,nx.col))n++};
+  if(opH>=2&&(sh=aiShade(me))&&!castShade(1,sh.id,sh.k)){plantMore();return null}
+  if(opH>=4){x=aiAttack(me,op);if(!x){const sp=me.hand.filter(c=>c.s==='S'),k=op.cols.map((c,k)=>({k,n:def(c)-sum(c.sp),h:c.h})).filter(y=>y.h).sort((a,b)=>a.n-b.n)[0];if(sp.length&&k){x={};sp.forEach(c=>x[c.id]=k.k)}}if(x&&!doAttack(1,x))return null}// near the end, chip at a heart even if it won't fall yet
+  if((x=aiPlant(me))&&!doPlant(1,x.ids,x.col)){plantMore();if(G.phase!=='over'&&op.cols.some(c=>c.h)&&(sh=aiShade(me)))castShade(1,sh.id,sh.k);return null}
+  if((x=expertDefend(me))&&!doDefend(1,x))return null;
+  if((x=aiAttack(me,op))&&!doAttack(1,x))return null;
+  let b,n=0;while(G.phase!=='over'&&n<6&&(b=aiBuy(me))&&!doBuy(1,b.ids,b.i)){n++;aiOwe(me)}
+  return n?null:'pass';
+}
+// Shade rush (L.rush): set up a heart with 2 clubs, cast shade once the opponent has 3+ hearts, then burn the shop with diamonds.
+function rushPlant(me){
+  if(shading(P(0)))return null;const col=me.cols.findIndex(c=>!c.h);if(col<0)return null;
+  const hs=me.hand.filter(c=>c.s==='H').sort((a,b)=>a.r-b.r);if(!hs.length)return null;const ds=me.hand.filter(c=>c.s==='D');
+  // keep the highest heart for the shade, unless nothing is planted yet
+  for(const h of (hs.length>1?hs.slice(0,-1):hs)){const s=minSub(ds,h.r);if(s)return {ids:[h.id,...s.map(c=>c.id)],col}}return null;
+}
+// buy: a high heart (10+) for the shade, then diamonds, then a joker
+function rushBuy(me){
+  const ds=me.hand.filter(c=>c.s==='D');if(!ds.length)return null;let best=null;
+  G.shop.forEach((c,i)=>{if(!c)return;let sc=-1;if(c.s==='H'&&c.r>=(lv().rushHeart||10))sc=100+c.r;else if(c.s==='D')sc=50+c.r;else if(c.s==='H')sc=30+c.r;else if(c.s==='J')sc=40;if(sc<0)return;
+    const s=c.s==='J'||c.s==='D'?minSub(ds,1,true):minSub(ds,c.r,true);if(s&&(!best||sc>best.sc))best={sc,i,ids:s.map(x=>x.id)}});
+  return best;
+}
+function rushTurn(me,op){
+  const myH=me.cols.filter(c=>c.h).length,opH=op.cols.filter(c=>c.h).length;let x,sh;
+  const plantMore=()=>{let n=0,nx;while(G.phase!=='over'&&n<5&&me.cols.filter(c=>c.h).length<2&&me.hand.filter(c=>c.s==='H').length>1&&(nx=aiPlant(me))&&!doPlant(1,nx.ids,nx.col))n++};
+  // 1. shade is up and we lead: refresh for free, then spend every diamond refreshing
+  if(shading(me)&&myH>opH){if(!G.freeUsed)freeRefresh(1);let d;while(G.phase!=='over'&&(d=me.hand.find(c=>c.s==='D'))){if(doRefresh(1,[d.id]))break;if(shopOut())break}return null}
+  // 2. cast shade once the opponent has 3+ hearts
+  if((opH>=(lv().rushAt||3)||(lv().rushBehind&&opH>myH))&&(sh=aiShade(me))&&!castShade(1,sh.id,sh.k)){if(!G.freeUsed)freeRefresh(1);return null}
+  // 3. break an enemy shade
+  if(shading(op)&&(x=aiAttack(me,op))&&!doAttack(1,x))return null;
+  // 4. repair, then get a heart planted (keep one heart in hand for the shade)
+  if((x=aiTopple(me))&&!doDefend(1,x))return null;
+  if(myH<1&&(x=lv().highHeart?rushPlant(me):aiPlant(me))&&!doPlant(1,x.ids,x.col))return null;
+  // 5. clubs onto a heart column until it has 2
+  const k=me.cols.findIndex(c=>c.h&&c.c.length<2&&!c.sp.length),cl=me.hand.filter(c=>c.s==='C');
+  if(k>=0&&cl.length){const st={};cl.slice(0,2-me.cols[k].c.length).forEach(c=>st[c.id]=k);if(!doDefend(1,st))return null}
+  // 6. otherwise buy (hearts, diamonds, clubs), keeping the shop full until the shade
+  let b,n=0;while(G.phase!=='over'&&n<6&&(b=lv().highHeart?rushBuy(me):aiBuy(me))&&!doBuy(1,b.ids,b.i)){n++;aiOwe(me)}
+  return n?null:'pass';
+}
+// Shade rush, the player's own order (L.rush2): burn the shop if a shade is up and we lead; cast shade once the opponent
+// has 3+ hearts; otherwise plant as much as possible (keeping the highest heart for the shade), attack, defend to 2 clubs, buy a heart.
+function rush2Turn(me,op){
+  const myH=()=>me.cols.filter(c=>c.h).length,opH=op.cols.filter(c=>c.h).length;let x,sh;
+  if(shading(me)&&myH()>opH){if(!G.freeUsed)freeRefresh(1);let d;while(G.phase!=='over'&&(d=me.hand.find(c=>c.s==='D'))){if(doRefresh(1,[d.id]))break;if(shopOut())break}return null}
+  if(opH>=(lv().rushAt||3)&&(sh=aiShade(me))&&!castShade(1,sh.id,sh.k)){let n=0;while(G.phase!=='over'&&n++<5&&(x=rushPlant(me))&&!doPlant(1,x.ids,x.col));return null}
+  if(!G.freeUsed&&!G.shop.some(c=>c&&(c.s==='H'||c.s==='D'||c.s==='J')))freeRefresh(1);
+  if((x=rushPlant(me))&&!doPlant(1,x.ids,x.col)){let n=0;while(G.phase!=='over'&&n++<5&&(x=rushPlant(me))&&!doPlant(1,x.ids,x.col));return null}
+  if((x=aiAttack(me,op))&&!doAttack(1,x))return null;
+  if((x=aiTopple(me))&&!doDefend(1,x))return null;
+  const cl=me.hand.filter(c=>c.s==='C'),k=me.cols.map((c,k)=>k).filter(k=>me.cols[k].h&&me.cols[k].c.length<2&&!me.cols[k].sp.length).sort((a,b)=>me.cols[b].c.length-me.cols[a].c.length)[0];
+  if(k!=null&&cl.length){const st={};cl.slice(0,2-me.cols[k].c.length).forEach(c=>st[c.id]=k);if(!doDefend(1,st))return null}
+  let b,n=0;while(G.phase!=='over'&&n<6&&(b=rush2Buy(me))&&!doBuy(1,b.ids,b.i)){n++;aiOwe(me)}
+  return n?null:'pass';
+}
+// buy the highest heart it can afford (for the shade), else a diamond or joker
+function rush2Buy(me){
+  const ds=me.hand.filter(c=>c.s==='D');if(!ds.length)return null;let best=null;
+  G.shop.forEach((c,i)=>{if(!c)return;const sc=c.s==='H'?100+c.r:c.s==='D'?50+c.r:c.s==='J'?40:-1;if(sc<0)return;
+    const s=c.s==='J'||c.s==='D'?minSub(ds,1,true):minSub(ds,c.r,true);if(s&&(!best||sc>best.sc))best={sc,i,ids:s.map(x=>x.id)}});
+  return best;
+}
+// ---------- Look-ahead player (L.look) ----------
+// For each option this turn: copy the game, reshuffle what it can't see (your hand+deck, its own deck order, the supply),
+// take that option, then play both sides on with Expert for L.depth turns (or to the end), many times. Pick the best average.
+const LOOKBASE='x';// the scripted player the look-ahead uses for its practice games
+function lkClone(g){return JSON.parse(JSON.stringify(g))}
+function lkDeterminize(){const me=P(1),op=P(0);const pool=shuffle([...op.hand,...op.deck]);const n=op.hand.length;op.hand=pool.slice(0,n);op.deck=pool.slice(n);shuffle(me.deck);shuffle(G.supply)}
+function lkRunMover(){// plays the player to move (as P(1)) with the base Expert, through its discard
+  const run=()=>{let g=0;while(G.phase==='action'&&G.cur===1&&g++<10)aiTurn();if(G.phase==='discard'&&G.cur===1)endTurn(1,aiDiscard())};
+  if(G.cur===1){run();return}
+  G.p.reverse();G.cur=1;run();G.p.reverse();if(G.phase!=='over')G.cur=1-G.cur;else if(G.winner!=null)G.winner=1-G.winner;
+}
+function lkValue(){const me=P(1),op=P(0);
+  if(G.phase==='over')return G.winner===1?1:G.winner===0?0:.5;
+  const d=me.cols.filter(c=>c.h).length-op.cols.filter(c=>c.h).length+1.2*shading(me)-1.2*shading(op)+.3*me.cols.filter(shadeCol).length-.3*op.cols.filter(shadeCol).length;
+  const left=G.supply.length+G.shop.filter(Boolean).length,w=1+2*(1-left/34);
+  return 1/(1+Math.exp(-.8*d*w));
+}
+function lkPrelude(me,op){const L=LV[LOOKBASE];
+  me.hand.filter(c=>c.s==='J').forEach(j=>playJoker(1,j.id));
+  if(me.jf.length&&!me.hand.some(c=>c.s==='H')&&me.cols.some(c=>!c.h)){const D=sum(me.hand.filter(c=>c.s==='D'));const c=me.hand.filter(c=>(c.s==='S'||c.s==='C')&&c.r<=D&&c.r>0).sort((a,b)=>b.r-a.r)[0];if(c)useJoker(1,c.id,'H')}
+}
+// each option: returns false if it can't be done now; otherwise takes the action (the caller finishes the turn)
+const LK_OPTS={
+  expert:(me,op)=>true,
+  plant:(me,op)=>{let x=aiPlant(me);if(!x||doPlant(1,x.ids,x.col))return false;let n=0;while(G.phase!=='over'&&n++<5&&(x=aiPlant(me))&&!doPlant(1,x.ids,x.col));let sh;if(G.phase!=='over'&&op.cols.some(c=>c.h)&&(sh=aiShade(me)))castShade(1,sh.id,sh.k);return true},
+  plantLow:(me,op)=>{let x=aiPlantMax(me);if(!x||doPlant(1,x.ids,x.col))return false;let n=0;while(G.phase!=='over'&&n++<5&&(x=aiPlantMax(me))&&!doPlant(1,x.ids,x.col));return true},
+  shade:(me,op)=>{const sh=aiShade(me);if(!sh||!op.cols.some(c=>c.h)||castShade(1,sh.id,sh.k))return false;let x,n=0;while(G.phase!=='over'&&n++<5&&(x=aiPlant(me))&&!doPlant(1,x.ids,x.col));return true},
+  attack:(me,op)=>{const x=aiAttack(me,op);return !!x&&!doAttack(1,x)},
+  block:(me,op)=>{const x=aiBlock(me,op);return !!x&&!doAttack(1,x)},
+  tower:(me,op)=>{const x=aiTower(me);return !!x&&!doDefend(1,x)},
+  repair:(me,op)=>{const x=aiTopple(me);return !!x&&!doDefend(1,x)},
+  defend:(me,op)=>{const x=aiDefend(me);return !!x&&!doDefend(1,x)},
+  buy:(me,op)=>{let b,n=0;while(G.phase!=='over'&&n<6&&(b=aiBuy(me))&&!doBuy(1,b.ids,b.i)){n++;aiOwe(me)}return n>0},
+  burn:(me,op)=>{if(me.cols.filter(c=>c.h).length<=op.cols.filter(c=>c.h).length||!me.hand.some(c=>c.s==='D'))return false;if(!G.freeUsed)freeRefresh(1);let d;while(G.phase!=='over'&&(d=me.hand.find(c=>c.s==='D'))){if(doRefresh(1,[d.id]))break;if(shopOut())break}return true},
+  pass:(me,op)=>true
+};
+function lkApply(name){// on the current G, as P(1)
+  const me=P(1),op=P(0);
+  if(name==='expert'){const lv0=G.lvl;G.lvl=LOOKBASE;aiTurn();G.lvl=lv0;return true}
+  lkPrelude(me,op);
+  const L=LV[LOOKBASE],myHs=me.cols.filter(c=>c.h).length,yourHs=op.cols.filter(c=>c.h).length;
+  if(name!=='burn'&&!G.freeUsed&&(!G.shop.some(c=>c&&(c.s==='H'||c.s==='J'||c.r>=7))||(L.ahead&&myHs>yourHs)))freeRefresh(1);
+  if(G.phase==='over')return true;
+  const ok=LK_OPTS[name](me,op);if(!ok)return false;
+  G.aiStuck=name==='pass';if(name==='pass')doTrash(1,[]);
+  afterAction();return true;
+}
+function lookTurn(){
+  const L=lv(),real=G,saveUi=ui,R=L.rollouts||12,D=L.depth||8;QUIET=true;
+  const scores={};
+  for(const name of Object.keys(LK_OPTS).filter(n=>!(L.lkOff||[]).includes(n))){
+    // can this option be taken at all? try it once on a copy
+    G=lkClone(real);G.lvl=LOOKBASE;if(!lkApply(name)){scores[name]=null;continue}
+    let tot=0;
+    for(let r=0;r<R;r++){G=lkClone(real);G.lvl=LOOKBASE;lkDeterminize();lkApply(name);
+      if(G.phase==='discard'&&G.cur===1)endTurn(1,aiDiscard());
+      let t=0;while(G.phase!=='over'&&t++<D)lkRunMover();
+      tot+=lkValue()}
+    scores[name]=tot/R;
+  }
+  G=real;QUIET=false;ui=saveUi;
+  const best=Object.keys(scores).filter(k=>scores[k]!=null).sort((a,b)=>scores[b]-scores[a])[0]||'expert';
+  G.lkLast=best;G.lkStats=G.lkStats||{};G.lkStats[best]=(G.lkStats[best]||0)+1;const T=globalThis.LKS=globalThis.LKS||{};T[best]=(T[best]||0)+1;
+  const lv0=G.lvl;G.lvl=LOOKBASE;if(best==='expert'){aiTurn()}else{lkApply(best)}G.lvl=lv0;
+}
+// look-ahead discard: try several discards, play each forward with the unknown cards reshuffled, keep the best
+function lookDiscard(){
+  const L=lv(),real=G,saveUi=ui,R=L.rollouts||12,D=L.depth||8,h=P(1).hand;
+  const lv0=G.lvl;G.lvl=LOOKBASE;const exp=aiDiscard();G.lvl=lv0;
+  const SC=c=>(c.s==='S'||c.s==='C')&&!c.jk,hs=h.filter(c=>c.s==='H').sort((a,b)=>a.r-b.r);
+  const C={keepAll:[],expert:exp,
+    lowSC:h.filter(c=>SC(c)&&c.r<6),allSC:h.filter(SC),allS:h.filter(c=>c.s==='S'&&!c.jk),allC:h.filter(c=>c.s==='C'&&!c.jk),
+    low:h.filter(c=>c.s!=='H'&&c.s!=='J'&&!c.jk&&c.r<6),onlyHD:h.filter(c=>c.s!=='H'&&c.s!=='D'&&c.s!=='J'),
+    lowHearts:hs.slice(0,Math.max(0,hs.length-2)),lowD:h.filter(c=>c.s==='D'&&c.r<5),all:h.filter(c=>c.s!=='J')};
+  const seen={},cand=[];
+  const add=(k,list,plan)=>{const ids=list.map(c=>typeof c==='object'?c.id:c);const key=plan+'|'+[...ids].sort().join(',');if(!seen[key]){seen[key]=1;cand.push([k,ids,plan])}};
+  for(const k in C)add(k,C[k],null);
+  if(L.lookPlan){// discard for a plan: keep what next turn's plan needs, then play that plan next turn
+    const nj=c=>c.s!=='J'&&!c.jk;
+    const P_={plant:c=>c.s==='S'||c.s==='C',shade:c=>c.s==='S',attack:c=>c.s==='C'||(c.s==='D'&&c.r<5),tower:c=>c.s==='S',
+      block:c=>c.s==='C'||(c.s==='S'&&c.r>=8),buy:c=>(c.s==='S'||c.s==='C')&&c.r<10,burn:c=>c.s!=='D'&&c.s!=='H',defend:c=>c.s==='S'};
+    for(const plan in P_){add(plan+':fit',h.filter(c=>nj(c)&&P_[plan](c)),plan);add(plan+':keep',[],plan)}
+  }
+  QUIET=true;let best=null,bv=-1;
+  for(const [k,ids,plan] of cand){let tot=0;
+    for(let r=0;r<R;r++){G=lkClone(real);G.lvl=LOOKBASE;lkDeterminize();endTurn(1,ids);let t=0;
+      if(plan&&G.phase!=='over'){lkRunMover();t++;// opponent's turn, then my planned turn
+        if(G.phase==='action'&&G.cur===1){const snap=lkClone(G);if(!lkApply(plan)){G=snap;G.lvl=LOOKBASE;let g=0;while(G.phase==='action'&&G.cur===1&&g++<10)aiTurn()}
+          if(G.phase==='discard'&&G.cur===1)endTurn(1,aiDiscard());t++}}
+      while(G.phase!=='over'&&t++<D)lkRunMover();tot+=lkValue()}
+    if(tot/R>bv){bv=tot/R;best=[k,ids]}}
+  G=real;QUIET=false;ui=saveUi;
+  const T=globalThis.LKD=globalThis.LKD||{};T[best[0]]=(T[best[0]]||0)+1;
+  return best[1];
+}
+function aiDiscard(){
+  const h=P(1).hand;
+  if(lv().look&&lv().lookDisc&&!QUIET)return lookDiscard();
+  if(G.aiStuck)return h.map(c=>c.id);
+  const out=h.filter(c=>(c.s==='S'||(c.s==='C'&&!lv().rush&&!lv().rush2&&!lv().tower))&&c.r<(lv().discardBelow||6)&&!c.jk);
+  if(!h.some(c=>c.s==='D')&&!lv().rush&&!lv().rush2){const hs=h.filter(c=>c.s==='H').sort((a,b)=>a.r-b.r);hs.slice(0,Math.max(0,hs.length-2)).forEach(c=>out.push(c))}
+  return out.map(c=>c.id);
+}
+
+/* ---------- rendering ---------- */
+const mc=(c,cls='')=>`<span class="mc ${isRed(c.s)?'r':''} ${cls}" title="${c.jk?'Changed by a joker, was '+RK(c.r)+SY[c.os]:''}">${lab(c)}${c.jk?'★':''}</span>`;
+function cardHTML(c,o={}){
+  const cls=['card',c.s==='J'?'jk':'',isRed(c.s)?'r':'',o.sel?'sel':'',o.stg?'stg':'',o.tgt?'tgt':'',o.small?'hc':''].join(' ');
+  const note=c.jk?`<span class="note">★ was ${RK(c.r)}${SY[c.os]}</span>`:o.note?`<span class="note">${o.note}</span>`:'';
+  const body=Cards.tall(c.s==='J'?'Jo':c.r,c.s.toLowerCase(),'{games}/queen-heart.svg')+note;
+  return o.small?`<div class="${cls}">${body}</div>`:`<button class="${cls}" data-${o.kind}="${o.kind==='shop'?o.i:c.id}" ${o.dis?'disabled':''} aria-pressed="${!!o.sel}" aria-label="${c.s==='J'?'Joker':RK(c.r)+' of '+SN[c.s]}">${body}</button>`;
+}
+function area(pi,mine){
+  const p=P(pi),o=P(1-pi),me=viewer(),my=G.cur===me&&G.phase==='action'&&!aiTurnNow();
+  const hearts=p.cols.filter(c=>c.h).length;
+  const cols=p.cols.map((col,k)=>{
+    const stagedSp=(!mine&&ui.mode==='attack')?Object.entries(ui.stage).filter(([,v])=>v===k).map(([id])=>P(me).hand.find(c=>c.id===+id)):[];
+    const stagedCl=(mine&&ui.mode==='defend')?Object.entries(ui.stage).filter(([,v])=>v===k).map(([id])=>P(me).hand.find(c=>c.id===+id)):[];
+    let tgt=false;
+    if(my&&mine&&ui.mode==='plant'&&(!shading(o)||col.h))tgt=true;
+    if(my&&mine&&ui.mode==='defend'&&col.c.length+stagedCl.length<4)tgt=true;
+    if(my&&!mine&&ui.mode==='attack'&&(col.h||col.c.length))tgt=true;
+    const a=sum(col.sp)+sum(stagedSp),d=def(col);
+    return `<div class="col ${mine?'':'op'} ${tgt?'tgt':''}" ${tgt?`tabindex="0" role="button" data-col="${k}" data-side="${mine?'me':'op'}"`:''}>
+      ${col.shd?`<div class="shd" title="Shade: the opponent can't plant until spades on this column reach the shade heart's value. The heart adds nothing to the column's defence.">☂ <i class="w">Shade </i>${lab(col.shd)}</div>`:''}
+      ${col.g?`<div class="shd gd" title="Guards: each time spades knock this column down, one guard is spent and the heart stays planted. A topple clears everything, guard included.">◆ <i class="w">Guard</i>${col.g.length>1?` ×${col.g.length}`:''} ${col.g.map(g=>g.map(lab).join('+')).join(' · ')}</div>`:''}
+      <div class="stack">${col.sp.map(c=>mc(c,'atk')).join('')}${stagedSp.map(c=>mc(c,'atk st')).join('')}</div>
+      ${col.h?cardHTML(col.h,{small:true}):'<div class="slot">♥</div>'}
+      <div class="stack">${col.c.map(c=>mc(c)).join('')}${stagedCl.map(c=>mc(c,'st')).join('')}</div>
+      <div class="tot">${d||a?`Def<i class="w">ence</i> <b>${d}</b>${a?` <br>Att<i class="w">ack</i> <b>${a}</b>`:''}`:`<span class="cn"><i class="w">Column </i>${k+1}</span>`}</div>
+    </div>`;}).join('');
+  const jz=`<span class="jz">${p.jb.length?`<i class="w">Joker behind row: </i>${'★'.repeat(p.jb.length)} <i class="w">(ready next turn)</i><i class="n">next</i>`:''}${p.jf.length?`<i class="w"> Joker in front: </i>${'★'.repeat(p.jf.length)} <i class="w">(ready)</i><i class="n">ready</i>`:''}</span>`;
+  return `<section><div class="meta"><b>${p.name}</b><span><i class="w">Hearts planted </i><i class="n">♥ </i>${hearts}/5</span><span>Deck ${p.deck.length}</span><span class="w">Hand ${p.hand.length}</span><span class="${p.jb.length||p.jf.length?'w':''}">Discard ${p.disc.length}</span>${shading(p)?'<span class="w" style="color:var(--gold)">Shade up</span>':''}${jz}${G.cur===pi&&G.phase!=='over'?`<span class="turn" style="color:var(--gold)">● ${mine&&G.vsAI?'Your':p.name+"'s"} turn</span>`:''}${mine?'':'<button type="button" class="n menu" data-a="menu" aria-label="Menu">☰</button>'}</div>
+  <div class="cols" style="margin-top:6px">${cols}</div></section>`;
+}
+const SHORT={ // on phones, where the rest is in the rules
+  null:'Choose an action. Refresh is free, once a turn.',
+  plant:'Pick a heart and diamonds worth at least as much, then one of your columns.',
+  attack:'Pick spades, then one of their columns. You can split them.',
+  defend:'Pick clubs, then one of your columns. It holds 3, and one more clears the spades.',
+  buy:'Pick diamonds, then a shop card.',
+};
+const HELP={
+  null:'Choose an action. You can also play or use a joker first; that is free.',
+  plant:'<b>Plant:</b> select one heart and diamonds worth at least its value, then click one of your columns that has no heart. You can plant several hearts in one action, paying for each. <b>Shade:</b> select one heart and click a column of yours that has a heart, 2 or more clubs and no spades: it goes above that column (no diamonds needed), every heart your opponent has planted goes to their discard pile, and they can\'t plant while it\'s up. One shade per plant action. Press Finish planting when you are done.',
+  attack:'<b>Attack:</b> select spades, then click an opponent column to send them there. You can split your spades over several columns; each column is checked on its own. Knocking down a column that has clubs trashes the lowest spade you sent there (it still counts). Then press Finish attack.',
+  defend:'<b>Defend:</b> select clubs, then click one of your columns (at most 3 clubs each). One club past the 3-club limit (on a full column, or the extra one when you add several) repairs: the spades on all your columns are cleared. You can only repair when you have spades on at least one column. You can spread clubs over several columns. Then press Finish defence.',
+  buy:'<b>Buy:</b> select diamonds and click a shop card to buy it. A joker or a diamond in the shop costs any one diamond. Or select one diamond and press Refresh shop. You can buy as many cards as you can pay for, then press Finish.',
+  trash:'<b>Trash:</b> select any cards to remove from your deck for good, then press Trash selected. Trashing nothing passes your turn.'
+};
+function render(){
+  if(!G||QUIET)return;
+  const v=viewer(),me=P(v),my=G.cur===v&&!aiTurnNow();
+  const act=my&&G.phase==='action',disc=my&&G.phase==='discard';
+  const staged=new Set([...Object.keys(ui.stage).map(Number),...(ui.shadeId?[ui.shadeId]:[])]);
+  const selCards=ui.sel.map(id=>me.hand.find(c=>c.id===id)).filter(Boolean);
+  let bar='';
+  if(G.phase==='over'){
+    bar=`<div class="say">${G.winner===null?'<b>Draw.</b>':`<b>${P(G.winner).name} ${G.winner===v&&G.vsAI?'win':'wins'}!</b>`} ${G.endWhy||'Five hearts planted.'}</div><div class="row"><button class="go" data-a="again">Play again</button></div>`;
+  }else if(!my){
+    bar=`<div class="say">${G.vsAI?'The computer is taking its turn…':'Waiting for '+P(G.cur).name+'.'}</div>`;
+  }else if(act){
+    const modes=[['plant','Plant'],['attack','Attack'],['defend','Defend'],['buy','Buy']];
+    const one=selCards.length===1?selCards[0]:null;
+    let extra='';
+    if(ui.mode==='attack')extra=`<button class="go" data-a="finA" ${staged.size?'':'disabled'}>Finish attack</button><button data-a="clr">Take spades back</button>`;
+    if(ui.mode==='defend')extra=`<button class="go" data-a="finD" ${staged.size?'':'disabled'}>Finish defence</button><button data-a="clr">Take cards back</button>`;
+    if(G.buying)ui.mode='buy';
+    if(G.planting)ui.mode='plant';
+    if(ui.mode==='plant'&&G.planting)extra=`<button class="go" data-a="finP">Finish planting</button>`;
+    if(ui.mode==='buy')extra=G.owe?`<button class="go" data-a="owe" ${one?'':'disabled'}>Trash selected card (${G.owe} to trash)</button>`:`${G.buying?'<button class="go" data-a="finB">Finish buying</button>':''}<button data-a="refresh" ${one&&one.s==='D'?'':'disabled'}>Refresh shop (discard 1 diamond)</button>`;
+    let jk='';
+    if(one&&one.s==='J')jk=`<button data-a="pj">Play joker behind your row (free)</button>`;
+    if(me.jf.length&&one&&one.s!=='J'&&!one.jk)jk+=ui.pick?`<span class="say">Turn the ${lab(one)} into:</span>${'HDSC'.split('').filter(s=>s!==one.s).map(s=>`<button data-suit="${s}" aria-label="${SN[s]}">${SY[s]} ${SN[s]}</button>`).join('')}`:`<button data-a="uj">Use joker on the ${lab(one)} (free)</button>`;
+    bar=`<div class="row modes">${modes.map(([m,l])=>`<button data-m="${m}" class="${ui.mode===m?'on':''}" ${G.buying||G.planting?'disabled':''}>${l}</button>`).join('')}<button data-a="free" ${G.freeUsed?'disabled':''}><i class="w">${G.freeUsed?'Free refresh used':'Free shop refresh'}</i><i class="n">Refresh</i></button><button data-a="pass" ${G.buying||G.planting?'disabled':''}>Pass</button></div>
+      <div class="say">${G.extra?`<b>${G.extra+1} actions left this turn.</b> `:''}<i class="w">${HELP[ui.mode]}</i><i class="n">${G.extra?'':SHORT[ui.mode]}</i></div>
+      ${extra||jk?`<div class="row extra">${extra}${jk}</div>`:''}`;
+  }else if(disc){
+    bar=`<div class="say"><i class="w">Your action is done. Select any cards you want to discard, or keep them for next turn. Then end your turn to draw back up to 5.</i><i class="n">Pick any cards to discard, then end your turn to draw back up to 5.</i></div>
+      <div class="row"><button class="go" data-a="end">End turn${selCards.length?' (discard '+selCards.length+')':''}</button></div>`;
+  }
+  const buyMode=act&&ui.mode==='buy';
+  const shop=G.shop.map((c,i)=>c?cardHTML(c,{kind:'shop',i,tgt:buyMode,dis:!buyMode,note:c.s==='J'||c.s==='D'?'any 1♦':'cost '+c.r}):'<div class="slot" style="width:clamp(56px,12vw,82px)">–</div>').join('');
+  const hand=me.hand.map(c=>cardHTML(c,{kind:'card',sel:ui.sel.includes(c.id),stg:staged.has(c.id),dis:!(act||disc)||staged.has(c.id)})).join('');
+  $('#board').innerHTML=`
+    ${area(1-v,false)}
+    <div class="shopband"><div class="shop" aria-label="Shop">${shop}</div>
+      <div class="piles"><span><b>${G.supply.length}</b>Supply</span><span><b>${G.trash.length}</b>Trash</span><span><b>${P(1-v).hand.length}</b>${P(1-v).name}'s hand</span></div></div>
+    ${area(v,true)}
+    <div class="bar${act?'':' done'}">${bar}<div class="err" role="status">${ui.err}</div></div>
+    <div class="handw"><div class="meta"><b>${G.vsAI?'Your hand':me.name+"'s hand"}</b></div><div class="hand">${hand||'<span class="say">No cards in hand.</span>'}</div></div>
+    <div class="mine">
+      <div class="pile"><b>${me.deck.length}</b>card${me.deck.length===1?'':'s'} left in your deck</div>
+      <div class="pile"><b>${me.disc.length}</b>card${me.disc.length===1?'':'s'} in your discard pile
+        <button data-a="vd" aria-expanded="${!!ui.showDisc}" ${me.disc.length?'':'disabled'}>${ui.showDisc?'Hide':'View'}</button></div>
+    </div>
+    ${ui.showDisc&&me.disc.length?`<div class="discview" aria-label="Your discard pile">${[...me.disc].sort((a,b)=>'HDSCJ'.indexOf(a.s)-'HDSCJ'.indexOf(b.s)||a.r-b.r).map(c=>cardHTML(c,{small:true})).join('')}</div>`:''}`;
+  $('#pile').innerHTML=`<h3>${G.vsAI?'Your':me.name+"'s"} discard pile</h3>${me.disc.length?`<div class="discview">${[...me.disc].sort((a,b)=>'HDSCJ'.indexOf(a.s)-'HDSCJ'.indexOf(b.s)||a.r-b.r).map(c=>cardHTML(c,{small:true})).join('')}</div>`:'<p>Empty.</p>'}`;
+  $('#log').innerHTML=G.log.map(s=>`<li>${s}</li>`).join('');
+  $('#coverT').textContent=`${P(G.cur).name}'s turn`;
+  $('#cover').classList.toggle('show',!!G.cover&&G.phase!=='over');
+}
+function $(s){return document.querySelector(s)}
+
+function act(fn){const e=fn();if(e){ui.err=e;render()}else afterAction()}
+function plantStep(fn){const e=fn();if(e)ui.err=e;else{if(G.phase==='over')return afterAction();G.planting=true;ui.sel=[]}render()}
+function buyStep(fn){const e=fn();if(e)ui.err=e;else{G.buying=true;ui.sel=[]}render()}
+$('#board').addEventListener('click',e=>{
+  if(!G)return;
+  const v=viewer(),me=P(v),t=e.target.closest('button,[data-col]');if(!t)return;
+  ui.err='';
+  if(t.dataset.card){const id=+t.dataset.card;ui.sel=ui.sel.includes(id)?ui.sel.filter(x=>x!==id):[...ui.sel,id];ui.pick=false;return render()}
+  if(t.dataset.m){ui.mode=ui.mode===t.dataset.m?null:t.dataset.m;ui.stage={};ui.shadeId=null;ui.shadeK=null;ui.pick=false;return render()}
+  if(t.dataset.suit){const id=ui.sel[0];const er=useJoker(v,id,t.dataset.suit);ui.err=er||'';ui.pick=false;if(!er)ui.sel=[];return render()}
+  if(t.dataset.shop!==undefined)return buyStep(()=>doBuy(v,ui.sel,+t.dataset.shop));
+  if(t.dataset.col!==undefined){
+    const k=+t.dataset.col,cs=ui.sel.map(id=>me.hand.find(c=>c.id===id)).filter(Boolean);
+    if(ui.mode==='plant'){if(cs.length===1&&cs[0].s==='H'&&me.cols[k].h)return plantStep(()=>castShade(v,cs[0].id,k));return plantStep(()=>doPlant(v,ui.sel,k))}
+    if(ui.mode==='attack'){if(!cs.length||cs.some(c=>c.s!=='S')){ui.err='Select only spades to send to that column.';return render()}cs.forEach(c=>ui.stage[c.id]=k);ui.sel=[];return render()}
+    if(ui.mode==='defend'){
+      if(!cs.length||cs.some(c=>c.s!=='C')){ui.err='Select only clubs to defend with.';return render()}
+      const n=me.cols[k].c.length+Object.values(ui.stage).filter(x=>x===k).length;
+      if(n+cs.length>CAP+1){ui.err=n>=CAP+1?`Column ${k+1} already has its repair club.`:`Column ${k+1} can take ${Math.max(0,CAP-n)} more club${CAP-n===1?'':'s'}, plus one more to repair.`;return render()}
+      cs.forEach(c=>ui.stage[c.id]=k);ui.sel=[];return render()}
+  }
+  const a=t.dataset.a;
+  if(a==='menu')return $('#sheet').showModal();
+  if(a==='finA')return act(()=>doAttack(v,ui.stage));
+  if(a==='finD')return act(()=>doDefend(v,ui.stage));
+  if(a==='clr'){ui.stage={};ui.shadeId=null;ui.shadeK=null;return render()}
+  if(a==='refresh')return buyStep(()=>doRefresh(v,ui.sel));
+  if(a==='owe'){const e=doOwe(v,ui.sel);if(e)ui.err=e;else ui.sel=[];return render()}
+  if(a==='finB'&&G.owe){ui.err='First trash a card from your hand for each card you bought.';return render()}
+  if(a==='finB'||a==='finP')return afterAction();
+  if(a==='free'){ui.err=freeRefresh(v)||'';return render()}
+  if(a==='pass')return act(()=>doTrash(v,[]));
+  if(a==='pj'){const er=playJoker(v,ui.sel[0]);ui.err=er||'';if(!er)ui.sel=[];return render()}
+  if(a==='uj'){ui.pick=true;return render()}
+  if(a==='vd'){ui.showDisc=!ui.showDisc;return render()}
+  if(a==='end')return endTurn(v,ui.sel);
+  if(a==='again')return newGame(G.vsAI);
+});
+$('#board').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.col!==undefined){e.preventDefault();e.target.click()}});
+const sheet=$('#sheet'),phone=matchMedia('(max-width:700px)'),buttons=$('header.band .row'),notes=$('aside');
+function fit(){if(phone.matches){$('#inside').prepend(buttons);$('#inside').append(notes)}else{sheet.close();$('header.band').append(buttons);$('.wrap').append(notes)}}   // the same buttons and notes, in the menu on phones
+phone.addEventListener('change',fit);fit();
+$('#shut').addEventListener('click',()=>sheet.close());sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+$('#n1').addEventListener('click',()=>{sheet.close();newGame(true)});
+$('#n2').addEventListener('click',()=>{sheet.close();newGame(false)});
+$('#coverB').addEventListener('click',()=>{G.cover=false;render()});
+
+window.claude?.hot?.snapshot?.(()=>({G}));
+const start=d=>{
+  if(d&&d.G){G=d.G;render();if(aiTurnNow())timer=later(G.phase==='action'?aiTurn:()=>endTurn(1,aiDiscard()),900)}
+  else newGame(true);
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>

@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  share: { title: string; text: string }; // what a shared link says, beside public/share.jpg
+}
+const { title, share } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const page = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`${base}/share.jpg`, Astro.site).href; // has to be a full address
+const isStaging = process.env.STAGING === 'true';
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{isStaging && <meta name="robots" content="noindex, nofollow">}
+<meta name="description" content={share.text}>
+<link rel="canonical" href={page}>
+<link rel="icon" href={`${base}/favicon.ico`} sizes="32x32">
+<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
+<link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Virgil V">
+<meta property="og:title" content={share.title}>
+<meta property="og:description" content={share.text}>
+<meta property="og:url" content={page}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`${share.title} ${share.text}`}>
+<meta name="twitter:card" content="summary_large_image">

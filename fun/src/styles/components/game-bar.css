@@ -1,0 +1,13 @@
+/* The row above a game, in the color of its text. */
+.c-game-bar {
+  --bar: 3rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding-inline: max(4vw, 1rem);
+  font: 600 1rem/1 "Figtree Variable", system-ui, sans-serif;
+}
+.c-game-bar__logo { --logo-height: 1.125rem; display: flex; align-items: center; height: 100%; color: inherit; }
+.c-game-bar__link { padding-block: 0.875rem; color: inherit; }

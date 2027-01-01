@@ -1,0 +1,9 @@
+{
+  "king": "<g fill=\"currentColor\"><rect x=\"6.6\" y=\"4.5\" width=\"2.7\" height=\"11\" rx=\"1.35\"/><rect x=\"9.8\" y=\"2.5\" width=\"2.7\" height=\"12\" rx=\"1.35\"/><rect x=\"13\" y=\"3.3\" width=\"2.7\" height=\"12\" rx=\"1.35\"/><rect x=\"16.2\" y=\"6\" width=\"2.7\" height=\"10\" rx=\"1.35\"/><path d=\"M6.6 11.5H18.9V16a6 6 0 0 1-6 6h-.8a6.500 6.500 0 0 1-5-2.400L2.600 14.600a1.500 1.500 0 0 1 2.200-2L6.600 14.300Z\"/></g>",
+  "cube": "<path d=\"M12 2.500L20.300 7.250V16.750L12 21.500L3.700 16.750V7.250ZM12 12V21.500M12 12L3.700 7.250M12 12L20.300 7.250\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>",
+  "drop": "<path d=\"M12 1.500C12 1.500 4.500 10.500 4.500 15a7.500 7.500 0 0 0 15 0C19.500 10.500 12 1.500 12 1.500Z\" fill=\"currentColor\"/>",
+  "cone": "<path d=\"M12 2L3.500 17.500A8.500 4 0 0 0 20.500 17.500ZM3.500 17.500A8.500 4 0 0 1 20.500 17.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>",
+  "wave": "<path d=\"M3.2 12.69L3.6 12.55L4 12.19L4.4 11.6L4.8 10.84L5.2 10.01L5.6 9.31L6 8.95L6.4 9.15L6.8 10.02L7.2 11.58L7.6 13.66L8 15.92L8.4 17.93L8.8 19.2L9.2 19.34L9.6 18.14L10 15.66L10.4 12.27L10.8 8.54L11.2 5.17L11.6 2.84L12 2L12.4 2.84L12.8 5.17L13.2 8.54L13.6 12.27L14 15.66L14.4 18.14L14.8 19.34L15.2 19.2L15.6 17.93L16 15.92L16.4 13.66L16.8 11.58L17.2 10.02L17.6 9.15L18 8.95L18.4 9.31L18.8 10.01L19.2 10.84L19.6 11.6L20 12.19L20.4 12.55L20.8 12.69\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.200\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "dome": "<path d=\"M2 17a10 10 0 0 1 20 0Z\" fill=\"currentColor\"/>",
+  "swirl": "<path d=\"M12 12a2 2 0 0 1 4 0a4 4 0 0 1-8 0a6 6 0 0 1 12 0a8 8 0 0 1-16 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.200\" stroke-linecap=\"round\"/>"
+}

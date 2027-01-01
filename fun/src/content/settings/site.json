@@ -1,0 +1,112 @@
+{
+  "title": "Virgil V - Games",
+  "link": {
+    "label": "Back to the main site",
+    "url": "https://virgilv.com/"
+  },
+  "hero": {
+    "greeting": "It’s time to game.",
+    "tagline": "Video, board, card, and yeah.",
+    "link": {
+      "label": "Play Basil Brawl",
+      "url": "basil-brawl/"
+    }
+  },
+  "channel": {
+    "title": "Bored Gaming",
+    "text": "My YouTube channel, where I document lost and forgotten games.",
+    "link": {
+      "label": "Watch on YouTube",
+      "url": "https://www.youtube.com/@weareboredgaming"
+    },
+    "video": {
+      "id": "pB-2hzzhn0w",
+      "title": "I Spent 30 Days in a Dead DS Fighting Game",
+      "image": "/uploads/dead-ds-fighting-game.webp"
+    }
+  },
+  "games": {
+    "title": "Find a game",
+    "search": "Search the games",
+    "none": "No games found. Try “card” or “Scratch”.",
+    "boxes": [
+      {
+        "name": "Queen of Hearts",
+        "text": "Card game. Plant a heart in all five of your columns.",
+        "keywords": "two players deck building computer",
+        "image": "/uploads/games/queen-of-hearts.webp",
+        "url": "queen-of-hearts/"
+      },
+      {
+        "name": "Basil Brawl",
+        "text": "Board game. Lead a tribe of plants across a board of cards.",
+        "keywords": "two players tribe strategy computer",
+        "image": "/uploads/games/basil-brawl.webp",
+        "url": "basil-brawl/"
+      },
+      {
+        "name": "Miracle Poker",
+        "text": "Card game. Match the four shared cards, or bluff.",
+        "keywords": "betting variant power",
+        "image": "/uploads/games/miracle-poker.webp",
+        "url": "miracle-poker/"
+      },
+      {
+        "name": "Jump Ultimate Stars",
+        "text": "Fan page for a video game. It's like Smash, but for the Nintendo DS.",
+        "keywords": "team builder fighting tier list discord anime bored gaming",
+        "image": "/uploads/games/jump-ultimate-stars.webp",
+        "url": "jump-ultimate-stars/"
+      },
+      {
+        "name": "Arrow",
+        "text": "Video game on Scratch. Dodge with the arrow keys.",
+        "keywords": "Ѧrrow",
+        "image": "/uploads/games/arrow.webp",
+        "url": "https://scratch.mit.edu/projects/226560321/"
+      },
+      {
+        "name": "Sky Ninja",
+        "text": "Video game on Scratch. Run, jump, and attack.",
+        "keywords": "Skɣ Ninja",
+        "image": "/uploads/games/sky-ninja.webp",
+        "url": "https://scratch.mit.edu/projects/234172040/"
+      },
+      {
+        "name": "Graphed",
+        "text": "Video game on Scratch for two. Don’t run into the other trail.",
+        "keywords": "GrɅphed players",
+        "image": "/uploads/games/graphed.webp",
+        "url": "https://scratch.mit.edu/projects/229825542/"
+      },
+      {
+        "name": "Dig",
+        "text": "Video game on Scratch. Dig your way through.",
+        "keywords": "Dᴉg",
+        "image": "/uploads/games/dig.webp",
+        "url": "https://scratch.mit.edu/projects/227654153/"
+      },
+      {
+        "name": "Minnow",
+        "text": "Video game on Scratch. Eat the small fish, avoid the red ones.",
+        "keywords": "Minnøw",
+        "image": "/uploads/games/minnow.webp",
+        "url": "https://scratch.mit.edu/projects/230363454/"
+      }
+    ]
+  },
+  "footer": [
+    {
+      "label": "Basil Brawl",
+      "url": "basil-brawl/"
+    },
+    {
+      "label": "Bored Gaming",
+      "url": "#channel"
+    },
+    {
+      "label": "All games",
+      "url": "#games"
+    }
+  ]
+}

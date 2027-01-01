@@ -8,6 +8,8 @@
     "build": "astro build",
     "dev:read": "astro dev --config astro.read.config.mjs",
     "build:read": "astro build --config astro.read.config.mjs",
+    "dev:fun": "astro dev --config astro.fun.config.mjs",
+    "build:fun": "astro build --config astro.fun.config.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

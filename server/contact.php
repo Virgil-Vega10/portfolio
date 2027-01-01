@@ -1,5 +1,5 @@
 <?php
-// Receives the contact form on the live site and emails it. It runs on the cPanel hosting only:
+// Receives the contact form on the live site, and the tribes that people suggest on the games site, and emails them. It runs on the cPanel hosting only:
 // the production workflow puts it next to the built site. This file is public: no passwords in it.
 declare(strict_types=1);
 
@@ -60,9 +60,11 @@ if ($log && flock($log, LOCK_EX)) {
     fclose($log);
 }
 
+// The games site sends suggestions for tribes with the same script.
+$subject = ($_POST['about'] ?? '') === 'tribe' ? 'Tribe suggestion' : 'Website message';
 $sent = mail(
     TO,
-    '=?UTF-8?B?' . base64_encode("Website message from $name") . '?=',
+    '=?UTF-8?B?' . base64_encode("$subject from $name") . '?=',
     chunk_split(base64_encode("$message\r\n\r\n$name\r\n$email\r\n")),
     [
         'From' => 'Portfolio <' . TO . '>',

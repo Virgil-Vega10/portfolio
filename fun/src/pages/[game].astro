@@ -1,0 +1,7 @@
+---
+import Game from '../layouts/Game.astro';
+import { games } from '../games';
+
+export const getStaticPaths = () => games.map(({ id, ...props }) => ({ params: { game: id }, props }));
+---
+<Game {...Astro.props} />

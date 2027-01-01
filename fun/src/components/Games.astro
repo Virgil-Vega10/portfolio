@@ -1,0 +1,57 @@
+---
+// The boxes of the side projects on the main website (see its projects.css), with a search field.
+import Blueprint from '../../../src/components/Blueprint.astro';
+interface Props { title: string; search: string; none: string; boxes: { name: string; text: string; keywords?: string; image: string; url?: string }[] }
+const { title, search, none, boxes } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section id="games" class="o-graph-paper c-projects js-games">
+  <div class="o-graph-paper__sheet c-projects__sheet c-game-search__sheet">
+    <h2 class="o-graph-paper__title js-games-title"><Blueprint text={title} oneLine /></h2>
+    <search class="c-game-search js-search" hidden>
+      <svg class="c-game-search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.500 7.500 0 1 0 0 15a7.500 7.500 0 0 0 0-15ZM16 16l5.500 5.500" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      <input class="c-game-search__field js-field" type="search" aria-label={search} placeholder={search} autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </search>
+    <p class="u-visually-hidden js-count" role="status"></p>
+    <div class="c-projects__list">
+      {boxes.map(({ name, text, keywords, image, url }) => {
+        const Box = url ? 'a' : 'div';
+        return (
+          <Box class="c-projects__box js-game" href={url || undefined} {...url?.startsWith('http') && { target: '_blank', rel: 'noopener' }} data-words={`${name} ${text} ${keywords ?? ''}`}>
+            <h3 class="c-projects__name" style={`--letters: ${name.length}`}>{name}</h3>
+            <p class="c-projects__text">{text}</p>
+            <div class="c-projects__picture"><img class="c-projects__image" src={base + image} alt="" width="1200" height="960" loading="lazy" decoding="async" /></div>
+          </Box>
+        );
+      })}
+      <p class="c-game-search__none js-none" hidden>{none}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { playTitleFirst } from '../../../src/scripts/projects';
+  const section = document.querySelector<HTMLElement>('.js-games')!;
+  const boxes = section.querySelectorAll<HTMLElement>('.js-game');
+  const field = section.querySelector<HTMLInputElement>('.js-field')!;
+  const none = section.querySelector<HTMLElement>('.js-none')!;
+  const count = section.querySelector<HTMLElement>('.js-count')!;
+  section.querySelector<HTMLElement>('.js-search')!.hidden = false; // it needs JavaScript
+  playTitleFirst(section, section.querySelector('.js-games-title')!, boxes);
+
+  // Every word has to be somewhere in a game's own words. Accents don't matter.
+  const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const find = () => {
+    const words = plain(field.value).split(/\s+/).filter(Boolean);
+    let found = 0;
+    for (const box of boxes) {
+      const own = plain(box.dataset.words!);
+      box.hidden = !words.every((word) => own.includes(word));
+      if (!box.hidden) found++;
+    }
+    none.hidden = found > 0;
+    count.textContent = words.length ? `${found} ${found === 1 ? 'game' : 'games'} found` : '';
+  };
+  field.addEventListener('input', find);
+  if (field.value) find(); // the browser can restore it when someone comes back
+</script>

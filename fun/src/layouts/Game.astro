@@ -1,0 +1,30 @@
+---
+// The page of a game: a slim row with the logo, and then the game, which brings its own styles.
+// So the styles of the portfolio stay out of here, apart from the logo and the link.
+import '@fontsource-variable/figtree/index.css';
+import '@fontsource/abril-fatface/latin-400.css';
+import '../styles/game-font.css';
+import '../styles/components/game-bar.css';
+import '../../../src/styles/components/logo.css';
+import '../../../src/styles/components/prompt-link.css';
+import PageHead from '../../../src/components/PageHead.astro';
+import PromptLink from '../../../src/components/PromptLink.astro';
+import SiteLogo from '../components/SiteLogo.astro';
+
+interface Props { title: string; text: string; html: string }
+const { title, text, html } = Astro.props;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <PageHead title={`${title} - Virgil V`} share={{ title, text }} />
+  </head>
+  <body>
+    <header class="c-game-bar">
+      <a class="c-game-bar__logo" href={home} aria-label="Virgil V games, home"><SiteLogo /></a>
+      <PromptLink class="c-game-bar__link" label="All games" url={`${home}#games`} />
+    </header>
+    <Fragment set:html={html.replaceAll('{games}', `${home}games`).replaceAll('{home}', home).replaceAll('{form}', process.env.FORM_ENDPOINT ?? '')} />
+  </body>
+</html>

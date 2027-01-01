@@ -1,0 +1,54 @@
+---
+// An old television in the dark. Its video only comes from YouTube once someone presses play.
+import PromptLink from '../../../src/components/PromptLink.astro';
+interface Props { title: string; text: string; link: { label: string; url: string }; video: { id: string; title: string; image: string } }
+const { title, text, link, video } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="c-channel js-channel" id="channel">
+  <div class="c-channel__inner">
+    <div class="c-channel__copy">
+      <h2 class="c-channel__title">{title}</h2>
+      <p class="c-channel__text">{text}</p>
+      <PromptLink class="c-channel__link" {...link} />
+    </div>
+    <div class="c-tv">
+      <div class="c-tv__case">
+        <div class="c-tv__screen js-screen">
+          <a class="c-tv__video js-video" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener" data-video={video.id} data-title={video.title}>
+            <img class="c-tv__picture" src={base + video.image} alt="" width="1280" height="720" loading="lazy">
+            <span class="c-tv__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.500z" fill="currentColor" /></svg></span>
+            <span class="u-visually-hidden">Play the video: {video.title}</span>
+          </a>
+        </div>
+        <div class="c-tv__panel" aria-hidden="true"><span class="c-tv__knob"></span><span class="c-tv__knob"></span><span class="c-tv__speaker"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.js-channel')!;
+  // The television switches on, with some static, when it comes into view.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.add('is-off');
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      section.classList.replace('is-off', 'is-on');
+      observer.disconnect();
+    }, { threshold: 0.6 }).observe(section.querySelector('.js-screen')!);
+  }
+  const link = section.querySelector<HTMLAnchorElement>('.js-video')!;
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.className = 'c-tv__player';
+    player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+    player.title = link.dataset.title!;
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    link.replaceWith(player);
+    player.focus();
+  });
+</script>

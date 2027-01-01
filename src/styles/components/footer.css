@@ -16,8 +16,10 @@
 .c-footer__logo:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 /* Four letters to a square, standing on a line of the paper. */
 .c-footer__tagline { grid-area: 3 / 1 / auto / -1; margin: 0; padding-block-start: calc(var(--square) * 0.6); font-family: var(--font-code); font-size: calc(var(--square) / 2.4); line-height: 1.2; white-space: nowrap; }
+/* To the main website, from the other ones. */
+.c-footer__home { grid-area: 4 / 1 / auto / -1; align-self: center; justify-self: start; color: inherit; }
 /* A square for every link: enough for a thumb. */
-.c-footer__nav { --row: var(--square); grid-area: 5 / 1 / span 7 / span 3; }
+.c-footer__nav { --row: var(--square); grid-area: 5 / 1 / span 8 / span 3; }
 .c-footer__nav + .c-footer__nav { grid-column: 4 / -1; }
 .c-footer__label { margin: 0; color: var(--color-on-dark-muted); font-family: var(--font-code); font-size: 0.8125rem; line-height: var(--row); }
 .c-footer__links { margin: 0; padding: 0; list-style: none; }
@@ -26,13 +28,13 @@
 /* As in the prompt links, the underline grows from the first letter to the last. */
 .c-footer__underline { margin-block-end: -2px; padding-block-end: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s ease-out; }
 .c-footer__link:is(:hover, :focus-visible) .c-footer__underline { background-size: 100% 1px; }
-.c-footer__line { display: flex; grid-row: 13; grid-column: 1 / -1; align-items: center; justify-content: space-between; margin: 0; border-block-start: 1px solid rgb(255 255 255 / 0.5); color: var(--color-on-dark-muted); font-family: var(--font-code); font-size: 0.875rem; }
+.c-footer__line { display: flex; grid-row: 14; grid-column: 1 / -1; align-items: center; justify-content: space-between; margin: 0; border-block-start: 1px solid rgb(255 255 255 / 0.5); color: var(--color-on-dark-muted); font-family: var(--font-code); font-size: 0.875rem; }
 .c-footer__signoff { color: var(--color-on-dark); }
 
 /* The logo draws itself (draw-logo.ts) and the rest fades in after it, from top to bottom. */
 .c-footer:is(.is-waiting, .is-playing) .c-footer__logo path:not(.is-pen) { visibility: hidden; }
-.c-footer:is(.is-waiting, .is-playing) :is(.c-footer__tagline, .c-footer__nav, .c-footer__line) { animation: fade-in 1s ease-out 0.9s both paused; }
-.c-footer.is-playing :is(.c-footer__tagline, .c-footer__nav, .c-footer__line) { animation-play-state: running; }
+.c-footer:is(.is-waiting, .is-playing) :is(.c-footer__tagline, .c-footer__home, .c-footer__nav, .c-footer__line) { animation: fade-in 1s ease-out 0.9s both paused; }
+.c-footer.is-playing :is(.c-footer__tagline, .c-footer__home, .c-footer__nav, .c-footer__line) { animation-play-state: running; }
 .c-footer.is-playing .c-footer__nav { animation-delay: 1.1s; }
 .c-footer.is-playing .c-footer__nav + .c-footer__nav { animation-delay: 1.3s; }
 .c-footer.is-playing .c-footer__line { animation-delay: 1.5s; }

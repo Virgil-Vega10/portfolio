@@ -2,7 +2,7 @@
 // A chapter, in the look of the cover of its book (so far there is only the one of Yarden).
 import '../../styles/read.css';
 import Base from '../../../../src/layouts/Base.astro';
-import Logo from '../../../../src/components/Logo.astro';
+import SiteLogo from '../../components/SiteLogo.astro';
 import { books } from '../../books';
 import { chapters, chaptersOf } from '../../chapters';
 
@@ -19,7 +19,7 @@ const home = import.meta.env.BASE_URL;
   <article class={`c-reader c-reader--${id}`}>
     <div class="c-reader__progress" aria-hidden="true"></div>
     <header class="c-reader__top">
-      <a class="c-reader__logo" href={home} aria-label="Virgil V, to the bookshelf"><Logo /></a>
+      <a class="c-reader__logo" href={home} aria-label="Virgil V books, home"><SiteLogo /></a>
       <nav class="c-reader__chapters" aria-label="Chapters">
         {all.map((chapter) => <a class="c-reader__chapter" href={chapter.url} aria-label={`Chapter ${chapter.number}: ${chapter.title}`} aria-current={chapter.number === number ? 'page' : undefined}>{chapter.number}</a>)}
       </nav>

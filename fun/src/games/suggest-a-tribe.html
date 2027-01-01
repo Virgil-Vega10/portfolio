@@ -1,0 +1,331 @@
+<style>
+:root{color-scheme:light;--table:#f2ead9;--ink:#3b291c;--soft:#6a5440;--card:#fffdf7;--edge:#d6c5a3;--hot:#b86a00;--honey:#f8e3ab;--leaf:#58773a;--red:#c42d1f;--shade:0 0 0 1px var(--edge),0 4px 0 1px var(--edge)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--table);color:var(--ink);font:16px/1.5 "Figtree Variable",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,serif;line-height:1.05;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,5vw,44px)}h2{font-size:34px}h3{font-size:30px}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.in{max-width:1180px;margin:auto}
+#lib{background:#e7dcc2}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid currentColor;background:none;cursor:pointer;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{justify-content:space-between;gap:14px;margin-bottom:16px}
+#send{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:26px;padding:20px;background:var(--card);border-radius:12px;box-shadow:var(--shade)}#send>:is(h2,p,.wide){grid-column:1/-1}#send h2{font-size:26px}#send p{margin:0}#send .trap{position:absolute;left:-9999px}#save:disabled{opacity:.6}.lede{margin:8px 0 0;max-width:62ch}@media(max-width:600px){#send{grid-template-columns:minmax(0,1fr);padding:16px}}
+#save{background:var(--leaf);color:#fff;border-color:var(--leaf);padding:8px 26px}
+label,.lab{display:block;font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;min-height:44px;padding:9px 12px;border-radius:8px;border:1px solid #a88d68;background:var(--card);font-size:16px}
+textarea{resize:vertical;display:block}
+.plant{display:block;overflow:visible;height:100%;max-width:100%}
+.light{display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:600;white-space:nowrap}.sun{width:22px;height:22px;flex:none}
+.about{display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,2fr);gap:14px clamp(18px,2.5vw,32px);align-items:start;padding:18px 20px;background:var(--card);border-radius:12px;box-shadow:var(--shade)}
+#pic{height:132px;display:grid;justify-items:center}#care{min-height:24px;margin-top:8px}
+.about label{margin:0 0 4px}.about .row{justify-content:space-between;margin-bottom:4px}.about .row label{margin:0}
+#idea{min-height:0;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
+#pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,120px);gap:8px 14px;align-items:center;text-align:left;padding:12px 14px;line-height:1.25;border:0;border-radius:12px;background:var(--card);box-shadow:var(--shade);overflow-wrap:anywhere}
+.piece:hover{box-shadow:0 0 0 3px var(--hot)}.piece[aria-pressed=true]{background:var(--honey);box-shadow:0 0 0 3px var(--hot)}
+.piece b,.head b{display:block;font:700 22px/1.1 "Zilla Slab",serif;overflow-wrap:anywhere}.piece span span{font-size:14px;font-weight:400}
+.g{display:block;width:100%;height:auto}
+.icos{display:flex;gap:6px}.ico{width:26px;height:26px;display:block;flex:none}.piece .icos{margin-bottom:6px}
+#work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:18px;align-items:start}
+.board{background:var(--leaf);color:#fff;border-radius:14px;padding:clamp(12px,2vw,22px)}.board p{margin:14px 0 0;font-size:15px}.board :focus-visible{outline-color:#ffd666}
+.brush[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--card)}
+.brush svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.fwd{text-align:center;font-weight:600;margin:12px 0 8px}
+#grid,.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#grid{gap:clamp(5px,1vw,10px);touch-action:manipulation}
+#grid button{aspect-ratio:7/5;min-height:0;padding:0;border:0;border-radius:clamp(5px,.9vw,10px);background:var(--card);color:var(--ink);position:relative;box-shadow:0 3px 0 #2f431c}
+#grid button.on{background:#ecdcb4}#grid button.hot{background:var(--honey)}
+#grid button.me{background:#4c2f1d;color:#fff}
+.cell svg{position:absolute;inset:0;width:100%;height:100%}
+.o{fill:none;stroke:currentColor;stroke-width:4.500}
+.x{fill:none;stroke:#d3281f;stroke-width:6;stroke-linecap:round}.me .x{stroke:#ff8f82}
+.side{display:grid;gap:16px}.side p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px}
+#hint{justify-content:space-between;flex-wrap:nowrap;font-size:15px}#use{flex:none}
+#rand label{margin:0}#rand input{width:72px}
+.tip{font-size:15px;color:var(--soft)}
+#msg{min-height:24px;font-weight:600}
+.dup{margin:6px 0 0;font-size:15px;line-height:1.35;font-weight:600;color:var(--red)}.dup:empty{display:none}
+#near{background:var(--card);border-radius:12px;box-shadow:0 0 0 1px var(--edge);padding:14px 16px}#near p{margin:0 0 10px;font-size:15px}#near p:last-of-type:has(+ :empty){margin:0}#near[data-lv="0"] #nears{grid-template-columns:minmax(0,1fr)}
+#nears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#nears .mini{max-width:150px}#nears span{display:block;font-size:14px;line-height:1.3;margin-top:6px;overflow-wrap:anywhere}#nears b{display:block}
+.mini{gap:2px}.mini .cell{aspect-ratio:7/5;background:#f3ecdd;border-radius:2px;position:relative}.mini .cell.on{background:#dfcda6}.mini .cell.dif{background:#ffc93d}.mini .cell.me{background:#4c2f1d;color:#fff}
+.like{display:block;font-weight:600}.piece span .like,.head .like{font-weight:600;color:#85480a}.piece[aria-pressed=true] .like{color:#703a00}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
+pre{margin:0 0 10px;padding:14px;background:var(--card);box-shadow:0 0 0 1px var(--edge);border-radius:8px;overflow-x:auto;font:15px/1.45 ui-monospace,Consolas,monospace}
+#find{width:240px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:20px}
+.tribe{background:var(--card);border-radius:12px;box-shadow:var(--shade);padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px 18px;align-content:start}.sheet .pic{grid-row:1/4;grid-column:2;height:124px;display:grid;justify-items:end}.sheet h3{margin-top:4px}
+.rule{margin:4px 0 0;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;margin-top:auto}
+.set{display:flex;flex-direction:column;gap:8px}.head{display:grid;gap:6px;align-content:start}.head b{font-size:20px}.head span{font-size:14px;line-height:1.35}
+.set>.g{margin-top:auto}
+.acts{gap:6px}.acts button{padding:6px 12px;font-size:14px;border-color:#a88d68}.acts .sure{background:var(--red);border-color:var(--red);color:#fff}
+#empty{color:var(--soft);max-width:60ch}
+@media(max-width:900px){.piece{grid-template-columns:minmax(0,1fr);align-content:start}.piece .g{max-width:130px}}
+@media(max-width:700px){#work{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:96px minmax(0,1fr)}.about>:last-child{grid-column:1/-1}#pic{height:104px}}
+@media(max-width:480px){#pieces{gap:8px}.piece{padding:10px 9px}.piece b{font-size:17px}.head b{font-size:17px}.piece .ico{width:20px;height:20px}.tribe{padding:16px 14px}.sets{gap:14px 10px}.sheet{grid-template-columns:minmax(0,1fr) 84px;gap:4px 10px}.sheet .pic{height:96px}#find{width:100%}.set .ico{width:20px;height:20px}}
+</style>
+<section id="maker" class="band"><div class="in">
+  <div class="row top"><div><h1>Suggest a tribe</h1><p class="lede">Make up a plant for Basil Brawl: a name, a special rule and three seedlings. Then send it to me, and it may grow into the game.</p></div>
+    <div class="row"><button type="button" id="undo">Undo</button><button type="button" id="fresh">Start over</button><button type="button" id="lucky">Random tribe</button></div></div>
+  <form id="form" autocomplete="off">
+  <div class="about">
+    <div id="pic" aria-hidden="true"></div>
+    <div><label for="tribe">Tribe name</label><input id="tribe" maxlength="60" aria-describedby="dup-tribe"><p class="dup" id="dup-tribe" role="status"></p><div id="care"></div></div>
+    <div><div class="row"><label for="rule">Special rule</label><button type="button" id="idea">Random rule</button></div><textarea id="rule" rows="4" maxlength="1000" aria-describedby="dup-rule"></textarea><p class="dup" id="dup-rule" role="status"></p></div>
+  </div>
+  <div id="pieces" role="group" aria-label="Seedling to edit"></div>
+  <div id="work">
+    <div class="board">
+      <div class="row">
+        <button type="button" class="brush" id="brush-o" data-b="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>Move</button>
+        <button type="button" class="brush" id="brush-x" data-b="2"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Attack</button>
+        <button type="button" id="clear">Clear seedling</button>
+      </div>
+      <div class="fwd">↑ Forward, toward the opponent</div>
+      <div id="grid"></div>
+      <p>Pick Move or Attack, then click cards. Click again to remove a mark. A card can hold both.</p>
+    </div>
+    <div class="side">
+      <div class="two"><div><label for="name">Seedling name</label><input id="name" maxlength="60" aria-describedby="dup-name"><p class="dup" id="dup-name" role="status"></p></div>
+      <div><label for="cost">Cost</label><input id="cost" type="number" min="0" max="99" inputmode="numeric"></div></div>
+      <div class="row" id="hint"><span id="why"></span><button type="button" id="use">Use it</button></div>
+      <div id="near"><span class="lab">Closest seedlings</span><p id="nearsay" role="status"></p><div id="nears"></div></div>
+      <div><span class="lab">Random moves for this seedling</span><div class="row" id="rand">
+        <label for="rm">Moves</label><input id="rm" type="number" min="2" max="24" value="6" inputmode="numeric">
+        <label for="ra">Attacks</label><input id="ra" type="number" min="0" max="24" value="4" inputmode="numeric">
+        <button type="button" id="roll">Randomize</button></div></div>
+      <p class="tip">A seedling can never get stuck in a corner, so its moves must give it a way out of all four.</p>
+    </div>
+  </div>
+  <section id="send" aria-labelledby="sendh">
+    <h2 id="sendh">Send it to me</h2>
+    <div><label for="from">Your name</label><input id="from" maxlength="100" autocomplete="name"></div>
+    <div><label for="mail">Your email</label><input id="mail" type="email" maxlength="200" autocomplete="email"></div>
+    <div class="wide"><label for="note">Anything to add? (optional)</label><textarea id="note" rows="3" maxlength="1500"></textarea></div>
+    <input class="trap" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row wide"><button id="save">Send tribe</button></div>
+    <p id="msg" role="status"></p>
+  </section>
+  </form>
+  <details><summary>Text version</summary><pre id="out"></pre><button type="button" id="copy">Copy text</button></details>
+</div></section>
+<section id="lib" class="band"><div class="in">
+  <div class="row top"><h2>Tribes in the game</h2><div class="row"><input id="find" type="search" placeholder="Search" aria-label="Search"></div></div>
+  <p id="empty" hidden></p>
+  <div id="list"></div>
+</div></section>
+<script src="{games}/basil-brawl/plants21.js"></script>
+<script src="{games}/basil-brawl/rules30.js"></script>
+<script>
+{
+const FORM='{form}';
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PIECES={
+  // name, the first player's look, the second player's look
+  swirl:['Swirl or sound wave','<path d="M12 12a2 2 0 0 1 4 0a4 4 0 0 1-8 0a6 6 0 0 1 12 0a8 8 0 0 1-16 0" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>',
+    '<path d="M3.2 12.69L3.6 12.55L4 12.19L4.4 11.6L4.8 10.84L5.2 10.01L5.6 9.31L6 8.95L6.4 9.15L6.8 10.02L7.2 11.58L7.6 13.66L8 15.92L8.4 17.93L8.8 19.2L9.2 19.34L9.6 18.14L10 15.66L10.4 12.27L10.8 8.54L11.2 5.17L11.6 2.84L12 2L12.4 2.84L12.8 5.17L13.2 8.54L13.6 12.27L14 15.66L14.4 18.14L14.8 19.34L15.2 19.2L15.6 17.93L16 15.92L16.4 13.66L16.8 11.58L17.2 10.02L17.6 9.15L18 8.95L18.4 9.31L18.8 10.01L19.2 10.84L19.6 11.6L20 12.19L20.4 12.55L20.8 12.69" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>'],
+  dome:['Drop or half circle','<path d="M12 1.500C12 1.500 4.500 10.500 4.500 15a7.500 7.500 0 0 0 15 0C19.500 10.500 12 1.500 12 1.500Z" fill="currentColor"/>',
+    '<path d="M2 17a10 10 0 0 1 20 0Z" fill="currentColor"/>'],
+  cube:['Cube or cone','<path d="M12 2.500L20.300 7.250V16.750L12 21.500L3.700 16.750V7.250ZM12 12V21.500M12 12L3.700 7.250M12 12L20.300 7.250" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    '<path d="M12 2L3.500 17.500A8.500 4 0 0 0 20.500 17.500ZM3.500 17.500A8.500 4 0 0 1 20.500 17.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>']
+};
+const KIND=Object.keys(PIECES);
+const ico=p=>`<span class="icos">${(PIECES[p]||PIECES.cube).slice(1).map(a=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${a}</svg>`).join('')}</span>`;
+const CH='.ox*';                      // bit 1 = move, bit 2 = attack
+const newId=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const blankPiece=()=>({id:newId(),createdAt:null,name:'',cost:'',cells:Array(25).fill(0)});
+// d is the tribe being edited. Every seedling has its id from the start, so saving twice can't make copies.
+const blank=()=>({tribe:'',rule:'',ruleId:newId(),on:KIND[0],p:Object.fromEntries(KIND.map(k=>[k,blankPiece()]))});
+let d=blank(), base=JSON.stringify(d), brush=1, past=[], sets=[], rules=[], busy=false, sure=null, ready=false;
+const cur=()=>d.p[d.on], ruleOf=t=>rules.find(x=>x.name===t), same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+const core=o=>{const x=typeof o==='string'?JSON.parse(o):o;return JSON.stringify([x.tribe,x.rule,KIND.map(k=>x.p[k])])}, dirty=()=>core(d)!==core(base);
+
+const mark=(v,p)=>`<svg viewBox="0 0 70 50" aria-hidden="true">${p?`<svg x="24" y="14" width="22" height="22" viewBox="0 0 24 24">${(PIECES[p]||PIECES.cube)[1]}</svg>`:''}${v&1?'<circle class="o" cx="35" cy="25" r="18"/>':''}${v&2?(p?'<path class="x" d="M6 7L14 15M14 7L6 15"/>':v&1?'<path class="x" d="M28.500 18.500L41.500 31.500M41.500 18.500L28.500 31.500"/>':'<path class="x" d="M23 13L47 37M47 13L23 37"/>'):''}</svg>`;
+// The same small grid as on the game's tribe cards and the printed sheets
+const small=(c,label)=>`<svg class="g" viewBox="0 0 74 54" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}>${c.map((v,i)=>{const x=i%5*15,y=(i/5|0)*11,u=x+7,w=y+5;return `<rect x="${x}" y="${y}" width="14" height="10" rx="1.500" fill="${i==12?'#4c2f1d':v?'#dfcda6':'#f3ecdd'}"/>${v&1?`<circle cx="${u}" cy="${w}" r="3.600" fill="none" stroke="${i==12?'#fff':'#3b291c'}" stroke-width="1.100"/>`:''}${v&2?`<path d="M${u-1.6} ${w-1.6}l3.200 3.200m0-3.200l-3.200 3.200" stroke="${i==12?'#ff8f82':'#d3281f'}" stroke-width="1.400"/>`:''}`}).join('')}</svg>`;
+// The plant with this tribe's name, or a seedling if it hasn't been drawn yet
+const SEEDLING='<svg class="plant" viewBox="-8 -6 136 150" aria-hidden="true"><path d="M60 128C59 104 61 86 60 66" fill="none" stroke="#7d9158" stroke-width="5" stroke-linecap="round"/><path d="M60 72C36 74 18 60 14 36C40 32 58 46 60 72Z" fill="#86ad4f"/><path d="M60 72C46 58 32 46 14 36C18 60 36 74 60 72Z" fill="#688f3b"/><path d="M60 66C62 40 80 24 108 26C106 52 88 68 60 66Z" fill="#93ae57"/><path d="M60 66C78 54 92 42 108 26C106 52 88 68 60 66Z" fill="#728f3f"/><path d="M26 128C40 116 80 116 94 128Z" fill="#7a5238"/></svg>';
+const proper=n=>n.trim().toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()), art=n=>window.plant?.(proper(n))||SEEDLING, care=n=>window.light?.(proper(n))||'';
+const toRows=c=>[0,1,2,3,4].map(r=>c.slice(r*5,r*5+5).map(v=>CH[v]).join(''));
+const fromRows=g=>Array.from({length:25},(_,i)=>Math.max(0,CH.indexOf(String(g?.[i/5|0]??'')[i%5]||'.')));
+const pieceText=s=>[`seedling: ${s.name||'(unnamed)'} (${(PIECES[s.piece]||[s.piece])[0].toLowerCase()})`,`cost: ${s.cost===''||s.cost==null?'(not set)':s.cost}`,'grid:',...toRows(s.cells).map((r,y)=>'  '+[...r].map((c,x)=>y==2&&x==2?(c=='.'?'P':'P'+c):c).join(' '))].join('\n');
+const text=(t,rule,ps)=>[`tribe: ${t||'(unnamed)'}`,`special rule: ${rule||'(none)'}`,...ps.map(pieceText)].join('\n');
+const KEY='key: o = move, x = attack, * = move and attack, P = the seedling\'s own card. Top row is forward.';
+const where=i=>{const y=2-(i/5|0),x=i%5-2;return [y?`${y>0?'forward':'back'} ${Math.abs(y)}`:'',x?`${x<0?'left':'right'} ${Math.abs(x)}`:''].filter(Boolean).join(', ')||"seedling's own card"};
+// Fair price from the simulations: 2, plus 3/4 per attack, plus 1/4 per move, to the nearest whole number (halves go down), at most 13.
+const tally=c=>[1,2].map(b=>c.filter((v,i)=>i!=12&&v&b).length);
+const price=(m,a)=>Math.min(13,Math.ceil(1.5+.75*a+.25*m));
+const fair=s=>{const [m,a]=tally(s.cells);return m+a?price(m,a):null};
+// How alike two seedlings are: the marks they share, out of all the marks on either one. A seedling that matches when flipped left to right counts too.
+const flip=c=>c.map((_,i)=>c[i-i%5+4-i%5]);
+const share=(a,b)=>{let s=0,t=0;a.forEach((v,i)=>{if(i!=12)for(const k of [1,2])if((v|b[i])&k){t++;if(v&b[i]&k)s++}});return t?s/t:0};
+const NEAR=.6;                        // from here up, a seedling is pointed out
+const closest=(cells,id,pool)=>pool.filter(o=>o.id!==id).map(o=>{const p=share(cells,o.cells),q=share(cells,flip(o.cells));return{o,p:Math.max(p,q),mir:q>p}}).filter(x=>x.p>0).sort((a,b)=>b.p-a.p);
+const how=x=>(x.p===1?x.mir?'Mirror image of ':'Same as ':x.p>=.75?'Very close to ':'Close to ')+called(x.o);
+const called=o=>`${o.tribe.trim()?o.tribe.trim()+"'s ":''}${o.name.trim()||(PIECES[o.piece]||['seedling'])[0].toLowerCase()}`;
+const pct=x=>`${Math.round(100*x.p)}% the same${x.mir&&x.p<1?', mirrored':''}`;
+// Everything saved, with the tribe in the editor as it looks now
+const pool=()=>{const mine=KIND.map(k=>({...d.p[k],piece:k,tribe:d.tribe})),ids=new Set(mine.map(p=>p.id));return [...sets.filter(s=>!ids.has(s.id)),...mine.filter(p=>p.cells.some(Boolean))]};
+// Names already in use. Capitals, spaces and punctuation don't make a name different. taken gives a message, and stop if it's the same kind of thing.
+const plain=t=>{t=t.trim().toLowerCase();return t.normalize('NFKD').replace(/[^\p{L}\p{N}]/gu,'')||t};
+const ruleName=t=>{const i=t.indexOf(':');return i>0&&i<=40?t.slice(0,i).trim():''};
+// One letter added, dropped or changed, in names of four letters or more
+const slip=(a,b)=>{if(a.length>b.length)[a,b]=[b,a];if(a.length<4||b.length-a.length>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(b.length>a.length?i:i+1)===b.slice(i+1)};
+function taken(kind,text,id){
+  const t=plain(text);if(!t)return null;const ps=pool(),mine=new Set(KIND.map(k=>d.p[k].id)),own=new Set(sets.filter(s=>mine.has(s.id)).map(s=>s.tribe)),was=rules.find(x=>x.id===d.ruleId);if(was)own.add(was.name);
+  const all=[...new Set([...sets.map(s=>s.tribe),...rules.map(x=>x.name)])].filter(n=>n&&!own.has(n)).map(n=>({k:'tribe',n,w:`the ${n} tribe`}))
+    .concat(ps.filter(p=>p.name.trim()&&!(kind==='piece'&&p.id===id)).map(p=>({k:'piece',n:p.name,w:mine.has(p.id)?`this tribe's ${(PIECES[p.piece]||['seedling'])[0].toLowerCase()}, ${p.name.trim()}`:called(p)})))
+    .concat(rules.filter(x=>x.id!==d.ruleId&&ruleName(x.rule)).map(x=>({k:'rule',n:ruleName(x.rule),w:`${x.name}'s special rule, ${ruleName(x.rule)}`})));
+  const eq=all.filter(o=>plain(o.n)===t),x=eq.find(o=>o.k===kind);
+  if(x)return{stop:true,say:`That name is taken by ${x.w}.`};
+  if(eq[0])return{say:`That's also the name of ${eq[0].k==='piece'?'a seedling: '+eq[0].w:eq[0].w}.`};
+  const c=all.find(o=>o.k===kind&&slip(plain(o.n),t));return c?{say:`That's one letter away from ${c.w}.`}:null}
+const many=(n,w)=>`${n} ${w}${n==1?'':'s'}`;
+const say=t=>$('msg').textContent=t;
+
+$('grid').innerHTML=cur().cells.map((_,i)=>`<button type="button" class="cell${i==12?' me':''}" id="c${i}" data-i="${i}"></button>`).join('');
+$('pieces').innerHTML=KIND.map(k=>`<button type="button" class="piece" id="p-${k}" data-p="${k}"><span>${ico(k)}<b id="n-${k}"></b><span id="k-${k}"></span></span><span id="g-${k}"></span></button>`).join('');
+
+let shown='';
+function draw(){
+  const s=cur(),f=fair(s),[m,a]=tally(s.cells);
+  s.cells.forEach((v,i)=>{const b=$('c'+i);b.innerHTML=mark(v,i==12&&d.on);b.classList.toggle('on',!!v);b.setAttribute('aria-label',`${where(i)}: ${['empty','move','attack','move and attack'][v]}`)});
+  document.querySelectorAll('.brush').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b==brush));
+  const all=pool(),near=Object.fromEntries(KIND.map(k=>[k,closest(d.p[k].cells,d.p[k].id,all)]));
+  KIND.forEach(k=>{const p=d.p[k],c=p.cost===''||p.cost==null?fair(p):p.cost;$('p-'+k).setAttribute('aria-pressed',k===d.on);$('n-'+k).textContent=p.name||PIECES[k][0];$('g-'+k).innerHTML=small(p.cells);
+    $('k-'+k).textContent=fair(p)==null?(p.name?PIECES[k][0]+', ':'')+'no moves yet':`${p.name?PIECES[k][0]+', c':'C'}ost ${c}`;
+    const x=near[k][0];if(x?.p>=NEAR){const t=document.createElement('span');t.className='like';t.textContent=how(x);$('k-'+k).append(t)}});
+  const l=near[d.on],hits=l.filter(x=>x.p>=NEAR),show=(hits.length?hits:l).slice(0,hits.length?3:1);
+  $('near').dataset.lv=hits.length?1:0;
+  $('nearsay').textContent=!m&&!a?'Mark some cards to compare this seedling with those in the game.':!all.some(o=>o.id!==s.id)?'There are no other seedlings to compare with yet.':!l.length?'Unique: it shares no marks with any other seedling.':hits.length?`${how(hits[0])}${hits.length>1?`, and like ${many(hits.length-1,'more seedling')}`:''}. ${hits[0].p<1?'Yellow cards are where they differ.':'Change some marks to make it unique.'}`:'Unique. This is the closest one, with yellow cards where they differ.';
+  $('nears').innerHTML=m||a?show.map(x=>{const c=x.mir?flip(s.cells):s.cells;return `<div><div class="mini" role="img" aria-label="${esc(called(x.o)+', forward first: '+toRows(x.o.cells).join(' / '))}">${x.o.cells.map((v,i)=>`<div class="cell${i==12?' me':v?' on':''}${i!=12&&v!==c[i]?' dif':''}">${mark(v,i==12&&x.o.piece)}</div>`).join('')}</div><span><b>${esc(called(x.o))}</b>${pct(x)}</span></div>`}).join(''):'';
+  {const h=art(d.tribe);if(shown!==h){shown=h;$('pic').innerHTML=h}$('care').innerHTML=care(d.tribe)}
+  $('cost').placeholder=f??'';
+  for(const [i,x] of [['tribe',taken('tribe',d.tribe)],['name',taken('piece',s.name,s.id)],['rule',taken('rule',ruleName(d.rule))]]){const t=x?.say||'';if($('dup-'+i).textContent!==t)$('dup-'+i).textContent=t}
+  $('why').textContent=f==null?'Suggested cost: 2, plus ¾ per attack, plus ¼ per move, up to 13.':`Suggested cost: ${f}. That's 2, plus ${.75*a} for ${many(a,'attack')}, plus ${.25*m} for ${many(m,'move')}${1.5+.75*a+.25*m>13?', capped at 13':', rounded'}.${s.cost===''||s.cost==null?' Used if you leave the cost blank.':''}`;
+  $('use').hidden=f==null||String(s.cost)===String(f);$('use').textContent='Use '+f;
+  $('save').disabled=busy;store(); $('undo').disabled=!past.length;
+  $('out').textContent=text(d.tribe,d.rule,KIND.map(k=>({...d.p[k],piece:k})))+'\n'+KEY;
+}
+function fill(){$('tribe').value=d.tribe;$('rule').value=d.rule;$('name').value=cur().name;$('cost').value=cur().cost??'';draw()}
+const keep=()=>{past.push(JSON.stringify([d,base]));if(past.length>100)past.shift()};
+// Put another tribe in the editor. Undo brings the last one back.
+function open(t,saved){const lost=dirty();keep();d=t;base=saved?JSON.stringify(t):JSON.stringify(blank());fill();return lost?' Undo brings back your unsaved changes.':''}
+
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;keep();cur().cells[+b.dataset.i]^=brush;draw()};
+$('grid').onpointerover=e=>{const b=e.target.closest('button');document.querySelectorAll('.hot').forEach(n=>n.classList.remove('hot'));
+  if(b&&e.pointerType=='mouse'&&b.dataset.i!=12)b.classList.add('hot')};
+$('grid').onpointerleave=()=>document.querySelectorAll('.hot').forEach(n=>n.classList.remove('hot'));
+document.querySelectorAll('.brush').forEach(b=>b.onclick=()=>{brush=+b.dataset.b;draw()});
+$('pieces').onclick=e=>{const b=e.target.closest('button');if(b){d.on=b.dataset.p;fill()}};
+['tribe','rule'].forEach(f=>$(f).oninput=()=>{d[f]=$(f).value;draw()});
+['name','cost'].forEach(f=>$(f).oninput=()=>{cur()[f]=$(f).value;draw()});
+$('use').onclick=()=>{keep();cur().cost=fair(cur());fill();$('cost').focus()};
+$('undo').onclick=()=>{if(past.length){[d,base]=JSON.parse(past.pop());fill();say('')}};
+$('clear').onclick=()=>{keep();cur().cells.fill(0);draw()};
+$('fresh').onclick=()=>{say(('Started a new tribe.'+open(blank())).trim());$('tribe').focus()};
+
+async function copy(t,b){const was=b.dataset.l??=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=was,1500)}
+$('copy').onclick=e=>copy($('out').textContent,e.target);
+
+
+const at=(k,m,f)=>{d.on=k;fill();say(m);if(f)$(f).focus()};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;
+  const mine=new Set(KIND.map(k=>d.p[k].id)),olds=new Set(sets.filter(s=>mine.has(s.id)&&s.tribe).map(s=>s.tribe)),old=rules.find(x=>x.id===d.ruleId);
+  if(!d.tribe.trim()){say('Give the tribe a name first.');$('tribe').focus();return}
+  if(sets.some(s=>same(s.tribe,d.tribe)&&!olds.has(s.tribe))||rules.some(x=>same(x.name,d.tribe)&&x.id!==d.ruleId&&!olds.has(x.name))){say(`The game already has a tribe called ${d.tribe.trim()}. Pick another name.`);$('tribe').focus();return}
+  {const x=taken('tribe',d.tribe);if(x?.stop){say(`${x.say} Pick another name.`);$('tribe').focus();return}}
+  const use=[];
+  for(const k of KIND){const p=d.p[k],what=p.name.trim()||'the '+PIECES[k][0].toLowerCase();
+    if(!p.cells.some(Boolean)){if(p.name.trim()||sets.some(s=>s.id===p.id)){at(k,`Mark at least one card for ${what}.`);return}continue}
+    if(!unstuck(p.cells.flatMap((v,i)=>v&1?[i]:[]))){at(k,`${what[0].toUpperCase()+what.slice(1)} could get stuck in a corner. Give it a move that stays on the board from each of the four corners.`);return}
+    if(!p.name.trim()){at(k,`Give ${what} a name.`,'name');return}
+    const x=taken('piece',p.name,p.id);if(x?.stop){at(k,`${x.say} Pick another name for this ${PIECES[k][0].toLowerCase()}.`,'name');return}
+    use.push(k)}
+  if(use.length<3){const k=KIND.find(k=>!use.includes(k));at(k,`Mark some cards for the ${PIECES[k][0].toLowerCase()} too. A tribe has three seedlings.`);return}
+  if(!$('from').value.trim()){say('What is your name?');$('from').focus();return}
+  if(!$('mail').value.trim()||!$('mail').checkValidity()){say('Please check your email, so I can write back.');$('mail').focus();return}
+  for(const k of use){const p=d.p[k];if(p.cost===''||p.cost==null)p.cost=fair(p)}
+  if(!FORM){say("This form isn't connected yet, so nothing was sent.");return}
+  busy=true;say('Sending…');draw();
+  const body=new FormData(),note=$('note').value.trim();
+  body.set('about','tribe');body.set('name',$('from').value);body.set('email',$('mail').value);body.set('_gotcha',$('gotcha').value);
+  body.set('message',[...(note?[note,'']:[]),text(d.tribe.trim(),d.rule.trim(),KIND.map(k=>({...d.p[k],piece:k}))),KEY,'','Open it on the website:',location.href.split('#')[0]+'#'+pack(d)].join('\n'));
+  try{const r=await fetch(FORM,{method:'POST',body,headers:{Accept:'application/json'}});if(!r.ok)throw r;say(`Thank you! ${d.tribe.trim()} is on its way to me.`)}
+  catch(x){say(x?.status===429?'That is a lot of tribes. Please try again in an hour.':"That didn't go through. Your tribe is still here, so please try again.")}
+  busy=false;draw()};
+
+const pick=(a,k)=>{a=[...a];for(let i=0;i<k;i++){const j=i+Math.floor(Math.random()*(a.length-i));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)};
+const OTHERS=[...Array(25).keys()].filter(i=>i!=12);
+const scatter=n=>pick(OTHERS,n);
+// rule: from each corner, at least one move must stay on the board
+const unstuck=a=>[[1,1],[1,-1],[-1,1],[-1,-1]].every(([sx,sy])=>a.some(i=>i!=12&&(i%5-2)*sx>=0&&((i/5|0)-2)*sy>=0));
+$('roll').onclick=()=>{const [m,a]=['rm','ra'].map(i=>{const n=Math.min(24,Math.max(i=='rm'?2:0,Math.round(+$(i).value)||0));$(i).value=n;return n}),c=cur().cells;
+  keep();c.fill(0);let mv;do mv=scatter(m);while(!unstuck(mv));mv.forEach(i=>c[i]|=1);scatter(a).forEach(i=>c[i]|=2);draw()};
+
+// Random tribes: [tribe, first seedling, second seedling, third piece]
+const HERBS=[['Rosemary','Needle','Twig','Hedge'],['Dill','Wisp','Frond','Crown'],['Fennel','Thread','Bulb','Stack'],['Ginger','Nub','Knuckle','Rhizome'],['Saffron','Strand','Petal','Crocus'],['Clove','Spike','Bud','Grove'],['Nettle','Sting','Barb','Thicket'],['Pepper','Corn','Husk','Vine'],['Parsley','Curl','Tuft','Bunch'],['Lavender','Haze','Spire','Field'],['Oregano','Speck','Clump','Mat'],['Tarragon','Scale','Fang','Dragon'],['Anise','Star','Pinch','Comet'],['Cumin','Grain','Dust','Storm'],['Sorrel','Shoot','Blade','Meadow'],['Chive','Tip','Reed','Tangle']];
+const RULES=['Quick hands: once per game, harvest and flip in the same turn.','Soft step: when your gardener flips, harvests or plants, your own seedlings on that card survive.','Long walk: your gardener can move two cards instead of one.','Thick skin: the first time each game that one of your seedlings is captured, put it back on your gardener\'s card.','Free sample: your first swirl or sound wave each game is free.','Scavenge: when you capture a seedling, take the top card of the deck into your hand. This doesn\'t work in sudden death.','Trade places: once per game, swap your gardener with one of your seedlings instead of moving.','Sharp nose: at the start of your turn, you can look at the card under your gardener.','Tangled: if two of your seedlings share a card, neither can be captured.','Green thumb: when you plant, you can also flip a card next to your gardener.','Second wind: when your gardener is captured, you keep one card of your choice.','Bargain: your cubes or cones cost 1 less for each one you\'ve lost this game.'];
+const any=a=>a[Math.floor(Math.random()*a.length)], PRICE=[[3,4],[5,7],[8,10]];
+// A seedling in a price range. Both sides match, like the hand-made seedlings. style.far leans toward the outer ring, style.both toward cards that move and attack.
+function sprout(kind,style){
+  const [lo,hi]=PRICE[kind];
+  for(;;){const c=Array(25).fill(0);
+    const half=[...Array(25).keys()].filter(i=>i%5<=2&&i!=12),n=[2+Math.floor(Math.random()*2),2+Math.floor(Math.random()*4),4+Math.floor(Math.random()*5)][kind];
+    for(let k=0;k<n;k++){const i=any(half),far=Math.max(2-i%5,Math.abs((i/5|0)-2))==2;if(Math.random()>(far?style.far:1-style.far))continue;
+      const v=Math.random()<style.both?3:1+Math.floor(Math.random()*2);c[i]=c[i-i%5+4-i%5]=v}
+    const [m,a]=tally(c),cost=price(m,a);
+    if(m>1&&a&&m<=14&&cost>=lo&&cost<=hi&&unstuck(c.flatMap((v,i)=>v&1?[i]:[])))return c}
+}
+const newRule=()=>{const taken=new Set([d.rule,...rules.map(x=>x.rule)]),names=new Set([...taken].map(x=>plain(ruleName(x)))),left=RULES.filter(x=>!names.has(plain(ruleName(x))));return any(left.length?left:RULES)};
+$('idea').onclick=()=>{keep();d.rule=newRule();fill()};
+$('lucky').onclick=()=>{
+  const used=new Set([...sets.map(s=>s.tribe),...rules.map(x=>x.name),d.tribe].map(x=>x.trim().toLowerCase())),got=new Set(sets.map(s=>plain(s.name))),free=HERBS.filter(h=>!used.has(h[0].toLowerCase())&&!h.slice(1).some(n=>got.has(plain(n))));
+  let h=free.length?any(free):null;if(!h){let n=1;while(used.has('tribe '+n))n++;h=['Tribe '+n,...any(HERBS).slice(1)]}
+  const t=blank(),style={far:.15+Math.random()*.6,both:.2+Math.random()*.5};t.tribe=h[0];t.rule=newRule();
+  KIND.forEach((k,i)=>{const p=t.p[k];p.name=h[i+1];p.cells=sprout(i,style);p.cost=fair(p)});
+  say(`Made ${t.tribe}. Change what you like.`+open(t))};
+
+const rank=s=>KIND.includes(s.piece)?KIND.indexOf(s.piece):9;
+const of=t=>sets.filter(s=>s.tribe===t).sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name));
+const names=()=>[...new Set(sets.map(s=>s.tribe))].sort((a,b)=>!a-!b||a.localeCompare(b));
+function list(){
+  const q=$('find').value.trim().toLowerCase(),show=names().filter(t=>[t,ruleOf(t)?.rule,...of(t).flatMap(s=>[s.name,PIECES[s.piece]?.[0]])].join(' ').toLowerCase().includes(q));
+  $('empty').hidden=!!show.length;if(!ready)return;
+  if(!show.length)$('empty').textContent=sets.length?'No tribes match that search.':'Nothing saved yet. Name a tribe above, mark its seedlings and save it, or start from a random one.';
+  $('list').innerHTML=show.map(t=>{const x=ruleOf(t)?.rule,seen=new Set();
+    return `<section class="tribe" data-t="${esc(t)}"><div class="sheet"><div class="pic">${t?art(t):''}</div><div>${care(t)}</div><h3>${esc(t||'No tribe yet')}</h3>${t?`<p class="rule">${x?esc(x).replace(/^([^:]{1,40}:)/,'<b>$1</b>'):'No special rule yet.'}</p>`:''}</div>
+      <div class="sets">${of(t).map(s=>{return `<article class="set" data-id="${esc(s.id)}"><div class="head">${ico(s.piece)}<b>${esc(s.name)}</b><span>${s.cost===''?'No cost set':'Cost '+esc(s.cost)}${fair(s)!=null&&String(s.cost)!==String(fair(s))?`, suggested ${fair(s)}`:''}</span>${(x=>x?.p>=NEAR?`<span class="like">${esc(how(x))}${x.p<1?` (${pct(x)})`:''}</span>`:'')(closest(s.cells,s.id,sets)[0])}</div>
+      ${small(s.cells,'Grid, forward first: '+toRows(s.cells).join(' / '))}
+</article>`}).join('')}</div>
+      <div class="row acts"><button type="button" data-a="dup">Start from this tribe</button></div></section>`}).join('');
+}
+$('find').oninput=list;
+// A saved tribe, ready for the editor. first: the seedling to show.
+function read(t,first){const x=blank(),r=t?ruleOf(t):null;x.tribe=t;if(r){x.rule=r.rule;x.ruleId=r.id}
+  const mine=t?of(t):[];for(const k of KIND){const s=first?.piece===k?first:mine.find(s=>s.piece===k);if(s)x.p[k]={id:s.id,createdAt:s.createdAt,name:s.name,cost:s.cost,cells:[...s.cells]}}
+  x.on=first&&PIECES[first.piece]?first.piece:KIND.find(k=>mine.some(s=>s.piece===k))||KIND[0];return x}
+$('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  const t=b.closest('.tribe').dataset.t;
+  const x=read(t);
+  x.tribe='';x.ruleId=newId();KIND.forEach(k=>{x.p[k].id=newId();x.p[k].name=''});
+  say(`Started from ${t}. Give it a name and change what you like.`+open(x));
+  $('maker').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+// The tribe is kept in this browser until it is sent. A link can hold one too, after the #.
+const pack=t=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([t.tribe,t.rule,...KIND.map(k=>[t.p[k].name,t.p[k].cost,t.p[k].cells.join('')])])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function unpack(h){try{const [tribe,rule,...p]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),t=blank();t.tribe=String(tribe).slice(0,60);t.rule=String(rule).slice(0,1000);
+  KIND.forEach((k,i)=>{const [name,cost,cells]=p[i];t.p[k].name=String(name).slice(0,60);t.p[k].cost=cost===''||cost==null?'':Math.min(99,Math.max(0,+cost||0));t.p[k].cells=Array.from({length:25},(_,j)=>(+cells[j]||0)&3)});return t}catch{return null}}
+function store(){try{if(dirty())localStorage.setItem('basil-brawl-tribe',pack(d));else localStorage.removeItem('basil-brawl-tribe')}catch{}}
+Object.values(Engine.TRIBES).forEach(t=>{rules.push({id:'r-'+t.name,name:t.name,rule:t.text||''});t.pieces.forEach((p,i)=>sets.push({id:t.name+i,createdAt:null,name:p.name,tribe:t.name,piece:KIND[i],cost:p.cost,cells:fromRows(p.grid)}))});
+ready=true;{let old='';try{old=localStorage.getItem('basil-brawl-tribe')||''}catch{}const t=unpack(location.hash.slice(1)||old);if(t)d=t}
+list();fill();
+}
+</script>
