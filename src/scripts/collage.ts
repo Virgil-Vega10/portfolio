@@ -2,7 +2,7 @@
 // timing, then settles on its plain typeface. With reduced motion only the plain word shows.
 const SCRAPS = 12; // c-collage__paper--1 and up, in collage.css
 const SWITCHES = 5;
-const HOLD = [250, 650]; // shortest and longest time a scrap stays, in ms
+const HOLD = [190, 490]; // shortest and longest time a scrap stays, in ms
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function enableCollage(collage: HTMLElement): void {
