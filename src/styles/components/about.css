@@ -13,11 +13,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4rem;
+  gap: 3rem;
   width: var(--width);
-  min-height: 100svh;
+  min-height: 100svh; /* or the section beneath would show above it */
   margin-inline: auto;
-  padding-block: 6rem 10rem;
+  padding-block: 4rem 5rem;
 }
 .c-about__title { position: relative; margin-block-end: 1.5rem; font-weight: 400; }
 .c-about__words { display: flex; justify-content: space-between; font-family: var(--font-code); font-size: calc(var(--width) / 14.5); line-height: 1.2; }
