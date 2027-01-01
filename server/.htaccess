@@ -1,0 +1,19 @@
+# The rules of the live site. Started from those of the old one.
+Options -Indexes
+DirectoryIndex index.html
+
+# Only the contact form's script may run.
+<FilesMatch "\.(php|php[0-9]|phtml|phar)$">
+Require all denied
+</FilesMatch>
+<FilesMatch "^contact\.php$">
+Require all granted
+</FilesMatch>
+# The uploader's own notes.
+<FilesMatch "^\.ftp-deploy-sync-state\.json$">
+Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
