@@ -16,6 +16,31 @@ export function smoothScroll(): void {
     history.pushState(null, '', link.hash || location.pathname + location.search);
     glideTo(placeOf(target));
   });
+
+  // On a reload or when going back, the browser returns to where someone was.
+  const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  if (!visit || visit.type === 'navigate') openAtHash();
+  addEventListener('hashchange', openAtHash);
+}
+
+/** Goes to the section named in the address. The browser's own jump misses, as sections stick
+    to the screen and grow while the page loads. So it follows along until someone scrolls. */
+function openAtHash(): void {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  const go = () => {
+    const y = placeOf(target);
+    if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); }
+    else window.scrollTo(0, y);
+  };
+  const follow = new ResizeObserver(go);
+  document.querySelectorAll('main > section').forEach((section) => follow.observe(section));
+  const stop = () => follow.disconnect();
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(event, stop, { once: true, passive: true });
+  const settled = () => setTimeout(stop, 3000);
+  if (document.readyState === 'complete') settled();
+  else addEventListener('load', () => { go(); settled(); }, { once: true });
+  go();
 }
 
 function glideTo(y: number): void {
