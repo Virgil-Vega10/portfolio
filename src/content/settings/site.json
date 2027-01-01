@@ -257,6 +257,16 @@
     "signoff": "Sincerely, Virgil",
     "links": [
       {
+        "icon": "youtube",
+        "label": "@meetthevegabonds",
+        "url": "https://www.youtube.com/@meetthevegabonds"
+      },
+      {
+        "icon": "youtube",
+        "label": "@weareboredgaming",
+        "url": "https://www.youtube.com/@weareboredgaming"
+      },
+      {
         "icon": "instagram",
         "label": "virgil.is.vega",
         "url": "https://www.instagram.com/virgil.is.vega/"
@@ -270,16 +280,6 @@
         "icon": "wattpad",
         "label": "Team_Vega",
         "url": "https://www.wattpad.com/user/Team_Vega"
-      },
-      {
-        "icon": "youtube",
-        "label": "@meetthevegabonds",
-        "url": "https://www.youtube.com/@meetthevegabonds"
-      },
-      {
-        "icon": "youtube",
-        "label": "@weareboredgaming",
-        "url": "https://www.youtube.com/@weareboredgaming"
       }
     ]
   }
