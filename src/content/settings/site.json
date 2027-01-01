@@ -237,23 +237,28 @@
     "signoff": "Sincerely, Virgil",
     "links": [
       {
-        "label": "Instagram",
+        "icon": "instagram",
+        "label": "virgil.is.vega",
         "url": "https://www.instagram.com/virgil.is.vega/"
       },
       {
-        "label": "Scratch",
+        "icon": "scratch",
+        "label": "team_vega",
         "url": "https://scratch.mit.edu/users/team_vega/"
       },
       {
-        "label": "Wattpad",
+        "icon": "wattpad",
+        "label": "Team_Vega",
         "url": "https://www.wattpad.com/user/Team_Vega"
       },
       {
-        "label": "YouTube: road trip",
+        "icon": "youtube",
+        "label": "@meetthevegabonds",
         "url": "https://www.youtube.com/@meetthevegabonds"
       },
       {
-        "label": "YouTube: gaming",
+        "icon": "youtube",
+        "label": "@weareboredgaming",
         "url": "https://www.youtube.com/@weareboredgaming"
       }
     ]

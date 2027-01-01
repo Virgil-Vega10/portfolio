@@ -155,7 +155,8 @@ collections:
                 summary: "{{label}}"
                 hint: The email address above them comes from the contact form.
                 fields:
-                  - { name: label, label: Name, widget: string }
+                  - { name: icon, label: Icon, widget: select, options: [instagram, scratch, wattpad, youtube], required: false }
+                  - { name: label, label: Username, widget: string }
                   - { name: url, label: Web address, widget: string }
           - name: projects
             label: Side projects

@@ -6,6 +6,8 @@
 @keyframes fade-away { to { opacity: 0; } }
 @keyframes drift-up { to { translate: 0 -20svh; } }
 @keyframes settle { from { translate: 0 20svh; } }
+@keyframes show-border { from { border-color: transparent; } }
+@keyframes fill-and-leave { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 50.01% { transform: scaleY(1); transform-origin: bottom; } to { transform: scaleY(0); transform-origin: bottom; } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes darken { from { fill: var(--color-pencil); } }
 @keyframes fill-circle { from { clip-path: circle(0%); } to { clip-path: circle(100%); } }

@@ -141,7 +141,8 @@ export default defineConfig({
                 label: 'Links',
                 list: true,
                 fields: [
-                  { type: 'string', name: 'label', label: 'Name', required: true },
+                  { type: 'string', name: 'icon', label: 'Icon', options: ['instagram', 'scratch', 'wattpad', 'youtube'] },
+                  { type: 'string', name: 'label', label: 'Username', required: true },
                   { type: 'string', name: 'url', label: 'Web address', required: true },
                 ],
               },

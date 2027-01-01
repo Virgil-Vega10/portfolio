@@ -27,6 +27,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     import { drawOnView } from '../scripts/draw-on-view';
     import { openInTheMiddle } from '../scripts/projects';
     document.querySelectorAll<HTMLElement>('.js-drawn').forEach(drawOnView);
-    openInTheMiddle(document.querySelectorAll('.js-project'));
+    const boxes = document.querySelectorAll<HTMLElement>('.js-project');
+    boxes.forEach(drawOnView);
+    openInTheMiddle(boxes);
   </script>
 </section>
