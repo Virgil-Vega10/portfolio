@@ -25,9 +25,12 @@ export function enableChat(chat: HTMLElement): void {
 
   const messages = [...chat.querySelectorAll<HTMLElement>('.js-chat-message')];
   const letters = messages.map((message) => split(message.querySelector<HTMLElement>('.js-chat-text')!));
+  const [prompt, output, nextPrompt] = chat.querySelectorAll<HTMLElement>('.js-chat-line');
   const command = chat.querySelector<HTMLElement>('.js-chat-command')!;
-  const text = command.dataset.text ?? '';
-  command.textContent = '';
+  const reply = chat.querySelector<HTMLElement>('.js-chat-reply')!;
+  const cursor = chat.querySelector<HTMLElement>('.js-chat-cursor')!;
+  const texts = [command.textContent ?? '', reply.textContent ?? ''];
+  command.textContent = reply.textContent = '';
   chat.classList.add('is-chat');
 
   const play = async () => {
@@ -46,19 +49,30 @@ export function enableChat(chat: HTMLElement): void {
 
     await wait(700);
     chat.classList.add('is-morphing');
+    const morph = chat.getAnimations().map((animation) => animation.finished);
     // The letters turn into code one at a time, in no particular order.
     letters.flat().forEach(({ element, code }) => setTimeout(() => {
       element.textContent = code;
       element.classList.add('is-code');
     }, Math.random() * MORPH * 0.6));
 
-    await wait(MORPH);
-    for (const letter of text) {
+    await Promise.allSettled(morph.length ? morph : [wait(MORPH)]);
+    // From here on it is a terminal: lines appear at once, each below the last, and the
+    // cursor is always where the next letter goes.
+    const moveTo = (line: HTMLElement) => { line.append(cursor); line.classList.add('is-shown'); };
+    moveTo(prompt);
+    await wait(900);
+    cursor.classList.add('is-typing');
+    for (const letter of texts[0]) {
       command.textContent += letter;
       await wait(35 + Math.random() * 40);
     }
-    await wait(300);
-    chat.classList.add('is-connected');
+    cursor.classList.remove('is-typing');
+    await wait(350);
+    moveTo(output);
+    await wait(600);
+    reply.textContent = texts[1];
+    moveTo(nextPrompt);
   };
 
   const observer = new IntersectionObserver(([entry]) => {

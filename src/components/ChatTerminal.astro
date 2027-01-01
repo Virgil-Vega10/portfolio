@@ -21,15 +21,16 @@ const { messages, command, reply } = Astro.props;
           {from === 'you' && <span class="c-chat__mark">$</span>}<span class="js-chat-text" data-chat={text}>{terminal}</span>
         </p>
       ))}
+      <p class="c-chat__line js-chat-line"><span class="c-chat__mark">$</span><span class="js-chat-command">{command}</span></p>
+      <p class="c-chat__line js-chat-line"><span class="js-chat-reply">{reply}</span></p>
+      <p class="c-chat__line js-chat-line"><span class="c-chat__mark">$</span><span class="c-chat__cursor js-chat-cursor"></span></p>
     </div>
     <div class="c-chat__input">
       <span class="c-chat__placeholder">Reply to Claude…</span>
-      <span class="c-chat__prompt">$ <span class="js-chat-command" data-text={command}>{command}</span><span class="c-chat__cursor"></span></span>
       <span class="c-chat__send">↑</span>
     </div>
     <div class="c-chat__foot">
       <span class="c-chat__note">Claude can make mistakes.</span>
-      <span class="c-chat__reply">{reply}</span>
     </div>
   </div>
 </div>
