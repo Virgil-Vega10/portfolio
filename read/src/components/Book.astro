@@ -1,0 +1,14 @@
+---
+import type { Book } from '../books';
+interface Props extends Book { class?: string; withTitle?: boolean; loading?: 'lazy' | 'eager' }
+const { title, cover, url, readHere, spine, ink, class: className, withTitle = true, loading = 'lazy' } = Astro.props;
+const Tag = readHere || url ? 'a' : 'div';
+const link = readHere ? { href: readHere } : url && { href: url, target: '_blank', rel: 'noopener' };
+---
+<Tag class:list={['c-book', className]} style={`--spine: ${spine}; --ink: ${ink}`} {...link}>
+  <span class="c-book__body">
+    <img class="c-book__cover" src={cover} alt={withTitle ? '' : `The cover of ${title}`} width="640" height="1000" loading={loading} decoding="async" draggable="false">
+    <span class="c-book__spine" aria-hidden="true">{title}</span>
+  </span>
+  {withTitle && <span class="c-book__title">{title}</span>}
+</Tag>

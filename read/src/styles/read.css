@@ -1,0 +1,7 @@
+/* What the books site adds to the portfolio's styles (src/styles/main.css), in the same layers. */
+@layer settings, generic, elements, objects, components, utilities;
+@import url("./components/nav-plain.css") layer(components);
+@import url("./components/book-hero.css") layer(components);
+@import url("./components/reader.css") layer(components);
+@import url("./components/bookshelf.css") layer(components);
+@import url("./components/book.css") layer(components);

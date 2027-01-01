@@ -33,6 +33,12 @@ jobs:
           STAGING: 'true'
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}
+      # The books site, at /portfolio/read/.
+      - run: npm run build:read && mv dist-read dist/read
+        env:
+          STAGING: 'true'
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/read
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

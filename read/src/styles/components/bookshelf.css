@@ -1,0 +1,77 @@
+/* A white wooden bookcase that fills the page from side to side. Every shelf holds a book,
+   and a white note with its synopsis on the back wall, on the other side each time. */
+.c-bookshelf {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .35' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .3 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='900' height='300' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
+  --wood: #f5f6f9;
+  --wood-edge: var(--color-white); /* light on the top edge of a board */
+  --board: 0.875rem; /* how thick the upright boards are */
+  --front: 3.25rem; /* the boards the books stand on */
+  --deep: 1.25rem; /* how much of the sides and the ceiling shows */
+  --height: min(62cqw, 24rem); /* of the books */
+  container-type: inline-size;
+  position: relative;
+  z-index: 1; /* slides over the hero */
+  overflow: clip;
+  color: var(--color-text);
+}
+.c-bookshelf__case { background: var(--grain), var(--wood); }
+.c-bookshelf__title { display: flex; align-items: center; height: 5.5rem; padding-inline: 1.25rem; font-family: var(--font-code); font-size: 1.75rem; font-weight: 400; line-height: 1; letter-spacing: 0; }
+.c-bookshelf__books { margin: 0; padding: 0 var(--board); list-style: none; }
+
+/* A shelf, seen from the height of its floor: the ceiling and the sides are the gradients,
+   and the back wall is in front of them. */
+.c-bookshelf__row {
+  display: grid;
+  gap: 2.5rem;
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--deep) * 2 + 1.5rem) calc(var(--deep) + 1rem) 0;
+  background: linear-gradient(90deg, #dfe2e9, #c3c7d1 var(--deep), #c3c7d1 calc(100% - var(--deep)), #dfe2e9);
+}
+.c-bookshelf__row::before,
+.c-bookshelf__row::after { content: ""; position: absolute; z-index: -1; }
+.c-bookshelf__row::before { inset: 0 0 auto; height: calc(var(--deep) * 1.4); background: linear-gradient(#b9bdc8, #a5aab7); clip-path: polygon(0 0, 100% 0, calc(100% - var(--deep)) 100%, var(--deep) 100%); }
+.c-bookshelf__row::after {
+  inset: calc(var(--deep) * 1.4) var(--deep) var(--front);
+  background: radial-gradient(70% 80% at 50% 40%, rgb(255 255 255 / 0.55), transparent), var(--grain), #d9dce4;
+  box-shadow: inset 0 1.5rem 2rem -0.5rem rgb(40 46 66 / 0.35), inset 0 0 1.5rem rgb(40 46 66 / 0.2);
+}
+.c-bookshelf__book { grid-row: 2; align-self: end; width: fit-content; }
+.c-bookshelf__row:nth-child(even) .c-bookshelf__book { justify-self: end; }
+
+/* White paper, held by a strip of tape. */
+.c-bookshelf__note {
+  --tilt: 1deg;
+  grid-row: 1;
+  position: relative;
+  max-width: 36rem;
+  padding: 2.25rem 1.5rem 1.5rem;
+  background: linear-gradient(165deg, var(--color-white) 70%, #f4f5f8);
+  box-shadow: 0 1px 3px rgb(40 46 66 / 0.35), 0 1rem 1.75rem -0.25rem rgb(40 46 66 / 0.5);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  rotate: var(--tilt);
+}
+.c-bookshelf__row:nth-child(even) .c-bookshelf__note { --tilt: -1deg; }
+.c-bookshelf__note::before { content: ""; position: absolute; inset: -0.75rem auto auto 50%; width: 6.5rem; height: 1.625rem; background: rgb(190 196 210 / 0.75); box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); translate: -50%; rotate: -2deg; }
+.c-bookshelf__name { font-size: 1.25rem; line-height: 1.2; } /* on phones the book comes after the note */
+.c-bookshelf__note > * + * { margin-block-start: 0.75rem; }
+.c-bookshelf__note p { margin-block-end: 0; text-wrap: pretty; }
+
+@media (min-width: 48rem) {
+  .c-bookshelf { --board: 1.25rem; --deep: 2.25rem; --height: min(46cqw, 62svh, 36rem); }
+  .c-bookshelf__row { grid-template-columns: auto minmax(0, 36rem); gap: clamp(3rem, 6cqw, 6rem); justify-content: center; min-height: min(100svh - 6.5rem, 52rem); padding-inline: calc(var(--deep) + 1.5rem); }
+  .c-bookshelf__name { display: none; }
+  .c-bookshelf__name + p { margin-block-start: 0; }
+  .c-bookshelf__book, .c-bookshelf__note { grid-row: 1; }
+  .c-bookshelf__row:nth-child(even) { grid-template-columns: minmax(0, 36rem) auto; }
+  .c-bookshelf__note { grid-column: 2; align-self: center; margin-block-end: calc(var(--front) + 2.5rem); }
+  .c-bookshelf__row:nth-child(even) .c-bookshelf__book { grid-column: 2; }
+  .c-bookshelf__row:nth-child(even) .c-bookshelf__note { grid-column: 1; }
+}
+@media (min-width: 66rem) {
+  .c-bookshelf { --board: 1.5rem; --deep: 3rem; }
+  .c-bookshelf__title { height: 6.5rem; padding-inline: 2.5rem; font-size: 2.5rem; }
+  .c-bookshelf__note { padding: 2.75rem 2.25rem 2rem; font-size: 1.0625rem; }
+}

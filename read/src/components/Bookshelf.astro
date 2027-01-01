@@ -1,0 +1,25 @@
+---
+import PromptLink from '../../../src/components/PromptLink.astro';
+import Book from './Book.astro';
+import { books } from '../books';
+interface Props { title: string }
+---
+<section class="c-bookshelf" id="books">
+  <div class="c-bookshelf__case">
+    <h2 class="c-bookshelf__title">{Astro.props.title}</h2>
+    <ul class="c-bookshelf__books" role="list">
+      {books.map((book) => (
+        <li class="c-bookshelf__row">
+          <Book class="c-bookshelf__book" {...book} />
+          {book.synopsis && (
+            <div class="c-bookshelf__note">
+              <h3 class="c-bookshelf__name">{book.title}</h3>
+              {book.synopsis.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+              {book.readHere ? <PromptLink label="Start reading" url={book.readHere} /> : book.url && <PromptLink label="Read it on Wattpad" url={book.url} />}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

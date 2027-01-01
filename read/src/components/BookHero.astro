@@ -1,0 +1,27 @@
+---
+// The words on the left and a book on the right, or beneath them on phones.
+import Blueprint from '../../../src/components/Blueprint.astro';
+import PromptLink from '../../../src/components/PromptLink.astro';
+import Book from './Book.astro';
+import { books } from '../books';
+
+interface Props { greeting: string; tagline: string; link: { label: string; url: string }; featured: string }
+const { greeting, tagline, link, featured } = Astro.props;
+const book = books.find(({ id }) => id === featured) ?? books[0];
+---
+<section class="c-book-hero">
+  <script is:inline>
+    // Without JavaScript, or with reduced motion, the finished hero just shows.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('is-playing');
+  </script>
+  <div class="c-book-hero__stage">
+    <div class="c-book-hero__copy">
+      <h1 class="c-book-hero__title"><Blueprint text={greeting} /></h1>
+      <div class="c-book-hero__words">
+        <p>{tagline}</p>
+        <PromptLink class="c-book-hero__link" {...link} />
+      </div>
+    </div>
+    <div class="c-book-hero__book"><Book {...book} withTitle={false} loading="eager" /></div>
+  </div>
+</section>

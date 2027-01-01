@@ -1,0 +1,76 @@
+/* A chapter as a searchlight in the dark: the beam widens from the top, as on the cover of
+   Yarden, and falls on the picture, the title and a torn sheet with the text. It has barbed wire across it and red and cyan edges on the letters. */
+.c-reader {
+  --black: #000;
+  --red: #f01818;
+  --cyan: #18e4ec;
+  --wire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='28' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 14q16.25-5 32.5 0t32.5 0 32.5 0 32.5 0 32.5 0 32.5 0 32.5 0 32.5 0M0 14q16.25 5 32.5 0t32.5 0 32.5 0 32.5 0 32.5 0 32.5 0 32.5 0 32.5 0'/%3E%3Cpath stroke-width='2.5' d='M118 4l10 20M128 3l-9 22M138 5l-12 17M110 12l34 5'/%3E%3C/svg%3E");
+  --picture: 17rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--black);
+  color: var(--black);
+}
+.c-reader__top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; height: 5.5rem; padding-inline: 1.25rem; color: var(--color-white); }
+.c-reader__logo { color: inherit; }
+.c-reader__chapters { display: flex; gap: 0.25rem; }
+.c-reader__chapter { display: grid; place-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid transparent; color: inherit; font-family: "Special Elite", var(--font-code); font-size: 1.125rem; line-height: 1; text-decoration: none; }
+.c-reader__chapter:hover { border-color: currentColor; }
+.c-reader__chapter[aria-current] { background: var(--color-white); color: var(--black); }
+
+.c-reader__light {
+  --beam: max(var(--picture) * 0.95, 55vw); /* how far down it gets to the sides */
+  --lamp: min(11rem, 26%);
+  --fade: 18rem; /* behind the sheet the light runs out */
+  padding: 1.5rem 1.375rem var(--fade);
+  background: linear-gradient(transparent calc(100% - var(--fade)), var(--black)), var(--color-white);
+  clip-path: polygon(calc(50% - var(--lamp)) 0, calc(50% + var(--lamp)) 0, 100% var(--beam), 100% 100%, 0 100%, 0 var(--beam));
+}
+.c-reader__picture { display: flex; align-items: flex-end; justify-content: center; height: var(--picture); }
+.c-reader__picture img { width: auto; max-width: 100%; height: auto; max-height: 100%; }
+.c-reader__title { --shift: 0.04em; margin-block: 5.5rem 0; font-family: "Special Elite", var(--font-code); font-size: clamp(2.75rem, 12vw, 5rem); font-weight: 400; line-height: 1; letter-spacing: 0; text-align: center; text-shadow: calc(-1 * var(--shift)) 0 var(--red), var(--shift) 0 var(--cyan); }
+.c-reader__number { display: block; margin-block-end: 1rem; font-size: 1.125rem; text-shadow: none; }
+
+/* A sheet torn at the top and bottom. Only the edges of the picture repeat, however long the text is. */
+.c-reader__paper { position: relative; isolation: isolate; max-width: 48rem; margin: -15rem auto 0; padding: 5.5rem 2.25rem 5rem; }
+/* The white behind it also covers the joins between the parts of the picture. */
+.c-reader__paper::before {
+  --edge: 2.25rem;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: var(--edge) solid transparent;
+  border-image: url("../../assets/torn-paper.webp") 96 / var(--edge) / 0 round;
+  background: linear-gradient(var(--color-white), var(--color-white)) 50% 50% / calc(100% - var(--edge) * 0.84 - 2px) calc(100% - var(--edge) * 1.5) border-box no-repeat;
+}
+/* Plain and steady, to read at length. */
+.c-reader__text { max-width: 34rem; margin-inline: auto; font-family: Georgia, "Times New Roman", serif; font-size: 1.1875rem; line-height: 1.75; }
+.c-reader__text > :last-child { margin-block-end: 0; }
+.c-reader__text p { margin: 0 0 1.15em; text-wrap: pretty; }
+.c-reader__text hr { height: 1.75rem; margin-block: 2.5rem; border: 0; background: var(--wire) 50% 50% / 16.25rem 1.75rem; filter: invert(1); }
+
+/* White on the dark, and black across the beam. */
+.c-reader__wire { position: absolute; z-index: 1; inset: calc(5.5rem + 1.5rem + var(--picture) + 1.5rem) -2rem auto; height: 1.75rem; background: var(--wire) 50% 50% / 16.25rem 1.75rem; mix-blend-mode: difference; rotate: -2.5deg; pointer-events: none; }
+
+/* In the dark again. */
+.c-reader__end { display: grid; gap: 2.5rem; justify-items: center; position: relative; margin-block-start: 5rem; padding: 6rem 1.375rem 5rem; color: var(--color-white); }
+.c-reader__next { --shift: 2px; display: block; width: min(100%, 34rem); padding: 2rem 1.5rem; background: var(--color-white); color: var(--black); font-family: "Special Elite", var(--font-code); font-size: clamp(1.5rem, 7vw, 2.25rem); line-height: 1.15; text-align: center; text-decoration: none; }
+.c-reader__next:is(:hover, :focus-visible) { text-shadow: calc(-1 * var(--shift)) 0 var(--red), var(--shift) 0 var(--cyan); }
+.c-reader__back { color: inherit; font-family: "Special Elite", var(--font-code); font-size: 1rem; text-underline-offset: 0.3em; }
+.c-reader__wire--low { inset: -0.875rem -2rem auto; rotate: 1.5deg; }
+
+/* How far along the chapter is. */
+.c-reader__progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .c-reader__progress { --scroller: scroll(root); display: block; position: fixed; z-index: 3; inset: 0 0 auto; height: 4px; background: var(--red); box-shadow: 0 2px var(--cyan); transform-origin: 0 0; animation: reader-progress linear both; animation-timeline: var(--scroller); }
+}
+@keyframes reader-progress { from { transform: scaleX(0); } }
+
+@media (min-width: 48rem) {
+  .c-reader { --picture: 27rem; }
+  .c-reader__top { padding-inline: 2.5rem; }
+  .c-reader__paper { padding: 7.5rem 5rem 7rem; }
+  .c-reader__paper::before { --edge: 3rem; }
+}

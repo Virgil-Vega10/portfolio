@@ -1,0 +1,20 @@
+---
+import '../styles/read.css';
+import Base from '../../../src/layouts/Base.astro';
+import Logo from '../../../src/components/Logo.astro';
+import PromptLink from '../../../src/components/PromptLink.astro';
+import Footer from '../../../src/components/Footer.astro';
+import main from '../../../src/content/settings/site.json'; // the footer is the same everywhere
+import BookHero from '../components/BookHero.astro';
+import Bookshelf from '../components/Bookshelf.astro';
+import site from '../content/settings/site.json';
+---
+<Base title={site.title} share={{ title: site.hero.greeting, text: site.hero.tagline }}>
+  <header class="c-nav c-nav--plain">
+    <a class="c-nav__logo" href="https://virgilv.com/" aria-label="Virgil V, to the main website"><Logo /></a>
+    <PromptLink class="c-nav__link" {...site.link} />
+  </header>
+  <BookHero {...site.hero} />
+  <Bookshelf title={site.shelf} />
+  <Footer slot="footer" {...main.footer} email={main.contact.email} home="https://virgilv.com/" />
+</Base>

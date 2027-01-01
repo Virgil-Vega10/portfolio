@@ -1,0 +1,16 @@
+# The rules of read.virgilv.com. There are only pages and pictures here, so no script may run.
+Options -Indexes
+DirectoryIndex index.html
+
+<FilesMatch "\.(php|php[0-9]|phtml|phar)$">
+Require all denied
+</FilesMatch>
+# The uploader's own notes.
+<FilesMatch "^\.ftp-deploy-sync-state\.json$">
+Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

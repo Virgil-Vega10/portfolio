@@ -1,0 +1,40 @@
+/* A book that stands on the shelf at an angle, and turns to face whoever points at it.
+   The shelf sets its --height and how high the --front of the board with its title is. The eye is level with the shelf, so that the bottom of the book stays flat on it. */
+.c-book {
+  --width: calc(var(--height) * 0.64);
+  --depth: calc(var(--height) * 0.11);
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  perspective: calc(var(--height) * 4);
+  perspective-origin: 50% var(--eye, var(--height));
+}
+.c-book__body { display: block; position: relative; width: var(--width); height: var(--height); margin-inline: auto; transform: rotateY(32deg); transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1); }
+.c-book__body::before { content: ""; position: absolute; inset: auto -6% -0.25rem; height: 1rem; border-radius: 50%; background: #000; filter: blur(0.5rem); transform: translateZ(calc(var(--depth) * -1)); } /* its shadow */
+.c-book__cover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c-book__spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--depth);
+  overflow: hidden;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 40%, rgb(0 0 0 / 0.15)), var(--spine);
+  color: var(--ink);
+  font-family: var(--font-code);
+  font-size: calc(var(--depth) * 0.48);
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotateY(-90deg);
+  transform-origin: 0 50%;
+  translate: 0 0 calc(var(--depth) * -1);
+}
+/* On the front of the board, which runs on to both sides of the bookcase. */
+.c-book__title { display: grid; place-content: center; position: relative; isolation: isolate; height: var(--front); font-family: var(--font-code); font-size: 0.9375rem; line-height: 1.25; text-align: center; }
+.c-book__title::before { content: ""; position: absolute; z-index: -1; inset: 0 -100cqw; background: var(--grain), var(--wood); box-shadow: inset 0 1px var(--wood-edge), inset 0 -1px rgb(40 46 66 / 0.12), 0 0.75rem 1rem -0.25rem rgb(40 46 66 / 0.35); }
+a.c-book .c-book__title { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; transition: text-decoration-color 0.3s; }
+a.c-book:is(:hover, :focus-visible) .c-book__title { text-decoration-color: currentColor; }
+.c-book:is(:hover, :focus-visible) .c-book__body { transform: translateZ(calc(var(--height) * 0.25)); }
+@media (prefers-reduced-motion: reduce) { .c-book__body { transition: none; } }

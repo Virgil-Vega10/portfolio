@@ -1,0 +1,17 @@
+{
+  "title": "Virgil V - Books",
+  "link": {
+    "label": "Back to the main site",
+    "url": "https://virgilv.com/"
+  },
+  "hero": {
+    "greeting": "I also write.",
+    "tagline": "Fictional, digital, print, and a special fourth thing.",
+    "link": {
+      "label": "See the bookshelf",
+      "url": "#books"
+    },
+    "featured": "yarden"
+  },
+  "shelf": "Bookshelf"
+}

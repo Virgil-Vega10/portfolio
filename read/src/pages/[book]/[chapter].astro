@@ -1,0 +1,43 @@
+---
+// A chapter, in the look of the cover of its book (so far there is only the one of Yarden).
+import '../../styles/read.css';
+import Base from '../../../../src/layouts/Base.astro';
+import Logo from '../../../../src/components/Logo.astro';
+import { books } from '../../books';
+import { chapters, chaptersOf } from '../../chapters';
+
+export const getStaticPaths = () => chapters.map(({ book, number }) => ({ params: { book, chapter: `chapter-${number}` }, props: { id: book, number } }));
+const { id, number } = Astro.props;
+const book = books.find((one) => one.id === id)!;
+const all = chaptersOf(id);
+const at = all.findIndex((chapter) => chapter.number === number);
+const { title, image, still, alt, Content } = all[at];
+const next = all[at + 1];
+const home = import.meta.env.BASE_URL;
+---
+<Base title={`${book.title} - Chapter ${number}: ${title}`} share={{ title: `${book.title}, chapter ${number}: ${title}`, text: book.synopsis?.split('\n\n')[0] ?? book.title }}>
+  <article class={`c-reader c-reader--${id}`}>
+    <div class="c-reader__progress" aria-hidden="true"></div>
+    <header class="c-reader__top">
+      <a class="c-reader__logo" href={home} aria-label="Virgil V, to the bookshelf"><Logo /></a>
+      <nav class="c-reader__chapters" aria-label="Chapters">
+        {all.map((chapter) => <a class="c-reader__chapter" href={chapter.url} aria-label={`Chapter ${chapter.number}: ${chapter.title}`} aria-current={chapter.number === number ? 'page' : undefined}>{chapter.number}</a>)}
+      </nav>
+    </header>
+    <div class="c-reader__light">
+      <picture class="c-reader__picture">
+        <source srcset={still} media="(prefers-reduced-motion: reduce)">
+        <img src={image} alt={alt}>
+      </picture>
+      <h1 class="c-reader__title"><span class="c-reader__number">{book.title}, chapter {number}</span> {title}</h1>
+    </div>
+    <div class="c-reader__paper"><div class="c-reader__text"><Content /></div></div>
+    <footer class="c-reader__end">
+      <div class="c-reader__wire c-reader__wire--low" aria-hidden="true"></div>
+      {next && <a class="c-reader__next" href={next.url}><span class="c-reader__number">Chapter {next.number}</span> {next.title}</a>}
+      {!next && book.amazon && <a class="c-reader__next" href={book.amazon} target="_blank" rel="noopener"><span class="c-reader__number">Keep reading</span> Get {book.title} on Amazon</a>}
+      <a class="c-reader__back" href={`${home}#books`}>Back to the bookshelf</a>
+    </footer>
+    <div class="c-reader__wire" aria-hidden="true"></div>
+  </article>
+</Base>

@@ -4,12 +4,12 @@ import icons from '../lib/icons.json';
 import { places } from '../lib/places';
 
 interface Link { label: string; url: string; icon?: string }
-interface Props { tagline: string; signoff: string; email?: string; links: Link[] }
-const { tagline, signoff, email, links } = Astro.props;
+interface Props { tagline: string; signoff: string; email?: string; links: Link[]; home?: string } // home: the address of the main website, on other ones
+const { tagline, signoff, email, links, home } = Astro.props;
 const elsewhere = [...(email ? [{ label: email, url: `mailto:${email}`, icon: 'email' }] : []), ...links];
 const names: Record<string, string> = { email: 'Email', instagram: 'Instagram', scratch: 'Scratch', wattpad: 'Wattpad', youtube: 'YouTube' };
 const iconOf = (name?: string) => icons[name as keyof typeof icons];
-const lists: { name: string; links: Link[] }[] = [{ name: 'On this page', links: places }, { name: 'Find me', links: elsewhere }];
+const lists: { name: string; links: Link[] }[] = [home ? { name: 'My website', links: places.map(({ label, url }) => ({ label, url: home + url })) } : { name: 'On this page', links: places }, { name: 'Find me', links: elsewhere }];
 ---
 <footer class="o-graph-paper c-footer js-footer">
   <div class="o-graph-paper__sheet c-footer__sheet">
@@ -20,7 +20,7 @@ const lists: { name: string; links: Link[] }[] = [{ name: 'On this page', links:
         <p class="c-footer__label">{name}</p>
         <ul class="c-footer__links">
           {links.map(({ label, url, icon }) => (
-            <li><a class="c-footer__link" href={url} {...(url.startsWith('http') && { target: '_blank', rel: 'noopener' })}>
+            <li><a class="c-footer__link" href={url} {...(url.startsWith('http') && !(home && url.startsWith(home)) && { target: '_blank', rel: 'noopener' })}>
               {iconOf(icon) && <svg class="c-footer__icon" viewBox={`0 0 ${iconOf(icon).size} ${iconOf(icon).size}`} aria-hidden="true"><path fill="currentColor" d={iconOf(icon).path} /></svg>}
               {icon && names[icon] && <span class="u-visually-hidden">{names[icon]}:</span>}
               <span class="c-footer__underline">{label}</span>

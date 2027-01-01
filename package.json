@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "edit": "tinacms dev -c \"astro dev\"",
     "build": "astro build",
+    "dev:read": "astro dev --config astro.read.config.mjs",
+    "build:read": "astro build --config astro.read.config.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
