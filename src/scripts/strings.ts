@@ -2,6 +2,10 @@
 // shape of its own. What is simulated is how far it is from that curve: a wave
 // equation with damping, on which the polaroids pull with their weight. Each polaroid
 // is a pendulum hanging from its string.
+//
+// Touch screens get a light version, as moving strings mean redrawing all of a very tall
+// picture, many times a second. There the strings hang still, and nothing follows the
+// finger. The polaroids slide in, swing out once, and are then left alone for good.
 
 // The strings, on the design's section of 566 wide. Like any string between two nails they
 // hang in one bow, without bends: all that differs is how much higher or lower the right
@@ -36,6 +40,8 @@ const TUG_REACH = 420; // px
 const SLIDE = 1.5; // seconds a polaroid takes to its place
 const STAGGER = 0.16;
 const END = 108; // px below the last polaroids
+const LIGHT_DRAG = 0.25; // the same two, on touch screens: a smaller swing that ends sooner
+const LIGHT_SWING_DAMPING = 2.6;
 const EDGE = 28; // px that a grown polaroid keeps from the edge of the screen
 
 interface Item {
@@ -52,6 +58,7 @@ interface Line {
   dx: Float32Array; dy: Float32Array; vx: Float32Array; vy: Float32Array;
   items: Item[];
   time: number; // since its polaroids started sliding, negative before
+  isDone: boolean; // on touch screens: hangs still from here on
 }
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -62,6 +69,8 @@ export function enableStrings(root: HTMLElement): void {
   const drawing = root.querySelector<SVGSVGElement>('.js-strings-drawing')!;
   const elements = [...root.querySelectorAll<HTMLElement>('.js-strings-item')];
   const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isLight = matchMedia('(hover: none), (pointer: coarse)').matches;
+  const [drag, swingDamping] = isLight ? [LIGHT_DRAG, LIGHT_SWING_DAMPING] : [DRAG, SWING_DAMPING];
   if (!elements.length) return;
 
   let lines: Line[] = [];
@@ -151,6 +160,7 @@ export function enableStrings(root: HTMLElement): void {
           return { element, target, from, delay, x: from, lastX: from, velocity: 0, px: 0, py: 0, angle: 0, spin: 0, yaw: 0, pitch: 0, rest: (((used + place) * 37) % 9 - 4) * 0.007 };
         }),
         time: -1,
+        isDone: false,
       };
       if (isStill || line.items.some((item) => settled.has(item.element))) finish(line);
       lines.push(line);
@@ -159,13 +169,14 @@ export function enableStrings(root: HTMLElement): void {
 
     const lowest = Math.max(...lines[lines.length - 1].curve);
     stage.style.minHeight = `${Math.round(lowest + itemHeight + END)}px`;
-    lines.forEach(draw);
+    lines.forEach((line) => { drawString(line); drawItems(line); });
     wake();
   }
 
   /** Puts all polaroids of a string in their places at once. */
   function finish(line: Line): void {
     line.time = 60;
+    line.isDone = isLight;
     line.items.forEach((item) => { item.x = item.lastX = item.target; item.velocity = 0; item.angle = item.rest; });
   }
 
@@ -178,7 +189,7 @@ export function enableStrings(root: HTMLElement): void {
     for (const item of line.items) {
       const progress = clamp((line.time - item.delay) / SLIDE, 0, 1);
       item.x = item.from + (item.target - item.from) * (1 - (1 - progress) ** 3);
-      push(vy, line, item.x, weight * STEP);
+      if (!isLight) push(vy, line, item.x, weight * STEP);
 
       let lean = item.rest;
       let [yaw, pitch] = [0, 0];
@@ -202,10 +213,11 @@ export function enableStrings(root: HTMLElement): void {
       const acceleration = (velocity - item.velocity) / STEP;
       item.lastX = x;
       item.velocity = velocity;
-      item.spin += (SWING ** 2 * (lean - item.angle) - SWING_DAMPING * item.spin - (DRAG * acceleration) / (itemHeight * 0.6)) * STEP;
+      item.spin += (SWING ** 2 * (lean - item.angle) - swingDamping * item.spin - (drag * acceleration) / (itemHeight * 0.6)) * STEP;
       item.angle = clamp(item.angle + item.spin * STEP, -0.7, 0.7);
     }
 
+    if (isLight) return;
     for (let node = 1; node < dx.length - 1; node += 1) {
       vx[node] += (tension * (dx[node - 1] + dx[node + 1] - 2 * dx[node]) - SPRING * dx[node] - DAMPING * vx[node]) * STEP;
       vy[node] += (tension * (dy[node - 1] + dy[node + 1] - 2 * dy[node]) - SPRING * dy[node] - DAMPING * vy[node]) * STEP;
@@ -216,7 +228,7 @@ export function enableStrings(root: HTMLElement): void {
     }
   }
 
-  function draw(line: Line): void {
+  function drawString(line: Line): void {
     const { curve, dx, dy, path } = line;
     // Through the middles between the points, which makes the string smooth.
     let d = `M0 ${curve[0].toFixed(1)}`;
@@ -226,11 +238,18 @@ export function enableStrings(root: HTMLElement): void {
       d += `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nextX) / 2).toFixed(1)} ${((y + nextY) / 2).toFixed(1)}`;
     }
     path.setAttribute('d', `${d}L${width} ${curve[curve.length - 1].toFixed(1)}`);
+  }
 
+  function drawItems(line: Line): void {
+    const { curve, dx, dy } = line;
     for (const item of line.items) {
       item.px = item.x + read(dx, line, item.x);
       item.py = read(curve, line, item.x) + read(dy, line, item.x);
-      item.element.style.transform = `translate(${item.px.toFixed(2)}px, ${item.py.toFixed(2)}px) perspective(${(itemWidth * 4).toFixed(0)}px) rotate(${(-item.angle).toFixed(4)}rad) rotateX(${item.pitch.toFixed(4)}rad) rotateY(${item.yaw.toFixed(4)}rad)`;
+      const place = `translate(${item.px.toFixed(2)}px, ${item.py.toFixed(2)}px)`;
+      const turn = `rotate(${(-item.angle).toFixed(4)}rad)`;
+      item.element.style.transform = isLight ? `${place} ${turn}`
+        : `${place} perspective(${(itemWidth * 4).toFixed(0)}px) ${turn} rotateX(${item.pitch.toFixed(4)}rad) rotateY(${item.yaw.toFixed(4)}rad)`;
+      if (isLight) item.element.classList.toggle('is-moving', line.time >= 0 && !line.isDone);
     }
   }
 
@@ -251,27 +270,35 @@ export function enableStrings(root: HTMLElement): void {
     last = now;
     const top = stage.getBoundingClientRect().top;
     const covered = cover?.getBoundingClientRect().bottom ?? 0; // down to here
-    findTugged();
+    if (!isLight) findTugged();
 
     let motion = 0;
     for (const line of lines) {
       const y = top + line.curve[0];
       // The polaroids wait until they can be seen.
       if (line.time < 0 && y < innerHeight * (covered > 0 ? 1 : 0.8) && y + itemHeight * 0.4 > covered) line.time = 0;
-      if (line.time < 0 || y < -innerHeight || y > innerHeight * 2) continue;
+      if (line.time < 0 || line.isDone || y < -innerHeight || y > innerHeight * 2) continue;
       for (let count = 0; count < steps; count += 1) step(line);
-      draw(line);
-      if (line.time < SLIDE + line.items.length * STAGGER) motion = 99;
+      const isSliding = line.time < SLIDE + line.items.length * STAGGER;
+      if (isLight) {
+        line.isDone = !isSliding && line.items.every(({ spin, angle, rest }) => Math.abs(spin) < 0.02 && Math.abs(angle - rest) < 0.004);
+        drawItems(line);
+        if (!line.isDone) motion = 99;
+        continue;
+      }
+      drawString(line);
+      drawItems(line);
+      if (isSliding) motion = 99;
       for (const speed of line.vy) motion = Math.max(motion, Math.abs(speed));
       for (const item of line.items) motion = Math.max(motion, Math.abs(item.spin) * 100, item === tugged && mouse ? 0 : Math.max(Math.abs(item.yaw), Math.abs(item.pitch)) * 500);
     }
     // Rest once nothing has moved for a while.
     calm = motion < 1.5 ? calm + 1 : 0;
-    if (isVisible && calm < 30) frame = requestAnimationFrame(tick);
+    if (isVisible && calm < (isLight ? 1 : 30)) frame = requestAnimationFrame(tick);
   }
 
   function wake(): void {
-    if (isStill || !isVisible) return;
+    if (isStill || !isVisible || lines.every((line) => line.isDone)) return;
     calm = 0;
     if (frame) return;
     last = performance.now();
@@ -295,7 +322,7 @@ export function enableStrings(root: HTMLElement): void {
   }
   const itemOf = (target: EventTarget | null) => (target as Element | null)?.closest?.<HTMLElement>('.js-strings-item') ?? null;
 
-  stage.addEventListener('pointermove', (event) => {
+  if (!isLight) stage.addEventListener('pointermove', (event) => {
     const box = stage.getBoundingClientRect();
     const next = { x: event.clientX - box.left, y: event.clientY - box.top };
     if (event.pointerType === 'mouse') hold(itemOf(event.target));
@@ -318,7 +345,8 @@ export function enableStrings(root: HTMLElement): void {
     const element = itemOf(event.target);
     if (!element?.querySelector(':focus-visible')) return;
     const line = lines.find((other) => other.items.some((item) => item.element === element))!;
-    if (line.time < SLIDE + line.items.length * STAGGER) { finish(line); draw(line); }
+    if (line.time < SLIDE + line.items.length * STAGGER) { finish(line); drawItems(line); }
+    if (isLight) return;
     hold(element);
     wake();
   });

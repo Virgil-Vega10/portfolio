@@ -9,7 +9,7 @@
 .is-strung .c-strings__drawing { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color-on-dark-muted); }
 .is-strung .c-strings__list { display: block; padding: 0; }
 /* The script moves each item by the middle of its top edge, where the peg holds it. */
-.is-strung .c-strings__item { position: absolute; inset: 0 auto auto 0; margin-inline-start: calc(var(--item-width) / -2); transform-origin: 50% 0; will-change: transform; pointer-events: auto; transition: z-index 0s 0.25s; }
+.is-strung .c-strings__item { position: absolute; inset: 0 auto auto 0; margin-inline-start: calc(var(--item-width) / -2); transform-origin: 50% 0; pointer-events: auto; transition: z-index 0s 0.25s; }
 .is-strung .c-strings__item::before {
   content: '';
   position: absolute;
@@ -20,13 +20,21 @@
   background: linear-gradient(90deg, #d9b98a 45%, #a98455 45% 55%, #c9a877 55%);
   transition: opacity 0.25s;
 }
-.is-strung .c-strings__item:is(:hover, :focus-within)::before { opacity: 0; }
 
-.c-strings__item:is(:hover, :focus-within) { z-index: 2; transition-delay: 0s; }
-.c-strings .c-polaroid { transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1); }
-.c-strings__item:is(:hover, :focus-within) .c-polaroid { transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) scale(var(--grown-scale)); }
-.c-strings .c-polaroid__print { transition: opacity 0.2s; }
-.c-strings__item:is(:hover, :focus-within) .c-polaroid__print { opacity: 1; }
-/* A tap opens the website, so nothing needs to grow first. */
-@media (hover: none) { .c-strings { --grown-scale: 1; } .c-strings .c-polaroid__print { font-size: 0.45rem; opacity: 1; } }
+/* With a mouse, a polaroid grows when it is pointed at. */
+@media (hover: hover) and (pointer: fine) {
+  .is-strung .c-strings__item { will-change: transform; }
+  .is-strung .c-strings__item:is(:hover, :focus-within)::before { opacity: 0; }
+  .c-strings__item:is(:hover, :focus-within) { z-index: 2; transition-delay: 0s; }
+  .c-strings .c-polaroid { transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1); }
+  .c-strings__item:is(:hover, :focus-within) .c-polaroid { transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) scale(var(--grown-scale)); }
+  .c-strings .c-polaroid__print { transition: opacity 0.2s; }
+  .c-strings__item:is(:hover, :focus-within) .c-polaroid__print { opacity: 1; }
+}
+/* On a touch screen nothing grows: a tap opens the website. Only what moves gets a layer. */
+@media (hover: none), (pointer: coarse) {
+  .is-strung .c-strings__item.is-moving { will-change: transform; }
+  .c-strings .c-polaroid { -webkit-tap-highlight-color: transparent; }
+  .c-strings .c-polaroid__print { font-size: 0.45rem; opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) { .c-strings .c-polaroid { transition: none; } }

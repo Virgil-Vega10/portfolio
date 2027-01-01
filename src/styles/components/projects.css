@@ -39,18 +39,12 @@
   .c-projects__box:nth-child(3n) { grid-column: 15 / span 6; }
 }
 
-/* As a box comes into view, the dark color runs down over it and off at the bottom, and leaves it filled in. */
-.c-projects__box { --wait: 0s; }
-.c-projects__box::before { content: ""; position: absolute; inset: -1px; z-index: 2; background: var(--color-surface-dark); transform: scaleY(0); pointer-events: none; }
+/* After the title has started (see projects.ts), pencil grey runs down over each box and off at the bottom, and leaves it filled in. */
+.c-projects__box::before { content: ""; position: absolute; inset: -1px; z-index: 2; background: var(--color-pencil); transform: scaleY(0); pointer-events: none; }
 .c-projects__box.is-waiting { border-color: transparent; }
 .c-projects__box.is-waiting > * { opacity: 0; }
-.c-projects__box.is-playing::before { animation: fill-and-leave 1.2s var(--wait) cubic-bezier(0.77, 0, 0.175, 1) backwards; }
-/* Halfway, when it is all dark. */
-.c-projects__box.is-playing { animation: show-border 1ms calc(var(--wait) + 0.6s) backwards; }
-.c-projects__box.is-playing > * { animation: fade-in 1ms calc(var(--wait) + 0.6s) backwards; }
-@media (min-width: 48rem) and (max-width: 65.99rem) { .c-projects__box:nth-child(even) { --wait: 0.2s; } }
-@media (min-width: 66rem) {
-  .c-projects__box:nth-child(3n + 2) { --wait: 0.2s; }
-  .c-projects__box:nth-child(3n) { --wait: 0.4s; }
-}
+.c-projects__box.is-playing::before { animation: fill-and-leave 1.2s cubic-bezier(0.77, 0, 0.175, 1) backwards; }
+/* Halfway, when it is all grey. */
+.c-projects__box.is-playing { animation: show-border 1ms 0.6s backwards; }
+.c-projects__box.is-playing > * { animation: fade-in 1ms 0.6s backwards; }
 @media (prefers-reduced-motion: reduce) { .c-projects :is(.c-projects__picture, .c-projects__picture::after, .c-projects__name, .c-projects__text) { transition: none; } }

@@ -7,7 +7,7 @@ const { title, text, email, send, thanks, endpoint } = Astro.props;
 const [before, linked, after] = text.split(/[[\]]/);
 ---
 {/* A form drawn on the hero's graph paper: every edge lies on one of its lines. */}
-<section id="contact" class="o-graph-paper c-contact js-drawn js-contact">
+<section id="contact" class="o-graph-paper c-contact js-contact">
   <div class="o-graph-paper__sheet c-contact__sheet">
     <h2 class="o-graph-paper__title"><Blueprint text={title} /></h2>
     <p class="c-contact__text">{before}{linked && (email ? <a href={`mailto:${email}`}>{linked}</a> : linked)}{after}</p>
@@ -32,6 +32,7 @@ const [before, linked, after] = text.split(/[[\]]/);
   </div>
   <script>
     import { prepareContact } from '../scripts/contact';
-    document.querySelectorAll<HTMLElement>('.js-contact').forEach(prepareContact);
+    import { drawOnView } from '../scripts/draw-on-view';
+    document.querySelectorAll<HTMLElement>('.js-contact').forEach((section) => { drawOnView(section); prepareContact(section); });
   </script>
 </section>
