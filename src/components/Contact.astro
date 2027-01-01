@@ -1,0 +1,37 @@
+---
+import Blueprint from './Blueprint.astro';
+
+interface Props { title: string; text: string; email?: string; send: string; thanks: string; endpoint?: string }
+const { title, text, email, send, thanks, endpoint } = Astro.props;
+// The words in [square brackets] link to the email address, once there is one.
+const [before, linked, after] = text.split(/[[\]]/);
+---
+{/* A form drawn on the hero's graph paper: every edge lies on one of its lines. */}
+<section id="contact" class="o-graph-paper c-contact js-drawn js-contact">
+  <div class="o-graph-paper__sheet c-contact__sheet">
+    <h2 class="o-graph-paper__title"><Blueprint text={title} /></h2>
+    <p class="c-contact__text">{before}{linked && (email ? <a href={`mailto:${email}`}>{linked}</a> : linked)}{after}</p>
+    <form class="c-contact__form js-contact-form" method="post" action={endpoint || undefined} data-thanks={thanks}>
+      <label class="c-contact__field c-contact__field--half">
+        <span class="c-contact__label">Name</span>
+        <input class="c-contact__input" type="text" name="name" autocomplete="name" required />
+      </label>
+      <label class="c-contact__field c-contact__field--half">
+        <span class="c-contact__label">Email</span>
+        <input class="c-contact__input" type="email" name="email" autocomplete="email" required />
+      </label>
+      <label class="c-contact__field c-contact__field--tall">
+        <span class="c-contact__label">What can I help you with?</span>
+        <textarea class="c-contact__input" name="message" required></textarea>
+      </label>
+      {/* People never see this one, so only bots fill it in. */}
+      <input class="c-contact__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="c-contact__status js-contact-status" role="status"></p>
+      <button class="c-contact__send js-contact-send" type="submit">&gt; <span class="c-contact__send-label">{send}</span></button>
+    </form>
+  </div>
+  <script>
+    import { prepareContact } from '../scripts/contact';
+    document.querySelectorAll<HTMLElement>('.js-contact').forEach(prepareContact);
+  </script>
+</section>

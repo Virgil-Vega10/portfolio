@@ -1,0 +1,32 @@
+---
+import Blueprint from './Blueprint.astro';
+
+interface Props { title: string; boxes: { name: string; text?: string; image: string; url?: string }[] }
+const { title, boxes } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{/* Shares its sheet of graph paper with the contact form above it. */}
+<section id="projects" class="o-graph-paper c-projects js-drawn">
+  <div class="o-graph-paper__sheet c-projects__sheet">
+    <h2 class="o-graph-paper__title"><Blueprint text={title} oneLine /></h2>
+    <div class="c-projects__list">
+      {boxes.map(({ name, text, image, url }) => {
+        const Box = url ? 'a' : 'div';
+        const away = url?.startsWith('http') && { target: '_blank', rel: 'noopener' };
+        return (
+          <Box class="c-projects__box js-project" href={url || undefined} {...away}>
+            <h3 class="c-projects__name">{name}</h3>
+            {text && <p class="c-projects__text">{text}</p>}
+            <div class="c-projects__picture"><img class="c-projects__image" src={base + image} alt="" width="1200" height="960" loading="lazy" decoding="async" /></div>
+          </Box>
+        );
+      })}
+    </div>
+  </div>
+  <script>
+    import { drawOnView } from '../scripts/draw-on-view';
+    import { openInTheMiddle } from '../scripts/projects';
+    document.querySelectorAll<HTMLElement>('.js-drawn').forEach(drawOnView);
+    openInTheMiddle(document.querySelectorAll('.js-project'));
+  </script>
+</section>

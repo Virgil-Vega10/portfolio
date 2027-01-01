@@ -17,7 +17,8 @@ const isStaging = process.env.STAGING === 'true';
     <link rel="icon" href="data:,">
   </head>
   <body>
-    <main><slot /></main>
+    <main class="o-page"><slot /></main>
+    <slot name="footer" />
     <script>
       import { smoothScroll } from '../scripts/smooth-scroll';
       smoothScroll();

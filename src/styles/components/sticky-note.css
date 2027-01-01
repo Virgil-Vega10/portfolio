@@ -1,5 +1,5 @@
 /* A paper note, stuck on by its top edge: the bottom comes off a little. */
-.c-sticky-note { position: relative; width: min(100%, 20rem); perspective: 900px; perspective-origin: 50% 30%; rotate: -3deg; transition: z-index 0s 0.4s; }
+.c-sticky-note { position: relative; width: min(var(--note-width, 100%), 20rem); perspective: 900px; perspective-origin: 50% 30%; rotate: -3deg; transition: z-index 0s 0.4s; }
 .c-sticky-note:nth-child(even) { rotate: 2.5deg; }
 .c-screen__notes--right .c-sticky-note { rotate: 2deg; }
 .c-screen__notes--right .c-sticky-note:nth-child(even) { rotate: -1.5deg; }

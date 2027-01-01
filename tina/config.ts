@@ -128,6 +128,58 @@ export default defineConfig({
               },
             ],
           },
+          {
+            type: 'object',
+            name: 'footer',
+            label: 'Footer',
+            fields: [
+              { type: 'string', name: 'tagline', label: 'Line under the logo', required: true },
+              { type: 'string', name: 'signoff', label: 'End of the copyright line', required: true },
+              {
+                type: 'object',
+                name: 'links',
+                label: 'Links',
+                list: true,
+                fields: [
+                  { type: 'string', name: 'label', label: 'Name', required: true },
+                  { type: 'string', name: 'url', label: 'Web address', required: true },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'object',
+            name: 'projects',
+            label: 'Side projects',
+            fields: [
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              {
+                type: 'object',
+                name: 'boxes',
+                label: 'Boxes',
+                list: true,
+                fields: [
+                  { type: 'string', name: 'name', label: 'Name', required: true },
+                  { type: 'string', name: 'text', label: 'Text' },
+                  { type: 'image', name: 'image', label: 'Picture' },
+                  { type: 'string', name: 'url', label: 'Link' },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'object',
+            name: 'contact',
+            label: 'Contact form',
+            fields: [
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              { type: 'string', name: 'text', label: 'Text', required: true, ui: { component: 'textarea' } },
+              { type: 'string', name: 'email', label: 'Email address' },
+              { type: 'string', name: 'send', label: 'Button', required: true },
+              { type: 'string', name: 'thanks', label: 'Message once it is sent', required: true },
+              { type: 'string', name: 'endpoint', label: 'Form address' },
+            ],
+          },
         ],
       },
       {

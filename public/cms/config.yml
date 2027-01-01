@@ -29,7 +29,7 @@ collections:
             widget: object
             fields:
               - { name: label, label: Label, widget: string }
-              - { name: url, label: Goes to, widget: string, hint: "A web address, mailto: plus an email address, or #contact for the end of the services." }
+              - { name: url, label: Goes to, widget: string, hint: "A web address, mailto: plus an email address, or #contact for the contact form." }
           - name: about
             label: Cream card
             widget: object
@@ -142,6 +142,46 @@ collections:
                   - { name: from, label: Country, widget: string, required: false }
                   - { name: stars, label: Stars, widget: number, value_type: int, min: 1, max: 5, required: false }
                   - { name: text, label: Review, widget: text, required: false }
+          - name: footer
+            label: Footer
+            widget: object
+            fields:
+              - { name: tagline, label: Line under the logo, widget: string, hint: "32 letters at most." }
+              - { name: signoff, label: End of the copyright line, widget: string }
+              - name: links
+                label: Links
+                label_singular: Link
+                widget: list
+                summary: "{{label}}"
+                hint: The email address above them comes from the contact form.
+                fields:
+                  - { name: label, label: Name, widget: string }
+                  - { name: url, label: Web address, widget: string }
+          - name: projects
+            label: Side projects
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string, hint: "It takes one line: 16 letters at most." }
+              - name: boxes
+                label: Boxes
+                label_singular: Box
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: text, label: Text, widget: string, required: false, hint: "One short line." }
+                  - { name: image, label: Picture, widget: image, media_folder: /public/uploads/projects, public_folder: /uploads/projects, hint: "About 1080 by 1440. Only its middle shows until someone hovers over the box." }
+                  - { name: url, label: Link, widget: string, required: false }
+          - name: contact
+            label: Contact form
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string, hint: "It takes two lines." }
+              - { name: text, label: Text, widget: text, hint: "The words in [square brackets] link to the email address." }
+              - { name: email, label: Email address, widget: string, required: false, hint: "Everyone can see it on the site. Without one, there is no link." }
+              - { name: send, label: Button, widget: string }
+              - { name: thanks, label: Message once it is sent, widget: string }
+              - { name: endpoint, label: Form address, widget: string, required: false, hint: "Where messages are sent: a web address from a form service. Until it is filled in, the form cannot send." }
 
   - name: sites
     label: Websites and blogs

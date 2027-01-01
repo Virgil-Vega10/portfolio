@@ -22,12 +22,15 @@ for (const note of notes) {
   column.notes.push(note);
   column.height += Math.max(16, 10 + note.text.length / 21) / (column.side === 'below' ? 2 : 1);
 }
+// In one column, on small screens, they take turns left and right across all three lists.
+const inOrder = columns.flatMap((column) => column.notes);
 const COLORS = ['yellow', 'pink', 'green', 'blue'];
 const SHORT = 90; // letters: these reviews are written larger
 ---
 {/* A computer screen that fills the section: a note, the bubbles over it, and sticky notes
     on the glass. */}
-<section id="reviews" class="c-screen js-dark js-lift-area">
+<section id="reviews" class="o-beneath o-beneath--dim c-screen-section js-dark js-pin-tall js-lift-area">
+  <div class="o-beneath__pin"><div class="c-screen">
   <div class="c-screen__window">
     <p class="c-screen__bar" aria-hidden="true">
       <span>{file}</span>
@@ -42,7 +45,7 @@ const SHORT = 90; // letters: these reviews are written larger
   {columns.filter((column) => column.notes.length).map((column) => (
     <ul class={`c-screen__notes c-screen__notes--${column.side}`} role="list">
       {column.notes.map((note, i) => (
-        <li class:list={['c-sticky-note js-lift', `c-sticky-note--${COLORS[(column.color + i * 2) % COLORS.length]}`, note.text.length <= SHORT && 'c-sticky-note--short']}>
+        <li class:list={['c-screen__note c-sticky-note js-lift', inOrder.indexOf(note) % 2 && 'c-screen__note--right', `c-sticky-note--${COLORS[(column.color + i * 2) % COLORS.length]}`, note.text.length <= SHORT && 'c-sticky-note--short']}>
           <figure class="c-sticky-note__paper">
             <blockquote class="c-sticky-note__text">{note.text}</blockquote>
             <figcaption class="c-sticky-note__name">
@@ -54,6 +57,7 @@ const SHORT = 90; // letters: these reviews are written larger
       ))}
     </ul>
   ))}
+  </div></div>
   <script>
     import { blowBubbles } from '../scripts/bubbles';
     import { liftNotes } from '../scripts/lift';

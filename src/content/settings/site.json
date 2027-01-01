@@ -200,5 +200,62 @@
         "text": "Virgil is my go to person for all webflow needs, he is awesome. I highly recommend him."
       }
     ]
+  },
+  "contact": {
+    "title": "How can I help you today?",
+    "text": "Fill out the form or send me an email at [virgil@virgilv.com]. I usually respond within 48 hours.",
+    "email": "virgil@virgilv.com",
+    "send": "Send it",
+    "thanks": "Got it, thank you. I’ll get back to you soon.",
+    "endpoint": ""
+  },
+  "projects": {
+    "title": "Side projects",
+    "boxes": [
+      {
+        "name": "Books",
+        "text": "Fictional, digital, print, and a special fourth thing.",
+        "image": "/uploads/projects/books.webp",
+        "url": ""
+      },
+      {
+        "name": "Games",
+        "text": "Video, board, card, and yeah.",
+        "image": "/uploads/projects/games.webp",
+        "url": ""
+      },
+      {
+        "name": "Road trip",
+        "text": "Join us on our adventures!",
+        "image": "/uploads/projects/travel.webp",
+        "url": "https://www.youtube.com/@meetthevegabonds"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "He’s never right, always left.",
+    "signoff": "Sincerely, Virgil",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/virgil.is.vega/"
+      },
+      {
+        "label": "Scratch",
+        "url": "https://scratch.mit.edu/users/team_vega/"
+      },
+      {
+        "label": "Wattpad",
+        "url": "https://www.wattpad.com/user/Team_Vega"
+      },
+      {
+        "label": "YouTube: road trip",
+        "url": "https://www.youtube.com/@meetthevegabonds"
+      },
+      {
+        "label": "YouTube: gaming",
+        "url": "https://www.youtube.com/@weareboredgaming"
+      }
+    ]
   }
 }

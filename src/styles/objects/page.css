@@ -1,0 +1,2 @@
+/* Everything but the footer. It lies on top of the footer, and slides up off it at the end. */
+.o-page { position: relative; z-index: 1; background: var(--color-surface); }

@@ -1,15 +1,22 @@
 // Hangs polaroids from strings that behave like real ones. Each string settles into a
-// curve from the design. What is simulated is how far it is from that curve: a wave
+// shape of its own. What is simulated is how far it is from that curve: a wave
 // equation with damping, on which the polaroids pull with their weight. Each polaroid
 // is a pendulum hanging from its string.
 
-// The curves, drawn on the design's section of 566 wide. Further strings repeat the
-// last two, mirrored.
+// The strings, on the design's section of 566 wide. Like any string between two nails they
+// hang in one bow, without bends: all that differs is how much higher or lower the right
+// end is, and how deep they sag. Each slopes only a little more or less than the one above
+// it, so that the gaps stay even. After the last, all but the first come back mirrored.
 const DESIGN_WIDTH = 566;
-const CURVES = [
-  'M0 172C100 187 240 190 325 159S480 96 566 56',
-  'M0 285C195 348 355 341 566 297',
-  'M0 416C110 431 190 444 285 444S470 434 566 427',
+const SHAPES = [
+  { drop: -116, sag: 45 }, // climbs to the right, past the text
+  { drop: -76, sag: 62 },
+  { drop: -38, sag: 36 },
+  { drop: 4, sag: 56 },
+  { drop: 40, sag: 30 },
+  { drop: 22, sag: 60 },
+  { drop: 48, sag: 38 },
+  { drop: 66, sag: 54 },
 ];
 
 const STEP = 1 / 240; // seconds per step of the simulation
@@ -28,6 +35,7 @@ const TURN_SPEED = 7; // per second, how quickly
 const TUG_REACH = 420; // px
 const SLIDE = 1.5; // seconds a polaroid takes to its place
 const STAGGER = 0.16;
+const END = 108; // px below the last polaroids
 const EDGE = 28; // px that a grown polaroid keeps from the edge of the screen
 
 interface Item {
@@ -48,23 +56,9 @@ interface Line {
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
-/** The height of a curve at evenly spaced points from left to right. */
-function sample(d: string, count: number): number[] {
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', d);
-  const length = path.getTotalLength();
-  const points = Array.from({ length: 201 }, (_, index) => path.getPointAtLength((length * index) / 200));
-  let at = 1;
-  return Array.from({ length: count }, (_, index) => {
-    const x = (DESIGN_WIDTH * index) / (count - 1);
-    while (at < 200 && points[at].x < x) at += 1;
-    const [a, b] = [points[at - 1], points[at]];
-    return a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x || 1);
-  });
-}
-
 export function enableStrings(root: HTMLElement): void {
   const stage = root.parentElement!;
+  const cover = root.closest('section')?.previousElementSibling; // may still lie over this one
   const drawing = root.querySelector<SVGSVGElement>('.js-strings-drawing')!;
   const elements = [...root.querySelectorAll<HTMLElement>('.js-strings-item')];
   const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,35 +103,38 @@ export function enableStrings(root: HTMLElement): void {
     const perLine = Math.max(2, Math.floor(width / (itemWidth * 1.18)));
     const count = Math.ceil(elements.length / perLine);
     const nodes = clamp(Math.round(width / NODE), 16, 90) + 1;
-    const unit = Math.min(width, 1440) / DESIGN_WIDTH;
-    const room = itemHeight * 1.32; // between strings
+    const unit = clamp(width, 480, 1440) / DESIGN_WIDTH;
+    const room = itemHeight * 1.3; // between strings, where they are closest
     const top = stage.getBoundingClientRect().top;
+
+    // How far each is below or above its average height, at every point.
+    const shapes = Array.from({ length: count }, (_, index) => {
+      const others = SHAPES.length - 1;
+      const { drop, sag } = SHAPES[index && 1 + ((index - 1) % others)];
+      const side = index && Math.floor((index - 1) / others) % 2 ? -1 : 1;
+      return Array.from({ length: nodes }, (_, node) => {
+        const t = node / (nodes - 1);
+        return (side * drop * (t - 0.5) + sag * (4 * t * (1 - t) - 2 / 3)) * unit;
+      });
+    });
+    // All strings are equally far apart on average: as far as the tightest spot needs.
+    const gap = Math.max(...shapes.map((shape, index) => (index ? room - Math.min(...shape.map((y, node) => y - shapes[index - 1][node])) : 0)));
+
+    // The first one stays clear of the text, and of the top.
+    let shift = 40 - Math.min(...shapes[0]);
+    stage.querySelectorAll('.js-strings-clear').forEach((element) => {
+      const box = element.getBoundingClientRect();
+      shapes[0].forEach((y, node) => {
+        const x = (width * node) / (nodes - 1);
+        if (x > box.left - 20 && x < box.right + 20) shift = Math.max(shift, box.bottom - top + Math.max(72, 42 * unit) - y);
+      });
+    });
 
     drawing.replaceChildren();
     lines = [];
-    let shift = 0;
     let used = 0;
     for (let index = 0; index < count; index += 1) {
-      const isExtra = index >= CURVES.length;
-      let curve = sample(CURVES[isExtra ? 1 + ((index - 1) % 2) : index], nodes).map((y) => y * unit);
-      if (isExtra && Math.floor((index - 1) / 2) % 2) curve.reverse();
-
-      if (index === 0) {
-        // Stay clear of the text.
-        stage.querySelectorAll('.js-strings-clear').forEach((element) => {
-          const box = element.getBoundingClientRect();
-          curve.forEach((y, node) => {
-            const x = (width * node) / (nodes - 1);
-            if (x > box.left - 20 && x < box.right + 20) shift = Math.max(shift, box.bottom - top + 48 - y);
-          });
-        });
-      } else {
-        const above = lines[index - 1].curve;
-        const gap = Math.min(...curve.map((y, node) => y + shift - above[node]));
-        if (isExtra) shift += Math.max(room, 113 * unit) - gap;
-        else shift += Math.max(0, room - gap);
-      }
-      curve = curve.map((y) => y + shift);
+      const curve = shapes[index].map((y) => y + shift + gap * index);
 
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       drawing.append(path);
@@ -161,7 +158,7 @@ export function enableStrings(root: HTMLElement): void {
     }
 
     const lowest = Math.max(...lines[lines.length - 1].curve);
-    stage.style.minHeight = `${Math.round(lowest + itemHeight + 58 * unit)}px`;
+    stage.style.minHeight = `${Math.round(lowest + itemHeight + END)}px`;
     lines.forEach(draw);
     wake();
   }
@@ -253,12 +250,14 @@ export function enableStrings(root: HTMLElement): void {
     if (steps < 1) { frame = requestAnimationFrame(tick); return; }
     last = now;
     const top = stage.getBoundingClientRect().top;
+    const covered = cover?.getBoundingClientRect().bottom ?? 0; // down to here
     findTugged();
 
     let motion = 0;
     for (const line of lines) {
       const y = top + line.curve[0];
-      if (line.time < 0 && y < innerHeight * 0.8) line.time = 0;
+      // The polaroids wait until they can be seen.
+      if (line.time < 0 && y < innerHeight * (covered > 0 ? 1 : 0.8) && y + itemHeight * 0.4 > covered) line.time = 0;
       if (line.time < 0 || y < -innerHeight || y > innerHeight * 2) continue;
       for (let count = 0; count < steps; count += 1) step(line);
       draw(line);

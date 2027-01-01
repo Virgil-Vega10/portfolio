@@ -1,0 +1,46 @@
+/* Graph paper in the dark. It stays at the bottom of the screen, beneath the rest of the page. */
+.c-footer {
+  --color-grid: rgb(255 255 255 / 0.16);
+  position: sticky;
+  z-index: 0;
+  inset-block-end: 0;
+  overflow: clip;
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark);
+}
+.c-footer__sheet { --above: 2; --below: 1; --logo-height: calc(var(--square) * 1.5); min-height: 0; }
+.c-footer__logo { grid-area: 1 / 1 / span 2 / -1; align-self: end; justify-self: start; color: inherit; }
+.c-footer__logo:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+/* Four letters to a square, standing on a line of the paper. */
+.c-footer__tagline { grid-area: 3 / 1 / auto / -1; margin: 0; padding-block-start: calc(var(--square) * 0.6); font-family: var(--font-code); font-size: calc(var(--square) / 2.4); line-height: 1.2; white-space: nowrap; }
+/* Half the width each, and a square for every link: enough for a thumb. */
+.c-footer__nav { --row: var(--square); grid-area: 5 / 1 / span 7 / span 4; }
+.c-footer__nav + .c-footer__nav { grid-column: 5 / -1; }
+.c-footer__label { margin: 0; color: var(--color-on-dark-muted); font-family: var(--font-code); font-size: 0.8125rem; line-height: var(--row); }
+.c-footer__links { margin: 0; padding: 0; list-style: none; }
+.c-footer__link { display: block; width: fit-content; color: inherit; line-height: var(--row); text-decoration: none; white-space: nowrap; }
+/* As in the prompt links, the underline grows from the first letter to the last. */
+.c-footer__underline { padding-block-end: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s ease-out; }
+.c-footer__link:is(:hover, :focus-visible) .c-footer__underline { background-size: 100% 1px; }
+.c-footer__line { display: flex; grid-row: 13; grid-column: 1 / -1; align-items: center; justify-content: space-between; margin: 0; border-block-start: 1px solid rgb(255 255 255 / 0.5); color: var(--color-on-dark-muted); font-family: var(--font-code); font-size: 0.875rem; }
+.c-footer__signoff { color: var(--color-on-dark); }
+
+@media (min-width: 48rem) {
+  .c-footer__nav { --row: calc(var(--square) / 2); grid-row: 5 / span 4; }
+  .c-footer__line { grid-row: 10; }
+}
+/* The links beside the logo. */
+@media (min-width: 66rem) {
+  .c-footer__sheet { --above: 3; --logo-height: calc(var(--square) * 2); }
+  .c-footer__nav { grid-area: 1 / 13 / span 4 / span 4; }
+  .c-footer__nav + .c-footer__nav { grid-column: 17 / -1; }
+  .c-footer__line { grid-row: 6; }
+}
+@media (prefers-reduced-motion: reduce) { .c-footer__underline { transition: none; } }
+
+/* It comes up more slowly than the page that uncovers it, like the other sections. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .c-footer__sheet { --scroller: scroll(root); animation: settle linear both; animation-timeline: var(--scroller); animation-range: calc(100% - 60svh) 100%; }
+  }
+}

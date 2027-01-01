@@ -1,11 +1,12 @@
 ---
 // Drafts a phrase like a technical drawing: guide lines and simple shapes, then
 // outlines, then each letter fills up. It takes two lines, split at the space
-// nearest its middle. The outlines are Red Hat Mono, at 1000 units per em.
+// nearest its middle, or one. The outlines are Red Hat Mono, at 1000 units per em.
 import font from '../assets/red-hat-mono-outlines.json';
 
 interface Props {
   text: string;
+  oneLine?: boolean;
 }
 const LINE_HEIGHT = 1200; // two letter widths, so both lines sit on the hero's graph paper
 const BASELINE = 960; // from the top of a line: hero.css uses it too
@@ -13,7 +14,7 @@ const BASELINE = 960; // from the top of a line: hero.css uses it too
 const text = Astro.props.text.trim();
 const middle = (text.length - 1) / 2;
 const spaces = [...text].flatMap((letter, i) => (letter === ' ' ? [i] : []));
-const split = spaces.length
+const split = spaces.length && !Astro.props.oneLine
   ? spaces.reduce((best, next) => (Math.abs(next - middle) < Math.abs(best - middle) ? next : best))
   : text.length;
 const lines = [text.slice(0, split), text.slice(split + 1)].filter(Boolean);

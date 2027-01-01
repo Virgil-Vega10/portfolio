@@ -1,0 +1,30 @@
+/* The graph paper of the hero, for whole sections. The sheet is a whole number of squares
+   wide, and everything on it is measured in squares, so all edges lie on its lines. It is a
+   whole number of squares high too: the lines run on into a next section with the same paper. */
+.o-graph-paper { container-type: inline-size; position: relative; z-index: 1; background: var(--color-surface); }
+.o-graph-paper__sheet {
+  --color-line: var(--color-pencil-light);
+  --columns: 8;
+  --above: 2; /* empty squares */
+  --below: 2;
+  --square: round(down, min((100cqw - 2.5rem) / var(--columns), 3.75rem), 1px);
+  --left: round(down, (100cqw - var(--columns) * var(--square)) / 2, 1px);
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--square));
+  grid-auto-rows: var(--square);
+  align-content: start;
+  min-height: round(up, 100svh + 2px, var(--square));
+  padding: calc(var(--above) * var(--square)) 0 calc(var(--below) * var(--square)) var(--left);
+  background:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-position: var(--left) 0;
+  background-size: var(--square) var(--square);
+}
+/* Two in a row overlap by a pixel, or a sliver of what is behind them could show. */
+.o-graph-paper:has(+ .o-graph-paper) { padding-block-end: 1px; }
+.o-graph-paper + .o-graph-paper { margin-block-start: -1px; }
+@media (min-width: 48rem) { .o-graph-paper__sheet { --columns: 12; } }
+@media (min-width: 66rem) { .o-graph-paper__sheet { --columns: 20; } }
+/* As in the hero: two letters to a square, and both lines stand on a line of the paper. */
+.o-graph-paper__title { grid-area: 1 / 1 / span 2 / -1; padding-block-start: calc(var(--square) * 0.2); font-size: calc(var(--square) / 1.2); line-height: 1; letter-spacing: 0; }

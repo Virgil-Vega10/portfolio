@@ -23,15 +23,19 @@ function glideTo(y: number): void {
   else window.scrollTo(0, y);
 }
 
-/** Where on the page something is. Sections stick to the screen and drift while they are
-    covered, so this adds up heights instead of asking where they are right now. */
+/** How much of the page a section takes up: less than its height when it starts beneath the
+    one before it. */
+export const lengthOf = (section: HTMLElement) => section.offsetHeight + parseFloat(getComputedStyle(section).marginTop);
+
+/** Where on the page something is, once nothing covers it any more. Sections stick to the
+    screen and drift while they are covered, so this adds up heights instead of asking where they are right now. */
 export function placeOf(target: HTMLElement): number {
   const section = target.closest<HTMLElement>('main > section');
   if (!section) return 0;
   let y = -parseFloat(getComputedStyle(target).scrollMarginTop);
   for (let el: HTMLElement | null = target; el && el !== section; el = el.offsetParent as HTMLElement | null) y += el.offsetTop;
   for (let el = section.previousElementSibling; el; el = el.previousElementSibling) {
-    if (el.matches('section')) y += (el as HTMLElement).offsetHeight;
+    if (el.matches('section')) y += lengthOf(el as HTMLElement);
   }
   return Math.max(0, y);
 }

@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import { places } from '../lib/places';
+
+interface Link { label: string; url: string }
+interface Props { tagline: string; signoff: string; email?: string; links: Link[] }
+const { tagline, signoff, email, links } = Astro.props;
+const elsewhere = [...(email ? [{ label: email, url: `mailto:${email}` }] : []), ...links];
+const lists = [{ name: 'On this page', links: places }, { name: 'Find me', links: elsewhere }];
+---
+<footer class="o-graph-paper c-footer">
+  <div class="o-graph-paper__sheet c-footer__sheet">
+    <a class="c-footer__logo" href="#" aria-label="Virgil V, back to the top"><Logo /></a>
+    <p class="c-footer__tagline">{tagline}</p>
+    {lists.map(({ name, links }) => (
+      <nav class="c-footer__nav" aria-label={name}>
+        <p class="c-footer__label">{name}</p>
+        <ul class="c-footer__links">
+          {links.map(({ label, url }) => <li><a class="c-footer__link" href={url} {...(url.startsWith('http') && { target: '_blank', rel: 'noopener' })}><span class="c-footer__underline">{label}</span></a></li>)}
+        </ul>
+      </nav>
+    ))}
+    <p class="c-footer__line"><span>© {new Date().getFullYear()} Virgil V</span> <span class="c-footer__signoff">{signoff}</span></p>
+  </div>
+</footer>

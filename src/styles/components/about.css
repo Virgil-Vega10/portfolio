@@ -1,9 +1,9 @@
-/* A cream card that slides up over the hero, then stays while the next one covers it. */
+/* A cream card that slides up over the hero, then off the development room beneath it. */
 .c-about {
   container-type: inline-size;
   overflow-x: clip; /* tilted scraps of the collage may reach past a phone's edge */
   position: relative;
-  z-index: 1;
+  z-index: 2;
   background: var(--color-surface-warm);
 }
 /* The words always span the width, and the letters of the last one spread out to fill it.
@@ -46,16 +46,7 @@
   .c-about__text { place-self: end; max-width: 25.6em; font-size: clamp(1rem, var(--width) * 0.017, 1.125rem); line-height: 1.25; }
 }
 
-/* On shorter screens the text may not fit, so nothing stays put there. */
-@media (min-height: 36rem) { .c-about { position: sticky; inset-block-start: calc(var(--pin-offset, 0px) - 1px); } } /* -1px hides a sliver of the hero */
-
-/* What is covered drifts up more slowly than the section that covers it, from the moment
-   that section enters the screen. */
-@media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
-  @supports (timeline-scope: --cover) {
-    :root { timeline-scope: --cover, --room-cover, --directory-cover; } /* the others are for the sections after it */
-    .c-about + * { view-timeline-name: --cover; }
-    /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
-    .c-about__inner { --scroller: --cover; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }
-  }
-}
+/* Sections that uncover or cover another one tell how far along they are. The scope lets
+   the other section follow it. */
+:root { timeline-scope: --about, --services, --contact; }
+.c-about { view-timeline-name: --about; }

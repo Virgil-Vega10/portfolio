@@ -1,10 +1,10 @@
-/* Slides over the cream card, then stays while the yellow pages cover it. */
+/* Lies beneath the cream card, which slides off it: see objects/beneath.css. */
 .c-dark-section {
+  --reveal: --about;
   container-type: inline-size;
   position: relative;
   z-index: 1;
   overflow-x: clip;
-  padding-block-end: var(--space-xl);
   background: linear-gradient(var(--color-room-top), var(--color-room-bottom));
   color: var(--color-on-dark);
 }
@@ -22,11 +22,13 @@
   .c-dark-section__text { margin-block-start: 1.375rem; line-height: 1.25; }
 }
 
-/* The same as the cream card before it: see about.css. */
+/* It stays while the yellow pages cover it. */
 @media (min-height: 36rem) { .c-dark-section { position: sticky; inset-block-start: calc(var(--pin-offset, 0px) - 1px); } }
+
+/* What is covered drifts up more slowly than the section that covers it, from the moment
+   that section enters the screen. */
 @media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
-  @supports (timeline-scope: --cover) {
-    .c-dark-section + * { view-timeline-name: --room-cover; }
-    .c-dark-section__stage { --scroller: --room-cover; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }
+  @supports (timeline-scope: --about) {
+    .c-dark-section__stage { --scroller: --services; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }
   }
 }

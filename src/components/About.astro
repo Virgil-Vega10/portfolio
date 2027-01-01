@@ -13,7 +13,7 @@ const { title, text, chat } = Astro.props;
 const words = title.trim().split(/\s+/);
 const last = words.pop() ?? '';
 ---
-<section id="about" class="c-about js-pin-tall">
+<section id="about" class="c-about">
   <div class="c-about__inner">
     <h2 class="c-about__title">
       <span class="u-visually-hidden">{title}</span>
@@ -23,9 +23,4 @@ const last = words.pop() ?? '';
     <div class="c-about__chat"><ChatTerminal {...(chat as ComponentProps<typeof ChatTerminal>)} /></div>
     <p class="c-about__text">{text}</p>
   </div>
-  {/* Inside, so the next section is the very next element, as about.css expects. */}
-  <script>
-    import { pinTall } from '../scripts/pin-tall';
-    document.querySelectorAll<HTMLElement>('.js-pin-tall').forEach(pinTall);
-  </script>
 </section>

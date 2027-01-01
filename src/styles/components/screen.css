@@ -1,4 +1,5 @@
-/* A computer screen that fills the section. */
+/* A computer screen that fills the section, beneath the yellow pages. */
+.c-screen-section { --reveal: --services; }
 .c-screen {
   display: grid;
   position: relative;
@@ -6,7 +7,7 @@
   align-content: center;
   justify-items: center;
   min-height: 100svh;
-  padding: 4rem 1.25rem var(--space-xl);
+  padding: 7rem 1.25rem;
   overflow: clip;
   background:
     radial-gradient(60% 45% at 78% 108%, var(--color-screen-glow), transparent),
@@ -27,6 +28,12 @@
 .c-screen__notes > * { pointer-events: auto; }
 .c-screen__bubbles + .c-screen__notes { margin-block-start: -5rem; }
 
+@media (max-width: 47.99rem) {
+  /* One column, with the notes stuck left and right in turn. */
+  .c-screen__notes { max-width: 38rem; }
+  .c-screen__note { --note-width: 82%; align-self: start; }
+  .c-screen__note--right { align-self: end; }
+}
 @media (min-width: 48rem) {
   .c-screen { grid-template: "window window" "left right" "below below" / 20rem 20rem; column-gap: 2.5rem; justify-content: center; }
   .c-screen__window { grid-area: window; }
@@ -40,15 +47,23 @@
     grid-template: "left window right" auto "left below right" 1fr / 20rem minmax(0, 1fr) 20rem;
     column-gap: clamp(0rem, 5vw - 3rem, 4rem);
     align-content: stretch;
-    padding: 2rem max(1.25rem, 4vw, (100vw - 112rem) / 2) var(--space-xl);
+    padding: 6rem max(1.25rem, 4vw, (100vw - 112rem) / 2) 10rem;
   }
   .c-screen__window { max-width: 36rem; margin-block-start: clamp(0rem, 8svh - 2rem, 4rem); }
   .c-screen__text { min-height: 15.5rem; }
   .c-screen .c-screen__notes { gap: 1.25rem; justify-content: space-between; margin-block-start: 0; }
-  .c-screen .c-screen__notes--left { padding-block-start: clamp(0rem, 6svh - 1.5rem, 3rem); }
-  .c-screen .c-screen__notes--right { padding-block-end: clamp(0rem, 10svh - 3rem, 5rem); }
+  .c-screen .c-screen__notes--left { padding-block-start: clamp(0rem, 6svh - 3rem, 3rem); }
+  .c-screen .c-screen__notes--right { padding-block-end: clamp(0rem, 10svh - 5rem, 5rem); }
   .c-screen .c-screen__notes--below { flex-wrap: nowrap; align-items: end; max-width: 48rem; }
   .c-screen__notes--below > * { max-width: 17.5rem; }
   .c-screen__notes--below > :nth-child(odd) { margin-block-end: clamp(1rem, 8svh - 2rem, 5rem); }
   .c-screen .c-sticky-note__paper { min-height: 13rem; }
+}
+
+/* It stays while the contact form covers it, like the development room: see dark-section.css. */
+@media (min-height: 36rem) { .c-screen-section { position: sticky; inset-block-start: calc(var(--pin-offset, 0px) - 1px); } }
+@media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --about) {
+    .c-screen { --scroller: --contact; animation: drift-up linear both; animation-timeline: var(--scroller); animation-range: entry 0% entry 100svh; }
+  }
 }

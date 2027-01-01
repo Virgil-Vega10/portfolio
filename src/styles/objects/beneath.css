@@ -1,0 +1,22 @@
+/* A section that lies beneath the one before it, and stays on the screen while that one
+   slides off. It starts a screen early, and is a screen taller to make up for it: that is
+   how far its contents stay put. The section before it has to fill the screen, lie on top
+   (z-index), and name the --reveal timeline used here as its view timeline. */
+.o-beneath { position: relative; z-index: 1; }
+
+/* On shorter screens the sections just follow each other. */
+@media (min-height: 36rem) {
+  .o-beneath { margin-block-start: -100svh; }
+  .o-beneath::after { content: ""; display: block; height: 100svh; }
+  .o-beneath__pin { position: sticky; inset-block-start: 0; }
+}
+
+/* It comes up more slowly than the section that uncovers it, and with --dim also lights up. */
+@media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --about) {
+    /* The variable stops the build from merging the timeline into the shorthand, which browsers reject. */
+    .o-beneath__pin { --scroller: var(--reveal); animation: settle linear both; animation-timeline: var(--scroller); animation-range: exit 0% exit 100%; }
+    .o-beneath--dim .o-beneath__pin { animation-name: settle, fade-in; }
+  }
+}
+.o-beneath--dim { background: var(--color-screen-deep); }

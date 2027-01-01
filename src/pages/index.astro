@@ -5,6 +5,9 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Directory from '../components/Directory.astro';
 import Screen from '../components/Screen.astro';
+import Footer from '../components/Footer.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
 import DarkSection from '../components/DarkSection.astro';
 import site from '../content/settings/site.json';
 ---
@@ -19,4 +22,7 @@ import site from '../content/settings/site.json';
   <DarkSection {...site.dark} link={site.link} />
   <Directory {...site.directory} link={site.link} />
   <Screen {...site.screen} />
+  <Contact {...site.contact} />
+  <Projects {...site.projects} />
+  <Footer slot="footer" {...site.footer} email={site.contact.email} />
 </Base>

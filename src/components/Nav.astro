@@ -1,16 +1,10 @@
 ---
+import { places } from '../lib/places';
 import Logo from './Logo.astro';
 import PromptLink from './PromptLink.astro';
 
 interface Props { link?: { label: string; url: string } }
 const { link } = Astro.props;
-const places = [
-  { label: 'About', url: '#about' },
-  { label: 'Work', url: '#work' },
-  { label: 'Services', url: '#services' },
-  { label: 'Reviews', url: '#reviews' },
-  { label: 'Contact', url: '#contact' },
-];
 ---
 <header class="c-nav js-nav">
   <a class="c-nav__logo" href="#" aria-label="Virgil V, back to the top"><Logo /></a>

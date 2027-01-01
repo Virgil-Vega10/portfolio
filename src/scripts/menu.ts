@@ -1,4 +1,4 @@
-import { placeOf } from './smooth-scroll';
+import { lengthOf, placeOf } from './smooth-scroll';
 
 /** The menu that grows out of its button. */
 export function prepareMenu(nav: HTMLElement): void {
@@ -37,13 +37,14 @@ export function prepareMenu(nav: HTMLElement): void {
 
   // The button has no background, so it turns white over dark sections, and stays out of
   // the way of the text until someone scrolls back up.
+  const page = document.querySelector('main')!; // the footer beneath it is dark too
   const dark = [...document.querySelectorAll<HTMLElement>('.js-dark')];
   let last = scrollY;
   const follow = () => {
     const at = scrollY + button.offsetTop + button.offsetHeight / 2;
-    button.classList.toggle('is-on-dark', dark.some((section) => {
+    button.classList.toggle('is-on-dark', at >= scrollY + page.getBoundingClientRect().bottom || dark.some((section) => {
       const top = placeOf(section);
-      return at >= top && at < top + section.offsetHeight;
+      return at >= top && at < top + lengthOf(section);
     }));
     if (Math.abs(scrollY - last) > 4 || scrollY < 80) {
       button.classList.toggle('is-away', scrollY > last && scrollY >= 80);
