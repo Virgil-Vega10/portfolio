@@ -19,8 +19,13 @@
 .c-directory__page { display: flex; background: var(--gutter), linear-gradient(var(--wash), var(--wash)), var(--worn), var(--color-directory); background-blend-mode: multiply, normal, multiply, normal; }
 .c-directory__inner { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1.25rem; mask: url("../../assets/textures/ink.webp") 0 0 / 210px; } /* the mask lets the paper through, like worn ink */
 .c-directory__header { padding-block-end: 0.5rem; border-block-end: 3px solid; font-family: var(--font-code); font-size: 0.875rem; line-height: 1.3; }
+.c-directory__page--right .c-directory__header { margin-block-end: 1rem; }
 .c-directory__title { padding-block: 2.5rem 1.75rem; font-family: var(--font-code); font-size: 1.75rem; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
-.c-directory__list { display: grid; flex: 1; padding: 0; list-style: none; }
+/* A category takes its share of the page by how many rows it has. */
+.c-directory__category { display: flex; flex: var(--rows) auto; flex-direction: column; }
+.c-directory__category + .c-directory__category { margin-block-start: 1.75rem; }
+.c-directory__heading { padding-block-end: 0.5rem; border-block-end: 3px solid; font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.c-directory__list { display: grid; flex: 1; margin-block-start: -1px; padding: 0; list-style: none; } /* its first line falls in that of the heading */
 
 .c-directory__entry { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0.875rem 0.25rem; border-block-start: 1px solid; line-height: 1.3; }
 .c-directory__icon { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
@@ -36,18 +41,10 @@
 .c-directory__entry--blue { --paper: rgb(24 24 136 / 0.85); --ink: var(--color-directory-light); border-color: transparent; }
 /* The line of a listing would double the edge of the ad above it. */
 .c-directory__entry--ad + .c-directory__entry:not(.c-directory__entry--ad) { border-block-start-color: transparent; }
-.c-directory__page--right .c-directory__entry:first-child:not(.c-directory__entry--ad) { border-block-start-color: transparent; }
 
 .c-directory__closing { margin-block: 0.75rem 0; padding: 1.5rem; border: 0.375rem solid; background: rgb(255 253 242 / 0.6); font-size: 1.25rem; font-weight: 700; line-height: 1.35; text-wrap: pretty; }
 
 .c-directory__reach { color: var(--color-accent); }
-
-/* Hovering over a service lets the others recede, once the ink on the screen is dry.
-   Those still without ink stay blank. */
-@media (hover: hover) {
-  .c-directory__entry { transition: opacity 0.5s, filter 0.5s; }
-  .c-directory.is-dry:has(.c-directory__entry:hover) .c-directory__entry:not(:hover, .is-blank) { opacity: 0.4; filter: blur(1.5px); }
-}
 
 /* Ink soaking into the paper: a few blots spread until they have run together. The line
    between the columns is ruled instead. */
@@ -71,7 +68,7 @@
   .c-directory__inner { max-width: 60rem; padding: 1.75rem 3rem var(--end) 2rem; }
   .c-directory__page--left { justify-content: flex-end; }
   .c-directory__page--right .c-directory__inner { padding-inline: 3rem 2rem; }
-  .c-directory__page--right .c-directory__header { margin-block-end: 1rem; text-align: end; }
+  .c-directory__page--right .c-directory__header { text-align: end; }
   .c-directory__title { font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
   .c-directory__closing { margin-block-end: 0; }
 }

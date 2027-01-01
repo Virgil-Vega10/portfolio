@@ -47,109 +47,129 @@
       "right": "Dallas, Texas"
     },
     "title": "Here are some of the services I offer:",
-    "services": [
+    "categories": [
       {
-        "name": "Webflow Website Development",
-        "icon": "webflow",
-        "look": "blue"
+        "name": "Websites",
+        "services": [
+          {
+            "name": "Webflow Website Development",
+            "icon": "webflow",
+            "look": "blue"
+          },
+          {
+            "name": "WordPress Website Development",
+            "icon": "wordpress",
+            "look": "plain"
+          },
+          {
+            "name": "WordPress Claude Plugin Setup",
+            "note": "So you can edit your entire site through Claude",
+            "icon": "claude",
+            "look": "boxed"
+          },
+          {
+            "name": "Website Animations and interactive graphs",
+            "icon": "chart",
+            "look": "plain"
+          },
+          {
+            "name": "Shopify Setup",
+            "icon": "shopify",
+            "look": "plain"
+          },
+          {
+            "name": "GDPR Compliance Cookie Popups",
+            "icon": "cookie",
+            "look": "plain"
+          }
+        ]
       },
       {
-        "name": "WordPress Website Development",
-        "icon": "wordpress",
-        "look": "plain"
+        "name": "Content and social media",
+        "services": [
+          {
+            "name": "Social Media Management and Content Creation",
+            "icon": "share",
+            "look": "dark"
+          },
+          {
+            "name": "Image Editing and Customization",
+            "icon": "image",
+            "look": "plain"
+          },
+          {
+            "name": "Training Course Copywriting and Creation",
+            "icon": "training",
+            "look": "plain"
+          },
+          {
+            "name": "Blog Writing",
+            "note": "No AI assistance for this one",
+            "icon": "pen",
+            "look": "plain"
+          },
+          {
+            "name": "Video Editing and Creation",
+            "icon": "video",
+            "look": "boxed"
+          },
+          {
+            "name": "Solutions Brief and Case Study Document Design and Copywriting",
+            "icon": "document",
+            "look": "plain"
+          }
+        ]
       },
       {
-        "name": "WordPress Claude Plugin Setup",
-        "note": "So you can edit your entire site through Claude",
-        "icon": "claude",
-        "look": "boxed"
+        "name": "Search",
+        "services": [
+          {
+            "name": "AEO Optimization",
+            "note": "To help your website and content come up through LLM responses",
+            "icon": "robot",
+            "look": "dark"
+          },
+          {
+            "name": "SEO Optimization",
+            "icon": "search",
+            "look": "plain"
+          }
+        ]
       },
       {
-        "name": "Website Animations and interactive graphs",
-        "icon": "chart",
-        "look": "plain"
-      },
-      {
-        "name": "AEO Optimization",
-        "note": "To help your website and content come up through LLM responses",
-        "icon": "robot",
-        "look": "dark"
-      },
-      {
-        "name": "SEO Optimization",
-        "icon": "search",
-        "look": "plain"
-      },
-      {
-        "name": "Email Signature Development",
-        "icon": "signature",
-        "look": "plain"
-      },
-      {
-        "name": "Email Design and Development",
-        "icon": "email",
-        "look": "boxed"
-      },
-      {
-        "name": "HubSpot Setup and Management",
-        "icon": "hubspot",
-        "look": "plain"
-      },
-      {
-        "name": "ActiveCampaign Management",
-        "icon": "megaphone",
-        "look": "plain"
-      },
-      {
-        "name": "Email Automation",
-        "icon": "send",
-        "look": "plain"
-      },
-      {
-        "name": "Google Analytics Setup",
-        "icon": "analytics",
-        "look": "plain"
-      },
-      {
-        "name": "GDPR Compliance Cookie Popups",
-        "icon": "cookie",
-        "look": "plain"
-      },
-      {
-        "name": "Blog Writing",
-        "note": "No AI assistance for this one",
-        "icon": "pen",
-        "look": "dark"
-      },
-      {
-        "name": "Image Editing and Customization",
-        "icon": "image",
-        "look": "plain"
-      },
-      {
-        "name": "Video Editing and Creation",
-        "icon": "video",
-        "look": "boxed"
-      },
-      {
-        "name": "Social Media Management and Content Creation",
-        "icon": "share",
-        "look": "plain"
-      },
-      {
-        "name": "Shopify Setup",
-        "icon": "shopify",
-        "look": "blue"
-      },
-      {
-        "name": "Training Course Copywriting and Creation",
-        "icon": "training",
-        "look": "plain"
-      },
-      {
-        "name": "Solutions Brief and Case Study Document Design and Copywriting",
-        "icon": "document",
-        "look": "plain"
+        "name": "Email and marketing",
+        "services": [
+          {
+            "name": "Email Design and Development",
+            "icon": "email",
+            "look": "boxed"
+          },
+          {
+            "name": "Email Signature Development",
+            "icon": "signature",
+            "look": "plain"
+          },
+          {
+            "name": "Email Automation",
+            "icon": "send",
+            "look": "plain"
+          },
+          {
+            "name": "HubSpot Setup and Management",
+            "icon": "hubspot",
+            "look": "plain"
+          },
+          {
+            "name": "ActiveCampaign Management",
+            "icon": "megaphone",
+            "look": "plain"
+          },
+          {
+            "name": "Google Analytics Setup",
+            "icon": "analytics",
+            "look": "plain"
+          }
+        ]
       }
     ],
     "closing": "If you’re interested in any of these services and would like to see examples of them, please don’t hesitate to",

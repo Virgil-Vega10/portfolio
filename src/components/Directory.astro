@@ -3,19 +3,20 @@ import PromptLink from './PromptLink.astro';
 import icons from '../lib/icons.json'; // from Phosphor (MIT) and Simple Icons (CC0)
 
 interface Service { name: string; note?: string; icon?: string; look?: string }
+interface Category { name: string; services: Service[] }
 interface Props {
   header: { left?: string; right?: string };
   title: string;
-  services: Service[];
+  categories: Category[];
   closing: string;
   reach?: string; // the link that ends the closing text
   link?: { label: string; url: string };
 }
-const { header, title, services, closing, reach, link } = Astro.props;
-const half = Math.ceil(services.length / 2);
+const { header, title, categories, closing, reach, link } = Astro.props;
+const half = Math.ceil(categories.length / 2);
 const pages = [
-  { list: services.slice(0, half), header: header.left },
-  { list: services.slice(half), header: header.right },
+  { list: categories.slice(0, half), header: header.left },
+  { list: categories.slice(half), header: header.right },
 ];
 const iconOf = (name?: string) => icons[name as keyof typeof icons];
 ---
@@ -26,17 +27,22 @@ const iconOf = (name?: string) => icons[name as keyof typeof icons];
       <div class="c-directory__inner">
         {header && <p class="c-directory__header js-ink">{header}</p>}
         {page === 0 && <h2 class="c-directory__title js-ink">{title}</h2>}
-        <ul class="c-directory__list js-ink" role="list" style={`--rows: ${Math.ceil(list.length / 2)}`}>
-          {list.map(({ name, note, icon, look }) => (
-            <li class:list={['c-directory__entry js-ink', look && look !== 'plain' && `c-directory__entry--ad c-directory__entry--${look}`]}>
-              {iconOf(icon) && <svg class="c-directory__icon" viewBox={`0 0 ${iconOf(icon).size} ${iconOf(icon).size}`} aria-hidden="true"><path d={iconOf(icon).path} /></svg>}
-              <div>
-                <h3 class="c-directory__name">{name}</h3>
-                {note && <p class="c-directory__note">{note}</p>}
-              </div>
-            </li>
-          ))}
-        </ul>
+        {list.map(({ name: category, services }) => (
+          <div class="c-directory__category" style={`--rows: ${Math.ceil(services.length / 2)}`}>
+            <h3 class="c-directory__heading js-ink">{category}</h3>
+            <ul class="c-directory__list js-ink" role="list">
+              {services.map(({ name, note, icon, look }) => (
+                <li class:list={['c-directory__entry js-ink', look && look !== 'plain' && `c-directory__entry--ad c-directory__entry--${look}`]}>
+                  {iconOf(icon) && <svg class="c-directory__icon" viewBox={`0 0 ${iconOf(icon).size} ${iconOf(icon).size}`} aria-hidden="true"><path d={iconOf(icon).path} /></svg>}
+                  <div>
+                    <h4 class="c-directory__name">{name}</h4>
+                    {note && <p class="c-directory__note">{note}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
         {page === 1 && (
           <div class="c-directory__closing js-ink">
             <p>{closing} {reach && link && <PromptLink class="c-directory__reach" label={reach} url={link.url} />}</p>
