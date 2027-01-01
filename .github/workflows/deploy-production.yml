@@ -1,0 +1,40 @@
+# Puts the site on virgilv.com. Only runs when started by hand: Actions > Deploy to virgilv.com > Run workflow.
+# The FTP account's details are in Settings > Secrets and variables > Actions. Never write them here.
+name: Deploy to virgilv.com
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          SITE_URL: https://virgilv.com
+          FORM_ENDPOINT: /contact.php
+      - run: php -l server/contact.php && cp server/contact.php dist/
+      # Only removes files that it has put there itself, so others in the folder stay.
+      # Fixed to one version (4.4.0), as it is given the password.
+      - uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./

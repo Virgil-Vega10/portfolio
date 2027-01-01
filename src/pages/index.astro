@@ -11,7 +11,7 @@ import Contact from '../components/Contact.astro';
 import DarkSection from '../components/DarkSection.astro';
 import site from '../content/settings/site.json';
 ---
-<Base title={site.title}>
+<Base title={site.title} share={{ title: site.greeting, text: `${site.tagline} ${site.aside}` }}>
   <Nav link={site.link} />
   <Hero
     greeting={site.greeting}

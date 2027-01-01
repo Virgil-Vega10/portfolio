@@ -2,7 +2,9 @@
 import Blueprint from './Blueprint.astro';
 
 interface Props { title: string; text: string; email?: string; send: string; thanks: string; endpoint?: string }
-const { title, text, email, send, thanks, endpoint } = Astro.props;
+const { title, text, email, send, thanks } = Astro.props;
+// The live site has its own mail script, which its workflow names: server/contact.php.
+const endpoint = Astro.props.endpoint || process.env.FORM_ENDPOINT;
 // The words in [square brackets] link to the email address, once there is one.
 const [before, linked, after] = text.split(/[[\]]/);
 ---
