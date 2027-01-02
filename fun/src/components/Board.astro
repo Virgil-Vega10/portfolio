@@ -11,7 +11,7 @@ const PIECES: Piece[] = [
 ];
 const cards = ROWS.flatMap((row, y) => row.map((face, x) => ({ face: face as keyof typeof faces | '.', i: y * 5 + x, piece: PIECES.find(({ at }) => at === `${y},${x}`) })));
 ---
-<div class="c-board" role="img" aria-label="A board of playing cards, with the round brown pieces of one player and the square blue ones of the other">
+<div class="c-board" role="img" aria-label="A board of playing cards, with the round brown gardener and seedlings of one player and the square blue ones of the other">
   <div class="c-board__table js-board" aria-hidden="true">
     {cards.map(({ face, i, piece }) => (
       <div class:list={['c-board__spot', piece?.hops && 'c-board__spot--top']} style={`--i: ${i}; rotate: ${((i * 37) % 7 - 3) * 0.5}deg`}>

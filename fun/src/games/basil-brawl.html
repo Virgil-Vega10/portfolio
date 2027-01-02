@@ -136,34 +136,34 @@ button{transition:background-color .15s,color .15s,border-color .15s,box-shadow 
       <div id="rule"></div>
     </div>
   </div>
-  <p class="key">Ring: can move there. X: can capture there. Tap any seedling on the board, yours or theirs, to see where it can go.</p>
+  <p class="key">Ring: can move there. X: can capture there. Tap any seedling or gardener on the board, yours or theirs, to see where it can go.</p>
   <details open><summary>Moves so far</summary><ol id="log" aria-label="Moves, newest first"></ol></details>
   </div>
 <p class="key extra w">Print the board game: <a href="{games}/basil-brawl/basil-brawl-printable.pdf">in color</a> or <a href="{games}/basil-brawl/basil-brawl-printable-black-and-white.pdf">in black and white</a> (PDF). On an Android phone, you can also <a href="{games}/basil-brawl/basil-brawl.apk" download>download the app</a>, which works without the internet. Have an idea for a plant? <a href="{home}suggest-a-tribe/">Suggest a tribe</a>.</p>
   <details id="how"><summary>How to play</summary>
   <h2 class="part">Quick overview</h2><div class="rules over">
-    <div><h3>Win the game</h3><p>Be the first to get your seedlings onto three matching face-up cards, like three 7s.</p></div>
+    <div><h3>Win the game</h3><p>Be the first to cover three matching face-up cards, like three 7s, with your seedlings. Your gardener can cover one of them.</p></div>
     <div><h3>Build your tribe</h3><p>You start with just a gardener. Collect cards, then spend them to buy seedlings. Every tribe has its own three seedlings and a special rule.</p><p>One player has a swirl, a drop and a cube. The other has a sound wave, a half circle and a cone. Each pair works the same way.</p><div id="kinds" class="kinds" aria-hidden="true"></div></div>
-    <div><h3>Take your turn</h3><ol><li><b>Move or capture</b> with one seedling. You have to do this.</li><li><b>Use the card under your gardener</b> if you want to. Flip it face up, harvest it if it's already face up, or plant a card from your hand on top.</li><li><b>Buy seedlings</b> with cards from your hand.</li></ol><p>You can do these in any order.</p></div>
-    <div><h3>Watch out</h3><p>Flipping, harvesting or planting removes every other seedling on that card, even your own.</p><p>If the deck runs out, sudden death starts. You lose if your gardener is captured or if you have fewer than three seedlings, including your gardener.</p></div>
+    <div><h3>Take your turn</h3><ol><li><b>Move</b> a seedling or your gardener, or <b>capture</b> with a seedling. You have to do one of these.</li><li><b>Use the card under your gardener</b> if you want to. Flip it face up, harvest it if it's already face up, or plant a card from your hand on top.</li><li><b>Buy seedlings</b> with cards from your hand.</li></ol><p>You can do these in any order.</p></div>
+    <div><h3>Watch out</h3><p>Flipping, harvesting or planting removes every seedling on that card, even your own.</p><p>If the deck runs out, sudden death starts. You lose if your gardener is captured or if you have fewer than two seedlings on the board.</p></div>
   </div>
   <h2 class="part">The rules in detail</h2><div class="rules">
-    <div><h3>Goal</h3><p>Get your seedlings onto three matching face-up cards, anywhere on the board. Matching means the same number or face, like three 7s or three queens. Suits don't matter. Your gardener counts as a seedling, and jokers match anything.</p></div>
+    <div><h3>Goal</h3><p>Cover three matching face-up cards, anywhere on the board, with your seedlings. Your gardener can cover one of them. Matching means the same number or face, like three 7s or three queens. Suits don't matter. Jokers match anything.</p></div>
     <div><h3>Choosing a tribe</h3><p><b>Solo campaign:</b> you start with two random Easy to grow tribes. Beat a player to unlock their tribe. Levels 1 and 2 always have a Hint button. From level 3 up, you only get it if you lost your last game. Your progress is kept in this browser, and a save code moves it to another one.</p><p><b>Play with a friend:</b> every tribe is open. For your first game, press First game. Each player gets two random Easy to grow tribes and chooses one.</p></div>
     <div><h3>Your turn</h3><ul><li><b>Move or capture once.</b> You have to do this.</li><li><b>Flip, harvest or plant once.</b> This is optional. You can't flip and harvest in the same turn, unless a tribe's special rule lets you.</li><li><b>Buy seedlings</b> whenever you can pay.</li></ul><p>Do these in any order, then press End turn. Until then, Undo takes back your actions, but never past the point where a hidden card was shown.</p></div>
     <div><h3>Movement</h3><p>The dark card is where the seedling is.</p><ul><li><b>Ring:</b> can move there.</li><li><b>X:</b> can capture there.</li><li><b>Ring with an X:</b> can do either.</li></ul><p>Multiple seedlings can be on a card.</p><div class="eg"><span id="eg"></span><p><b>Example:</b> Ginko's Peasant can move one card forward or back. It can capture on any of the three cards in front of it.</p></div></div>
     <div><h3>Your gardener</h3><p>The hand is your gardener. It moves one card up, down, left or right, or teleports to any of your seedlings. It can't capture.</p></div>
     <div><h3>Capturing</h3><p>Seedlings capture where their diagram shows an X, and move onto that card. You only capture one seedling on the card, not every seedling. If you capture the gardener, its owner loses their whole hand and you pick which corner it goes to. This only wins the game in sudden death.</p></div>
     <div><h3>Cards</h3><ul><li><b>Flip:</b> turn the card under your gardener face up.</li><li><b>Harvest:</b> take the face-up card under your gardener into your hand. A new face-down card replaces it.</li><li><b>Plant:</b> put a card from your hand face up on top of the card under your gardener. If the planted card is harvested, the old card is back in play.</li></ul></div>
-    <div><h3>Uprooting</h3><p>Flipping, harvesting or planting uproots every other seedling on that card, including yours. Gardeners can't be uprooted.</p><p>How it differs from capturing:</p><ul><li><b>Capturing</b> takes one enemy seedling. It's your move for the turn.</li><li><b>Uprooting</b> clears both players' seedlings. You can still move or capture that turn.</li></ul><p>Either way, the seedlings go back to their owner, who can buy them again.</p></div>
+    <div><h3>Uprooting</h3><p>Flipping, harvesting or planting uproots every seedling on that card, including yours. Gardeners can't be uprooted.</p><p>How it differs from capturing:</p><ul><li><b>Capturing</b> takes one enemy seedling. It's your move for the turn.</li><li><b>Uprooting</b> clears both players' seedlings. You can still move or capture that turn.</li></ul><p>Either way, the seedlings go back to their owner, who can buy them again.</p></div>
     <div><h3>Buying</h3><p>Pay with cards from your hand. An ace is worth 1, a jack 11, a queen 12 and a king 13. A joker buys any one seedling. New seedlings start on your gardener's card. They can move or capture on the turn you buy them, if you haven't used your move yet.</p><p>One card can buy several seedlings, but anything left over is lost when your turn ends.</p><p>You have 15 swirls or sound waves, 10 drops or half circles, and 10 cubes or cones. If they're all on the board, you can't get another until one is captured or uprooted.</p></div>
-    <div><h3>Sudden death</h3><p>This starts when the deck runs out. Only planted cards can be harvested, and capturing the gardener is now another way to win. You lose if you have fewer than three seedlings, counting your gardener.</p><p>If both players do, turn up the cards under the gardeners. The highest card wins.</p></div>
+    <div><h3>Sudden death</h3><p>This starts when the deck runs out. Only planted cards can be harvested, and capturing the gardener is now another way to win. You lose if you have fewer than two seedlings on the board.</p><p>If both players do, turn up the cards under the gardeners. The highest card wins.</p></div>
     <div><h3>Special rules</h3><p>Each tribe has one, and it can break the rules above. If it costs cards, you can use it once a turn. Tap cards in your hand to change which ones you pay with.</p></div>
   </div></details>
 </div></section>
 <dialog id="sheet" aria-label="Details"><div id="tabs"></div><div id="page" tabindex="-1"></div><div id="foot"></div></dialog>
 <script src="{games}/cards.js"></script>
-<script src="{games}/basil-brawl/rules30.js"></script>
+<script src="{games}/basil-brawl/rules31.js"></script>
 <script src="{games}/basil-brawl/plants21.js"></script>
 <script>
 {
@@ -181,7 +181,7 @@ const svg=(k,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`
 const SHAPES=[['swirl','drop','cube'],['wave','dome','cone']];let pair=['Basil','Basil'];
 const tr=o=>T[pair[o]], pc=(o,t)=>tr(o).pieces[t], pname=(t,o)=>pc(o,t).name, rank=v=>E.RANK[v], art=v=>v===1||v===8?'an':'a';
 // The ladder. Levels 1 to 4 have every tribe but Rose and Sycamore, so those two are still to unlock at level 5. slip = how often a bot makes a random choice, look = how many turns it thinks ahead, ms = time to play out its best few choices before picking one
-const LEVEL=[null,{slip:.3,look:1},{slip:.17,look:1},{slip:.08,look:1},{slip:.03,look:1},{slip:0,look:1},{slip:0,look:1,ms:600},{slip:0,look:1,ms:1500}];
+const LEVEL=[null,{slip:.3,look:1},{slip:.17,look:1},{slip:.08,look:1},{slip:.03,look:1},{slip:0,look:1},{slip:0,look:1,ms:600},{slip:0,look:1,ms:1500,deep:1}];
 const FOES=[['Matt','Basil','mixed'],['Greg','Ginko','racer'],['Nora','Chili','mixed'],['Pete','Venus Flytrap','leaves'],
   ['Dana','Sage','mixed'],['Omar','Coffee','hunter'],['Lucy','Corkscrew Hazel','mixed'],['Walt','Oolong','mixed'],
   ['Priya','Thyme','banker'],['Hank','Mint','planter'],['Ines','Basil','breaker'],['Theo','Ginko','hunter'],
@@ -191,7 +191,7 @@ const FOES=[['Matt','Basil','mixed'],['Greg','Ginko','racer'],['Nora','Chili','m
   ['Bruno','Baobab','breaker',3],['Willa','Sycamore','hunter',5],
   ['Otis','Yucca','mixed',1],['Faye','Willow','planter',2],['Kofi','Pando','banker',4],['Lina','Rose','hunter',5],
   ['Ingrid','Baobab','hunter',6],['Rafael','Sycamore','banker',6],['Mei','Pando','breaker',6],['Soren','Willow','hunter',6],['Zara','Rose','breaker',6],['Abel','Yucca','banker',6],
-  // level 7 has every tribe, each with the style that won most in testing. Sycamore and Pando already use theirs at level 6, so here they use the strategy the bots learned by playing each other
+  // level 7 has every tribe, and all of them play with deep.js. The style here is only for when the browser can't run it
   ['Marta','Basil','breaker',7],['Felix','Mint','breaker',7],['Noor','Venus Flytrap','breaker',7],['Hugo','Chili','breaker',7],['Amara','Ginko','banker',7],['Tomas','Yucca','breaker',7],['Celia','Coffee','banker',7],['Idris','Corkscrew Hazel','breaker',7],['Odette','Rose','banker',7],['Jonah','Baobab','breaker',7],['Freya','Willow','banker',7],['Silas','Oolong','breaker',7],['Leila','Thyme','banker',7],['Otto','Sage','hunter',7],['Nadia','Sycamore','learned',7],['Arlo','Pando','learned',7]].map(([name,tribe,bot,level],i)=>({name,tribe,bot,level:level||(i>>2)+1}));
 // The first player you haven't beaten, going up through the levels (-1 when you've beaten them all)
 const upNext=()=>{const l=FOES.map((f,i)=>i).filter(i=>!beat[FOES[i].name]).sort((a,b)=>FOES[a].level-FOES[b].level||a-b);return l.length?l[0]:-1};
@@ -209,14 +209,15 @@ const easy=()=>Object.keys(T).filter(n=>light(n).includes(CARE[0])),isGift=g=>Ar
 const opened=()=>new Set([...gift||[],...FOES.filter(f=>beat[f.name]).flatMap(f=>[f.tribe,fix(beat[f.name])])].filter(n=>T[n]));
 const names=()=>two()?['Player 1','Player 2']:['You',FOES[rival].name];
 let s,past=[],log=[],seen={},sel=null,buying=null,pay=null,last=[],hint=null,thinking=false,gen=0,job=0,corner=null,show=false,lt=-1,planting=false,view=null,spy=false;
-let power=false,giving=null,cyc=null,placing=null,mate=null,gust=null,plea=null;   // plea: a capture waiting for Yucca's player to say whether to save the seedling. mate: the seedling Tandem Flight takes along. Using a special rule: cards to discard, type copied with Cycle, seedling waiting for a spot with Spreading
-const use=p=>{pair=p;E=Engine.build(T[p[0]],T[p[1]])},rname=o=>tr(o).text.split(':')[0],rcost=o=>tr(o).pay??1,active=o=>!['spread','rooted','wrap','square','tandem','ohana','dance','graze','save'].includes(tr(o).rule);
+let power=false,giving=null,cyc=null,placing=null,mate=null,gust=null;   // mate: the seedling Tandem Flight takes along. Using a special rule: cards to discard, type copied with Cycle, seedling waiting for a spot with Spreading
+const use=p=>{pair=p;E=Engine.build(T[p[0]],T[p[1]])},rname=o=>tr(o).text.split(':')[0],rcost=o=>tr(o).pay??1,active=o=>!['spread','rooted','wrap','square','tandem','ohana','dance','graze'].includes(tr(o).rule);
 
 // Worker, with a same-thread fallback for bot moves
 let worker=null;const waits=new Map();
-try{worker=new Worker('{games}/basil-brawl/bots30.js');worker.onmessage=e=>waits.get(e.data.id)?.(e.data);worker.onerror=()=>{worker=null;for(const[,f]of waits)f({dead:true});waits.clear()}}catch{worker=null}
-function think(state,bot,depth,slip=0,ms=0){return new Promise(ok=>{const id=++job,here=()=>setTimeout(()=>ok(E.play(state,E.BOTS[bot],depth,Math.random,new Map(Object.entries(seen)),slip,ms)),30);
-  if(!worker)return here();waits.set(id,m=>{waits.delete(id);m.dead?here():ok(m.action)});worker.postMessage({type:'choose',id,s:state,bot,depth,slip,ms,seen,pair})})}
+try{worker=new Worker('{games}/basil-brawl/bots31.js');worker.onmessage=e=>waits.get(e.data.id)?.(e.data);worker.onerror=()=>{worker=null;for(const[,f]of waits)f({dead:true});waits.clear()}}catch{worker=null}
+function think(state,bot,depth,slip=0,ms=0,deep=0){   // deep: level 7's own player, in deep.js. Without a worker, the one the other levels use steps in
+  return new Promise(ok=>{const id=++job,here=()=>setTimeout(()=>ok(E.play(state,E.BOTS[bot],depth,Math.random,new Map(Object.entries(seen)),slip,ms)),30);
+  if(!worker)return here();waits.set(id,m=>{waits.delete(id);m.dead?here():ok(m.action)});worker.postMessage({type:'choose',id,s:state,bot,depth,slip,ms,deep,seen,pair})})}
 
 const pack=x=>JSON.stringify(x,(k,v)=>v instanceof Uint8Array?{u8:[...v]}:v), unpack=t=>JSON.parse(t,(k,v)=>v&&v.u8?Uint8Array.from(v.u8):v);
 // Undo goes back to your own last action. past holds packed games, so whose turn it was is read straight from the text
@@ -227,7 +228,7 @@ const showed=(b,n,a)=>{const o=b.turn,k=b.kings[o];
   if(a.k==='h')return !b.up[a.i!=null?b.pieces[a.i].p:k];
   return a.w==='look'||a.w==='spit'&&b.up.some((u,c)=>!u&&b.board[c]&&c%5===k%5)||!!n.high||n.duel!==b.duel};
 const canUndo=()=>two()?past.length>0:strict()?past.length>0&&s.winner<0&&s.turn===0&&turnOf(past.at(-1))===0&&turnsOf(past.at(-1))===s.turns:past.some(t=>turnOf(t)===0);
-const myTurn=()=>s.winner<0&&!thinking&&!plea&&(two()||s.turn===0);
+const myTurn=()=>s.winner<0&&!thinking&&(two()||s.turn===0);
 const legal=()=>E.actions(s,null,true);
 const steps=()=>legal().filter(a=>(a.k==='m'||a.k==='a')&&a.i===sel&&(cyc===null?a.as==null:a.as===cyc)&&(a.mate??null)===mate);
 const pal=i=>i<0?'gardener':pname(s.pieces[i].t,s.turn);
@@ -239,10 +240,10 @@ function start(){
   s=E.newGame(Math.random,{plant:1});s.turn=Math.random()<.5?0:1;
   past=[];log=[`${names()[s.turn]} ${s.turn||two()?'goes':'go'} first`];seen={[E.key(s)]:1};last=[];show=false;got='';aid=lost;deal0=true;go('game');reset();draw();next();
 }
-function reset(){sel=null;view=null;corner=null;buying=null;pay=null;hint=null;planting=false;power=false;giving=null;cyc=null;placing=null;mate=null;gust=null;plea=null;$('choice').replaceChildren()}
+function reset(){sel=null;view=null;corner=null;buying=null;pay=null;hint=null;planting=false;power=false;giving=null;cyc=null;placing=null;mate=null;gust=null;$('choice').replaceChildren()}
 function tell(a,o){const n=names()[o],c=a.k==='h'&&a.i!=null?s.pieces[a.i].p:s.kings[o],v=s.board[c],card=a.k==='h'&&!s.up[c]&&(o||two())?'a hidden card':v===J?'a joker':`${art(v)} ${rank(v)}`,dead=s.pieces.filter((q,i)=>q.p===c&&!(a.k==='h'&&i===a.i)).length,kill=dead?`, uprooting ${dead} seedling${dead>1?'s':''}`:'';
   const by=a.as!=null?`, moving like a ${pname(a.as,o)}`:a.warp?', from corner to corner':a.mate!=null?`, taking ${a.mate<0?'the gardener':'a '+pname(s.pieces[a.mate].t,o)} along`:'',R=rname(o);
-  if(a.k==='x')return a.w==='look'?`${n} looked under a card`:a.w==='spit'?`${n} used ${R} on the gardener's column`:a.w==='wind'?`${n} used ${R} to swap two cards`:a.w==='shift'?`${n} used ${R} to move every seedling ${a.d<0?'left':'right'}`:a.w==='promo'?`${n} turned a ${pname(s.pieces[a.i].t,o)} into a ${pname(a.t,o)}`:`${n} used ${R} to take an extra turn`;
+  if(a.k==='x')return a.w==='look'?`${n} looked under a card`:a.w==='spit'?`${n} used ${R} on the gardener's column`:a.w==='wind'?`${n} used ${R} to swap two cards`:a.w==='shift'?`${n} used ${R} to move every seedling ${a.d<0?'left':'right'}`:a.w==='promo'?`${n} turned a ${pname(s.pieces[a.i].t,o)} into a ${pname(a.t,o)}`:a.w==='back'?`${n} used ${R} to bring back a ${pname(a.t,o)}`:`${n} used ${R} to take an extra turn`;
   if(a.k==='k')return `${n} sent the gardener to a corner`;
   if(a.k==='h')return `${n} harvested ${card}${a.i!=null?` with a ${pname(s.pieces[a.i].t,o)}`:''}${kill}`;
   if(a.k==='f')return `${n} flipped ${card}${kill}`;
@@ -255,12 +256,8 @@ const canEnd=()=>legal().some(a=>a.k==='e');
 const theirs=()=>two()?1-s.turn:1, foes=c=>s.pieces.filter(q=>q.o!==s.turn&&q.p===c).length+(s.kings[1-s.turn]===c?1:0);
 const face=o=>{const v=s.board[s.kings[o]];return v===J?'joker':rank(v)};
 const spot=a=>a.j<0?s.kings[1-s.turn]:s.pieces[a.j].p;
-// Preserve: before a capture goes ahead, Yucca's player is asked whether to save the seedling
-function ask(a){const q=a.keep===undefined&&E.saves(s,a);if(!q||!two()&&q[0])return false;
-  const go=k=>()=>{const x={...a,keep:k};if(giving&&(a.k==='x'||a.mine||a.as!=null))x.give=[...giving];plea=null;act(x)};plea={o:q[0],t:q[1],v:q[2]};sel=null;corner=null;choices([['Save it',go(true)],['Let it go',go(false)]]);draw();$('choice').firstChild.focus();return true}
 const bite=()=>myTurn()&&!corner&&sel>=0&&sel!==null&&s.pieces[sel]?legal().find(a=>a.k==='h'&&a.i!=null&&s.pieces[a.i].p===s.pieces[sel].p&&s.pieces[a.i].t===s.pieces[sel].t):null;   // Appetite: the chosen seedling can harvest its card
 function act(a){
-  if(ask(a))return;
   const kinT=a.k==='a'&&a.j>=0&&tr(1-s.turn).rule==='ohana'?s.pieces[a.j].t:-1,kinN=kinT<0?0:s.pieces.filter(q=>q.o!==s.turn&&q.t===kinT).length-1;
   if(giving&&(a.k==='x'||a.mine||a.as!=null))a={...a,give:[...giving]};
   const o=s.turn,before=E.out(s,o);past.push(pack({s,log,seen,last}));if(past.length>60)past.shift();
@@ -269,7 +266,6 @@ function act(a){
   if(a.k!=='e')last=last.concat(a.k==='m'?[a.i<0?s.kings[o]:s.pieces[a.i].p,a.to]:a.k==='a'?[s.pieces[a.i].p,spot(a)]:a.w==='wind'?[a.a,a.b]:a.w==='look'?[a.c]:[a.k==='h'&&a.i!=null?s.pieces[a.i].p:s.kings[o]]);
   const b4=s;s=E.apply(s,a,Math.random);if(showed(b4,s,a))past=[];
   if(kinN)log.unshift(`${names()[1-o]} lost ${kinN===1?'another':kinN+' more'} ${pname(kinT,1-o)}${kinN>1?'s':''} to Ohana`);
-  if(s.kept)log.unshift(`${names()[s.kept[0]]} discarded a card to save the ${pname(s.kept[1],s.kept[0])}`);
   if(s.sq){const [q,got,k]=s.sq;log.unshift(`${names()[q]} captured ${[k?'the gardener':'',got?`${got} seedling${got>1?'s':''}`:''].filter(Boolean).join(' and ')} on a square`)}
   if(tr(o).rule==='rooted'&&(a.k==='m'||a.k==='a'||a.k==='b')&&E.out(s,o)-before>(a.k==='b'?1:0))log.unshift(`${names()[o]} lined up four and got a free ${pname(2,o)}`);
   if(s.high||s.duel===2){show=false;log.unshift(`Highest card: ${names()[0]}, ${face(0)}; ${names()[1]}, ${face(1)}${s.high?'':'. Tie'}`)}
@@ -280,7 +276,7 @@ function act(a){
 async function next(){
   if(s.winner>=0||two()||s.turn!==1)return;
   const now=++gen,t=Date.now();thinking=true;draw();
-  const a=await think(s,FOES[rival].bot,LEVEL[FOES[rival].level].look,LEVEL[FOES[rival].level].slip,LEVEL[FOES[rival].level].ms);
+  const a=await think(s,FOES[rival].bot,LEVEL[FOES[rival].level].look,LEVEL[FOES[rival].level].slip,LEVEL[FOES[rival].level].ms,LEVEL[FOES[rival].level].deep);
   if(now!==gen)return;
   setTimeout(()=>{if(now!==gen)return;thinking=false;act(a)},a.k==='e'?0:Math.max(0,450-(Date.now()-t)));
 }
@@ -370,8 +366,8 @@ function draw(){
   $('log').innerHTML=log.slice(0,30).map(x=>`<li>${x}</li>`).join('');if(sheet.open&&tab==='moves')$('page').innerHTML=TABS.moves();
   motion();const said=$('say').textContent;
   const n=names(),sets=[0,1].map(o=>E.matching(s,o)),won=s.winner<2?n[s.winner]:'',lost=s.winner<2?n[1-s.winner]:'';
-  $('left').textContent=s.winner<0&&!s.duel&&phone.matches?`${s.sudden?'Sudden death: capture the gardener, and keep at least 3 seedlings':`${s.deck.length} card${s.deck.length===1?'':'s'} left`}. Biggest set: ${n[0]==='You'?'you have':n[0]+' has'} ${sets[0]}, ${n[1]} has ${sets[1]}`:s.winner===2?'The same position came up three times.':s.high?`Showdown: both players are out, and ${won==='You'?'you':won} ${won==='You'?'have':'has'} the highest card: ${face(s.winner)} beats ${face(1-s.winner)}.`:s.duel?'Showdown: both players are out, and the gardeners tied. Each gardener moves one card, then the highest card wins.':s.winner>=0?(s.slain?`${won} captured the gardener in sudden death.`:s.spent?`${lost} ${lost==='You'?'have':'has'} fewer than three seedlings.`:`${won} made a set of ${sets[s.winner]}.`):`${s.sudden?'Sudden death: capture the gardener to win. With fewer than three seedlings, counting the gardener, you lose. Only planted cards can be harvested.':`${s.deck.length} card${s.deck.length===1?'':'s'} left in the deck.`} Biggest set on the board: ${n[0]}, ${sets[0]}; ${n[1]}, ${sets[1]}.`;
-  $('say').textContent=s.winner===2?'Draw':s.winner>=0?(two()?`${n[s.winner]} wins`:s.winner?`${n[1]} wins`:'You win!'+(got?` You unlocked ${got}.`:'')):thinking?`${n[1]} is thinking…`:plea?`${two()?`${n[plea.o]}, d`:'D'}iscard ${two()?'your lowest card':plea.v===J?'a joker':`${art(plea.v)} ${rank(plea.v)}`} to save your ${pname(plea.t,plea.o)}?`:corner?'Pick a corner for their gardener':s.duel?(two()?`${n[me]}: move your gardener`:'Move your gardener'):placing?`Pick a spot for your ${pname(placing.t,me)}`:power?powerText():planting?'Pick a card from your hand to plant':buying!==null?payText():view!==null?`${view<0?'Their gardener':'Their '+pname(s.pieces[view].t,them)}: what it can reach`:sel!==null?bit?'Pick a marked card, or harvest':'Pick a marked card':(two()?`${n[me]}'s turn`:'Your turn')+(s.extra===2?' (extra turn)':'')+(mine&&s.warps&&legal().some(a=>a.warp)?': teleport another corner seedling, or carry on':mine&&s.dance>=0&&legal().some(a=>a.k==='a')?`: your ${pname(s.pieces[s.dance].t,me)} can capture again, or carry on`:mine&&canEnd()?(s.used||!legal().some(a=>'fhp'.includes(a.k)))?': buy, or end your turn':': flip, harvest or plant if you like, or end your turn':s.used?': now move':'');
+  $('left').textContent=s.winner<0&&!s.duel&&phone.matches?`${s.sudden?'Sudden death: capture the gardener, and keep at least 2 seedlings':`${s.deck.length} card${s.deck.length===1?'':'s'} left`}. Biggest set: ${n[0]==='You'?'you have':n[0]+' has'} ${sets[0]}, ${n[1]} has ${sets[1]}`:s.winner===2?'The same position came up three times.':s.high?`Showdown: both players are out, and ${won==='You'?'you':won} ${won==='You'?'have':'has'} the highest card: ${face(s.winner)} beats ${face(1-s.winner)}.`:s.duel?'Showdown: both players are out, and the gardeners tied. Each gardener moves one card, then the highest card wins.':s.winner>=0?(s.slain?`${won} captured the gardener in sudden death.`:s.spent?`${lost} ${lost==='You'?'have':'has'} fewer than two seedlings.`:`${won} made a set of ${sets[s.winner]}.`):`${s.sudden?'Sudden death: capture the gardener to win. With fewer than two seedlings, you lose. Only planted cards can be harvested.':`${s.deck.length} card${s.deck.length===1?'':'s'} left in the deck.`} Biggest set on the board: ${n[0]}, ${sets[0]}; ${n[1]}, ${sets[1]}.`;
+  $('say').textContent=s.winner===2?'Draw':s.winner>=0?(two()?`${n[s.winner]} wins`:s.winner?`${n[1]} wins`:'You win!'+(got?` You unlocked ${got}.`:'')):thinking?`${n[1]} is thinking…`:corner?'Pick a corner for their gardener':s.duel?(two()?`${n[me]}: move your gardener`:'Move your gardener'):placing?`Pick a spot for your ${pname(placing.t,me)}`:power?powerText():planting?'Pick a card from your hand to plant':buying!==null?payText():view!==null?`${view<0?'Their gardener':'Their '+pname(s.pieces[view].t,them)}: what it can reach`:sel!==null?bit?'Pick a marked card, or harvest':'Pick a marked card':(two()?`${n[me]}'s turn`:'Your turn')+(s.extra===2?' (extra turn)':'')+(mine&&tr(me).rule==='back'&&powered().length?`: use ${rname(me)} first to bring a seedling back, or carry on`:mine&&s.warps&&legal().some(a=>a.warp)?': teleport another corner seedling, or carry on':mine&&s.dance>=0&&legal().some(a=>a.k==='a')?`: your ${pname(s.pieces[s.dance].t,me)} can capture again, or carry on`:mine&&canEnd()?(s.used||!legal().some(a=>'fhp'.includes(a.k)))?': buy, or end your turn':': flip, harvest or plant if you like, or end your turn':s.used?': now move':'');
   if($('say').textContent!==said)anim($('say'),[{opacity:.2},{opacity:1}],200);
 }
 const payText=()=>pay[J]?`Pay a joker for ${pname(buying,s.turn)}`:`Paying ${E.worth(pay)+s.credit} for ${pname(buying,s.turn)}, cost ${E.price(s,s.turn,buying)}${E.worth(pay)+s.credit>E.price(s,s.turn,buying)?`. ${E.worth(pay)+s.credit-E.price(s,s.turn,buying)} left over for more`:''}`;
@@ -390,6 +386,7 @@ function powerMenu(){const L=powered(),o=s.turn,R=tr(o).rule,x=w=>L.find(a=>a.w=
   if(R==='spit')add('Flip and harvest them all',x('spit'));
   if(R==='shift'){add('Move left',L.find(a=>a.d===-1));add('Move right',L.find(a=>a.d===1))}
   if(R==='borrow')add('Take an extra turn',x('borrow'));
+  if(R==='back')for(const a of L)add(`Bring back a ${pname(a.t,o)}`,a);
   if(R==='promo'&&sel!==null)for(const a of L)if(a.i===sel)add(`Turn into ${pname(a.t,o)}`,a);
   if(R==='cycle'&&sel!==null)for(const t of [0,1,2])if(L.some(a=>a.i===sel&&a.as===t))out.push([`Move like ${pname(t,o)}`,()=>{cyc=t;powerMenu();draw()}]);
   choices([...out,['Cancel',()=>{reset();draw()}]])}
@@ -435,7 +432,7 @@ $('new').onclick=()=>{stop();start()};
 $('undo').onclick=()=>{if(!canUndo())return;stop();if(!two()&&s.winner>=0){lost=aid;stash()}let x;do x=unpack(past.pop());while(past.length&&!two()&&x.s.turn!==0);({s,log,seen,last}=x);show=false;reset();draw();next()};
 $('hint').onclick=async()=>{if(!myTurn()||!hints())return;const was=s;$('hint').disabled=true;const a=await think(s,'banker',1);if(s!==was)return;reset();const o=s.turn;
   if(a.k==='m'){sel=a.i;hint=[a.to]}else if(a.k==='a'){sel=a.i;hint=[spot(a)]}else if(a.k==='k')hint=[a.to];else if(a.k==='x')hint=a.w==='wind'?[a.a,a.b]:a.w==='look'?[a.c]:a.w==='promo'?[s.pieces[a.i].p]:[s.kings[o]];else if(a.k==='h'&&a.i!=null){sel=a.i;hint=[s.pieces[a.i].p]}else if(a.k!=='e')hint=[a.at??s.kings[o]];if(a.mate!=null){mate=a.mate;mates()}draw();
-  $('say').textContent='Try this: '+(a.mine?`use ${rname(o)} to ${a.k==='h'?'harvest':'flip'} too`:a.as!=null?`use ${rname(o)} to make your ${pname(s.pieces[a.i].t,o)} ${a.k==='a'?'capture':'move'} like a ${pname(a.as,o)}, onto the outlined card`:a.k==='x'?`use ${rname(o)}${a.w==='look'?' to look under the outlined card':a.w==='wind'?' to swap the outlined cards':a.w==='shift'?a.d<0?', moving left':', moving right':a.w==='promo'?` to turn the outlined ${pname(s.pieces[a.i].t,o)} into a ${pname(a.t,o)}`:''}`:a.k==='k'?'send their gardener to the outlined corner':a.k==='h'?a.i!=null?`harvest the outlined card with your ${pname(s.pieces[a.i].t,o)}`:'harvest':a.k==='f'?'flip':a.k==='p'?`plant ${a.v===J?'a joker':`${art(a.v)} ${rank(a.v)}`}`:a.k==='e'?'end your turn':a.k==='b'?`buy a ${pname(a.t,o)}${a.at!=null?' and put it on the outlined card':''}`:a.k==='a'?(a.j<0?'capture the outlined gardener':'capture the outlined seedling')+(a.mate!=null?`, taking your ${pal(a.mate)} along`:''):`move ${a.i<0?'your gardener':`your ${pname(s.pieces[a.i].t,o)}`} ${a.mate!=null?`and your ${pal(a.mate)} `:''}to the outlined card`)};
+  $('say').textContent='Try this: '+(a.mine?`use ${rname(o)} to ${a.k==='h'?'harvest':'flip'} too`:a.as!=null?`use ${rname(o)} to make your ${pname(s.pieces[a.i].t,o)} ${a.k==='a'?'capture':'move'} like a ${pname(a.as,o)}, onto the outlined card`:a.k==='x'?`use ${rname(o)}${a.w==='look'?' to look under the outlined card':a.w==='wind'?' to swap the outlined cards':a.w==='shift'?a.d<0?', moving left':', moving right':a.w==='promo'?` to turn the outlined ${pname(s.pieces[a.i].t,o)} into a ${pname(a.t,o)}`:a.w==='back'?` to bring back a ${pname(a.t,o)}`:''}`:a.k==='k'?'send their gardener to the outlined corner':a.k==='h'?a.i!=null?`harvest the outlined card with your ${pname(s.pieces[a.i].t,o)}`:'harvest':a.k==='f'?'flip':a.k==='p'?`plant ${a.v===J?'a joker':`${art(a.v)} ${rank(a.v)}`}`:a.k==='e'?'end your turn':a.k==='b'?`buy a ${pname(a.t,o)}${a.at!=null?' and put it on the outlined card':''}`:a.k==='a'?(a.j<0?'capture the outlined gardener':'capture the outlined seedling')+(a.mate!=null?`, taking your ${pal(a.mate)} along`:''):`move ${a.i<0?'your gardener':`your ${pname(s.pieces[a.i].t,o)}`} ${a.mate!=null?`and your ${pal(a.mate)} `:''}to the outlined card`)};
 // The phone's sheet of details. TABS are its pages during a game; tribes and players open it on their own
 const sheet=$('sheet'),CLOSE='<button type="button" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>',MENU='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500H20M4 12H20M4 17.500H20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>';
 let tab='',lvl=null,onFoot=null;

@@ -1,3 +1,7 @@
+// Level 7: looks at its 3 best turns (and the best one that uses its special rule), then the same for each of the next turns, 5 turns deep.
+// How it weighs things up was learned for each tribe against each tribe. Made by sim/buildbot.js, so don't edit it here.
+(function (root) {
+const E0 = (() => { const module = { exports: {} };
 // Rules engine and bots for sixteen tribes. Shared by the web page, its worker, and the Node simulator.
 // Engine.build(a, b) makes the rules for tribe a (player 0, bottom) against tribe b (player 1, top).
 (function (root) {
@@ -5,38 +9,38 @@
 // Copied from the Tribe editor. rule: which special rule the code below runs. pay: cards it costs (1 if left out).
 // line: how many in a row Rooted needs. carry: 'm' keeps Tandem Flight to plain moves, without captures. square: longest side a Thick skin square can have, counted in cards. Pieces are in order: swirl, half circle, cube.
 const TRIBES = {
-  Basil: { name: 'Basil', rule: 'spice', pay: 0, text: "Spice: Once per turn, as a free action, you can look under a card that has only one of your seedlings. This includes your gardener.",
-    pieces: [{ name: "Root", cost: 3, grid: [".....", "..*..", ".....", "..o..", "....."] }, { name: "Leaf", cost: 4, grid: [".....", ".oxo.", ".x.x.", "..o..", "....."] }, { name: "Seed", cost: 8, grid: ["*...*", ".*o*.", ".o.o.", ".*o*.", "*...*"] }] },
+  Basil: { name: 'Basil', rule: 'spice', pay: 0, text: "Spice: Once per turn, as a free action, you can look under a card if the only thing on it is one of your seedlings or your gardener.",
+    pieces: [{ name: "Root", cost: 4, grid: [".....", "..*..", ".....", "..o..", "....."] }, { name: "Leaf", cost: 7, grid: [".....", ".oxo.", ".x.x.", "..o..", "....."] }, { name: "Seed", cost: 11, grid: ["*...*", ".*o*.", ".o.o.", ".*o*.", "*...*"] }] },
   Chili: { name: 'Chili', rule: 'spit', pay: 2, text: "Spitfire: You may discard two cards to flip every face-down card and harvest every face-up card in your gardener's column. This uproots all seedlings there, but not gardeners. It replaces your flip, harvest or plant for the turn.",
-    pieces: [{ name: "Sprout", cost: 4, grid: [".....", ".xox.", ".....", "..o..", "....."] }, { name: "Pod", cost: 6, grid: ["x.x.x", ".***.", ".....", "..o..", "....."] }, { name: "Blaze", cost: 9, grid: ["*****", ".***.", ".o.o.", ".ooo.", "..o.."] }] },
+    pieces: [{ name: "Sprout", cost: 2, grid: [".....", ".xox.", ".....", "..o..", "....."] }, { name: "Pod", cost: 4, grid: ["x.x.x", ".***.", ".....", "..o..", "....."] }, { name: "Blaze", cost: 8, grid: ["*****", ".***.", ".o.o.", ".ooo.", "..o.."] }] },
   Coffee: { name: 'Coffee', rule: 'shift', text: "Shift: You may discard a card to move all of your seedlings one space in the same direction, left or right. This does not include your gardener.",
-    pieces: [{ name: "Parvum", cost: 4, grid: ["o...o", ".x.x.", ".....", "..o..", "....."] }, { name: "Medium", cost: 6, grid: ["o...o", ".x.x.", ".....", ".xox.", "o...o"] }, { name: "Magnus", cost: 8, grid: ["*...*", ".*.*.", ".....", ".*o*.", "*...*"] }] },
+    pieces: [{ name: "Parvum", cost: 4, grid: ["o...o", ".x.x.", ".....", "..o..", "....."] }, { name: "Medium", cost: 5, grid: ["o...o", ".x.x.", ".....", ".xox.", "o...o"] }, { name: "Magnus", cost: 9, grid: ["*...*", ".*.*.", ".....", ".*o*.", "*...*"] }] },
   'Corkscrew Hazel': { name: 'Corkscrew Hazel', rule: 'wrap', text: "Wraparound: Instead of moving, all your seedlings in corners can teleport to any other corner. This does not apply to your gardener.",
     pieces: [{ name: "Bull", cost: 4, grid: [".....", "..*..", "...*.", "..*..", "....."] }, { name: "Rooster", cost: 5, grid: [".....", ".*...", ".*.*.", "...*.", "....."] }, { name: "Monkey", cost: 5, grid: [".....", "..*..", ".*..*", ".....", "..*.."] }] },
   'Venus Flytrap': { name: 'Venus Flytrap', rule: 'graze', text: "Appetite: You can harvest with any of your seedlings, not just your gardener.",
-    pieces: [{ name: "Sugar", cost: 5, grid: [".....", "..*..", ".o.o.", ".....", "....."] }, { name: "Snap", cost: 7, grid: [".x.x.", ".x.x.", ".o.o.", ".o.o.", ".x.x."] }, { name: "Teeth", cost: 11, grid: ["*...*", ".*.*.", "xo.ox", "xo.ox", "....."] }] },
+    pieces: [{ name: "Sugar", cost: 5, grid: [".....", "..*..", ".o.o.", ".....", "....."] }, { name: "Snap", cost: 6, grid: [".x.x.", ".x.x.", ".o.o.", ".o.o.", ".x.x."] }, { name: "Teeth", cost: 9, grid: ["*...*", ".*.*.", "xo.ox", "xo.ox", "....."] }] },
   Ginko: { name: 'Ginko', rule: 'promo', text: "Promotion: If you have a peasant on the other side of the board, you can discard a card to turn any of your seedlings into another seedling.",
-    pieces: [{ name: "Peasant", cost: 6, grid: [".....", ".x*x.", ".....", "..o..", "....."] }, { name: "Steed", cost: 10, grid: [".*.*.", "*...*", ".....", "*...*", ".*.*."] }, { name: "Royal", cost: 13, grid: ["*.*.*", ".***.", "**.**", ".***.", "*.*.*"] }] },
+    pieces: [{ name: "Peasant", cost: 9, grid: [".....", ".x*x.", ".....", "..o..", "....."] }, { name: "Steed", cost: 12, grid: [".*.*.", "*...*", ".....", "*...*", ".*.*."] }, { name: "Royal", cost: 18, grid: ["*.*.*", ".***.", "**.**", ".***.", "*.*.*"] }] },
   Mint: { name: 'Mint', rule: 'spread', text: "Spreading: You can place a new seedling next to your gardener instead of on its card. New seedlings can go on any of the four cards touching your gardener.",
-    pieces: [{ name: "Runner", cost: 2, grid: ["..o..", "..x..", ".....", "..o..", "....."] }, { name: "Sprig", cost: 3, grid: [".....", "..*..", ".....", ".o.o.", "....."] }, { name: "Patch", cost: 6, grid: [".....", ".ooo.", ".*.*.", ".ooo.", "....."] }] },
-  Oolong: { name: 'Oolong', rule: 'cycle', text: "Cycle: You can discard a card to make any of your seedlings move like another seedling. Your gardener is not included in this, only your other seedlings.",
-    pieces: [{ name: "Panther", cost: 5, grid: ["..*..", ".....", ".....", "..*..", "....."] }, { name: "Rhino", cost: 6, grid: [".....", ".*.*.", ".*.*.", ".....", "....."] }, { name: "Naga", cost: 7, grid: [".....", "*.*.*", ".....", ".*.*.", "....."] }] },
-  Sage: { name: 'Sage', rule: 'rooted', line: 4, text: "Rooted: If you line up at least four seedlings in a row, get another Shrub for free. Diagonal lines count, and so does your gardener. The free Shrub lands on your gardener's card. You can't get another free one until your old row is gone.",
-    pieces: [{ name: "Stalk", cost: 3, grid: [".....", "..*..", ".o.o.", ".....", "....."] }, { name: "Bloom", cost: 5, grid: [".....", ".xox.", ".....", ".xox.", "....."] }, { name: "Shrub", cost: 6, grid: [".....", ".xox.", "**.**", "..o..", "....."] }] },
+    pieces: [{ name: "Runner", cost: 1, grid: ["..o..", "..x..", ".....", "..o..", "....."] }, { name: "Sprig", cost: 3, grid: [".....", "..*..", ".....", ".o.o.", "....."] }, { name: "Patch", cost: 3, grid: [".....", ".ooo.", ".*.*.", ".ooo.", "....."] }] },
+  Oolong: { name: 'Oolong', rule: 'cycle', text: "Cycle: You can discard a card to make any of your seedlings move like another seedling. This does not include your gardener.",
+    pieces: [{ name: "Panther", cost: 5, grid: ["..*..", ".....", ".....", "..*..", "....."] }, { name: "Rhino", cost: 7, grid: [".....", ".*.*.", ".*.*.", ".....", "....."] }, { name: "Naga", cost: 10, grid: [".....", "*.*.*", ".....", ".*.*.", "....."] }] },
+  Sage: { name: 'Sage', rule: 'rooted', line: 4, text: "Rooted: If you line up at least four seedlings in a row, get another Shrub for free. Diagonal lines count, and your gardener can be part of the row. The free Shrub lands on your gardener's card. You can't get another free one until your old row is gone.",
+    pieces: [{ name: "Stalk", cost: 4, grid: [".....", "..*..", ".o.o.", ".....", "....."] }, { name: "Bloom", cost: 5, grid: [".....", ".xox.", ".....", ".xox.", "....."] }, { name: "Shrub", cost: 6, grid: [".....", ".xox.", "**.**", "..o..", "....."] }] },
   Thyme: { name: 'Thyme', rule: 'borrow', pay: 1, text: "Borrowed time: Discard a card to take two turns in a row. You can't use this again during the extra turn.",
-    pieces: [{ name: "Stem", cost: 4, grid: ["..*..", ".....", ".....", ".....", "..o.."] }, { name: "Flower", cost: 6, grid: [".*.*.", ".....", ".....", ".....", ".o.o."] }, { name: "Bush", cost: 9, grid: [".*.*.", "*...*", ".....", "*...*", ".*.*."] }] },
-  Baobab: { name: 'Baobab', rule: 'square', square: 2, text: "Thick skin: On your turn, for any two-by-two square formed with four of your seedlings, all enemies on that square are captured. You can use your gardener to make a square.",
-    pieces: [{ name: "Pin", cost: 2, grid: [".....", "...o.", ".*...", "...o.", "....."] }, { name: "Bolt", cost: 5, grid: [".....", ".*...", ".x.oo", ".*...", "....."] }, { name: "Gear", cost: 7, grid: ["..*..", ".*.*.", "*...*", ".*.*.", "..*.."] }] },
-  Sycamore: { name: 'Sycamore', rule: 'tandem', text: "Tandem Flight: When you move one seedling, you may take another seedling with you. Both seedlings must start on the same card. This rule applies to your gardener.",
-    pieces: [{ name: "Grasshopper", cost: 3, grid: ["..x..", ".....", ".o.o.", ".....", "....."] }, { name: "Mantis", cost: 5, grid: [".xxx.", "..o..", ".....", ".o.o.", "....."] }, { name: "Whirligig", cost: 9, grid: ["o.o.o", ".xxx.", "ox.xo", ".xxx.", "o.o.o"] }] },
+    pieces: [{ name: "Stem", cost: 7, grid: ["..*..", ".....", ".....", ".....", "..o.."] }, { name: "Flower", cost: 11, grid: [".*.*.", ".....", ".....", ".....", ".o.o."] }, { name: "Bush", cost: 13, grid: [".*.*.", "*...*", ".....", "*...*", ".*.*."] }] },
+  Baobab: { name: 'Baobab', rule: 'square', square: 2, text: "Thick skin: On your turn, for any two-by-two square formed with four of your seedlings, all enemies on that square are captured. Your gardener can take the place of one seedling.",
+    pieces: [{ name: "Pin", cost: 2, grid: [".....", "...o.", ".*...", "...o.", "....."] }, { name: "Bolt", cost: 4, grid: [".....", ".*...", ".x.oo", ".*...", "....."] }, { name: "Gear", cost: 7, grid: ["..*..", ".*.*.", "*...*", ".*.*.", "..*.."] }] },
+  Sycamore: { name: 'Sycamore', rule: 'tandem', text: "Tandem Flight: When you move a seedling, you may take another seedling from the same card with you. Your gardener can also take a seedling along, or be taken along.",
+    pieces: [{ name: "Grasshopper", cost: 3, grid: ["..x..", ".....", ".o.o.", ".....", "....."] }, { name: "Mantis", cost: 5, grid: [".xxx.", "..o..", ".....", ".o.o.", "....."] }, { name: "Whirligig", cost: 10, grid: ["o.o.o", ".xxx.", "ox.xo", ".xxx.", "o.o.o"] }] },
   Pando: { name: 'Pando', rule: 'ohana', text: "Ohana: Each seedling costs 1 less for every seedling you already have on the board, minimum 1. If a seedling is captured, you lose all your seedlings of that type. Seedlings uprooted by a flip, harvest or plant don't set this off.",
-    pieces: [{ name: "Shoot", cost: 4, grid: ["..x..", "..o..", ".....", "..o..", "....."] }, { name: "Branch", cost: 9, grid: ["..x..", ".*o*.", ".*.*.", "..o..", "..o.."] }, { name: "Quake", cost: 10, grid: ["..*..", ".o*o.", "**.**", ".o*o.", "....."] }] },
+    pieces: [{ name: "Shoot", cost: 3, grid: ["..x..", "..o..", ".....", "..o..", "....."] }, { name: "Branch", cost: 8, grid: ["..x..", ".*o*.", ".*.*.", "..o..", "..o.."] }, { name: "Quake", cost: 10, grid: ["..*..", ".o*o.", "**.**", ".o*o.", "....."] }] },
   Willow: { name: 'Willow', rule: 'wind', pay: 1, text: "Wind: Once a turn, you may discard a card to swap any two cards on the board. Everything on them moves too, including gardeners, and face-up cards stay face up. This doesn't use up your move.",
-    pieces: [{ name: "Drop", cost: 4, grid: [".....", "..o..", ".....", "..*..", "..x.."] }, { name: "Band", cost: 6, grid: [".....", "..o..", ".o.o.", ".*.*.", "x...x"] }, { name: "Wraith", cost: 9, grid: ["..o..", "..o..", ".*.*.", ".*o*.", ".*o*."] }] },
+    pieces: [{ name: "Drop", cost: 9, grid: [".....", "..o..", ".....", "..*..", "..x.."] }, { name: "Band", cost: 11, grid: [".....", "..o..", ".o.o.", ".*.*.", "x...x"] }, { name: "Wraith", cost: 13, grid: ["..o..", "..o..", ".*.*.", ".*o*.", ".*o*."] }] },
   Rose: { name: 'Rose', rule: 'dance', text: 'Dance: When you capture with a seedling, you may use that seedling again to do another capture. This does not repeat a third time.',
     pieces: [{ name: "Twirl", cost: 6, grid: [".....", "..xo.", ".o.o.", ".ox..", "....."] }, { name: "Petal", cost: 7, grid: ["..*..", ".*...", ".....", "...*.", "..*.."] }, { name: "Blossom", cost: 11, grid: ["...*x", "....*", "x*.*x", "*....", "x*..."] }] },
-  Yucca: { name: 'Yucca', rule: 'save', text: "Preserve: If one of your seedlings is captured, you can discard a card to move it to your gardener's card instead. This does not apply to your gardener or seedlings on your gardener's card.",
-    pieces: [{ name: "Sprite", cost: 4, grid: [".....", ".*.*.", ".....", "..o..", "....."] }, { name: "Young", cost: 6, grid: [".*.*.", "..*..", ".....", "..o..", "..o.."] }, { name: "Chap", cost: 7, grid: ["x...x", "o*.*o", ".o.o.", "..*..", "..*.."] }] }
+  Yucca: { name: 'Yucca', rule: 'back', text: "Preserve: At the start of your turn, you can discard a card to bring back one seedling captured on your opponent's last turn. It returns to your gardener's card.",
+    pieces: [{ name: "Sprite", cost: 3, grid: [".....", ".*.*.", ".....", "..o..", "....."] }, { name: "Young", cost: 4, grid: [".*.*.", "..*..", ".....", "..o..", "..o.."] }, { name: "Chap", cost: 6, grid: ["x...x", "o*.*o", ".o.o.", "..*..", "..*.."] }] }
 };
 
 function build(A, B) {
@@ -159,6 +163,7 @@ const paysFor = (pay, t, credit = 0, o = 0, cost = COST[o][t]) => pay[JOKER] > 0
 
 const acted = (n, o) => n.used || !(canFlip(n, o) || canHarvest(n, o) || canPlant(n, o));   // the flip, harvest or plant is done, or can't be
 let SECOND = false;   // borrowed time: extra is 1 once paid for, 2 during the second turn
+const gone = (n, e, types) => { if (RULE[e] !== 'back' || !types.length) return; const l = n.lost || [[], []]; n.lost = l.map((x, i) => i === e ? [...x, ...types] : x); };
 // Preserve: a captured piece of player e can go to their king's card for their lowest card, once a turn. a.keep is a person's answer.
 // Bots save it when the card is worth less than the piece.
 const spare = (n, e, v, r, keep) => { if (RULE[e] !== 'save' || keep === false || n.saved || v.p === n.kings[e]) return false; const l = lowest(n.hands[e], 1); return !!l && (keep || !r || l[0] < COST[e][v.t]); };
@@ -171,10 +176,14 @@ const pass = n => { n.saved = false; n.did = ''; n.mined = n.sp = false; if (n.e
 // p plant card v from the hand face up under the king (it covers the old card, which shows again once the planted one is harvested),
 // f flip, h harvest (all three uproot every piece on that card), b buy, e end the turn (once the player has moved, or can't).
 // r is the random source. Without it (a bot thinking ahead) hidden cards stay unknown, so bots can't peek.
+// Tried in a bot's head (no r): which choices leave the cards on the board, or both hands, untouched. The other player's hand is only ever replaced whole
+const KEEP = { m: 1, a: 1, b: 1, e: 1 }, KEEPX = { shift: 1, promo: 1, borrow: 1, look: 1, back: 1 };
+const share = (s, a) => { const hands = 'mafe'.includes(a.k) && a.as == null && !a.mine, board = KEEP[a.k] || a.k === 'x' && KEEPX[a.w];
+  return { deck: s.deck, discard: s.discard, pieces: s.pieces, turn: s.turn, moved: s.moved, used: s.used, turns: s.turns, winner: s.winner, need: s.need, cap: s.cap, plant: s.plant, sudden: s.sudden, limit: s.limit, under: s.under, low: s.low, free: s.free, must: s.must, credit: s.credit, duel: s.duel, known: s.known, uses: s.uses, did: s.did, mined: s.mined, sp: s.sp, extra: s.extra, ask: s.ask, warps: s.warps, plan: s.plan, kept: s.kept, sq: s.sq, scout: s.scout, drawn: s.drawn, dance: s.dance, looked: s.looked, saved: s.saved, spent: s.spent, high: s.high, slain: s.slain, joked: s.joked, lost: s.lost, board: board ? s.board : s.board.slice(), up: board ? s.up : s.up.slice(), kings: [s.kings[0], s.kings[1]], hands: hands ? [s.hands[0], s.hands[1]] : s.turn ? [s.hands[0], s.hands[1].slice()] : [s.hands[0].slice(), s.hands[1]] }; };
 function apply(s, a, r) {
-  const n = clone(s), o = s.turn, c = s.kings[o]; n.warps = a.warp ? [...(s.warps || []), a.i] : null; n.plan = a.warp && !r ? (s.plan || 0) + 1 : 0; n.known = [...s.known]; n.uses = [...s.uses]; if (r && (a.k === 'x' || a.mine || a.as != null || a.at != null || a.warp || a.mate != null)) n.uses[o]++; if (a.as != null) toss(n, o, 1, a.give); if (a.mine) { toss(n, o, 1, a.give); n.mined = true; }
+  const n = r || !a.k || a.k === 'k' ? clone(s) : share(s, a), o = s.turn, c = s.kings[o]; n.warps = a.warp ? [...(s.warps || []), a.i] : null; n.plan = a.warp && !r ? (s.plan || 0) + 1 : 0; n.known = [...s.known]; n.uses = [...s.uses]; if (r && (a.k === 'x' || a.mine || a.as != null || a.at != null || a.warp || a.mate != null)) n.uses[o]++; if (a.as != null) toss(n, o, 1, a.give); if (a.mine) { toss(n, o, 1, a.give); n.mined = true; }
   if (s.duel) { n.kings[o] = a.to; n.turn = 1 - o; n.turns++; if (!--n.duel) showdown(n, r); return n; }
-  n.kept = null; n.sq = null; if (s.ask) { n.ask = 0; n.kings[1 - o] = a.to; return settle(n, o, r); }
+  n.kept = null; n.sq = null; if (n.lost && n.lost[o].length) n.lost = o ? [n.lost[0], []] : [[], n.lost[1]]; if (s.ask) { n.ask = 0; n.kings[1 - o] = a.to; return settle(n, o, r); }
   const go = (q, i, p) => i === a.i || i === a.mate ? { ...q, p } : q;   // mate: the piece Tandem Flight takes along (-1 is the king)
   switch (a.k) {
     case 'x':
@@ -192,6 +201,7 @@ function apply(s, a, r) {
         if (s.under[x] || s.under[y]) { n.under = { ...s.under }; delete n.under[x]; delete n.under[y]; if (s.under[x]) n.under[y] = s.under[x]; if (s.under[y]) n.under[x] = s.under[y]; }
         n.known = s.known.map(k => k & ~(1 << x | 1 << y) | (k >> x & 1) << y | (k >> y & 1) << x);
       }
+      if (a.w === 'back') { toss(n, o, 1, a.give); n.pieces = [...s.pieces, { o, t: a.t, p: c }]; }
       if (a.w === 'look') { n.looked = true; if (r) n.known[o] |= 1 << a.c; }   // a bot thinking ahead can't tell what it would see
       if (a.w === 'borrow') { toss(n, o, PRICE[o], a.give); n.extra = 1; }
       break;
@@ -205,7 +215,7 @@ function apply(s, a, r) {
         n.pieces = s.pieces.map((q, i) => go(q, i, s.kings[e])); n.hands[e] = new Uint8Array(15); n.kings[e] = a.to;
         if (RULE[o] !== 'preserve') n.discard = [...n.discard, ...lost]; else { if (r) { for (const v of lost) n.hands[o][v]++; if (lost.length) n.uses[o]++; } else n.hands[o][0] += lost.length; }   // a bot thinking ahead can't see which cards
       } else {
-        const v = s.pieces[a.j], e = 1 - o, kept = spare(n, e, v, r, a.keep); n.pieces = s.pieces.map((q, i) => i === a.j ? (kept ? { ...q, p: n.kings[e] } : q) : go(q, i, v.p)).filter((_, i) => kept || i !== a.j); if (kept) rescue(n, e, v.t, r);
+        const v = s.pieces[a.j], e = 1 - o; gone(n, e, [v.t]); const kept = spare(n, e, v, r, a.keep); n.pieces = s.pieces.map((q, i) => i === a.j ? (kept ? { ...q, p: n.kings[e] } : q) : go(q, i, v.p)).filter((_, i) => kept || i !== a.j); if (kept) rescue(n, e, v.t, r);
         if (RULE[1 - o] === 'ohana') { const was = n.pieces.length; n.pieces = family(n.pieces, 1 - o, 1 << s.pieces[a.j].t); if (r && n.pieces.length < was) n.uses[1 - o]++; }
       }
       break;
@@ -242,6 +252,7 @@ function squares(n, o, r, a, sudden) {
   if (z) {
     const e = 1 - o, had = n.pieces.length, king = z >> n.kings[e] & 1 && !(a.k === 'a' && a.j < 0); let types = 0;
     if (RULE[e] === 'save') { const hit = n.pieces.filter(q => q.o === e && z >> q.p & 1).sort((x, y) => POWER[e][y.t] - POWER[e][x.t])[0]; if (hit && !(z >> n.kings[e] & 1) && spare(n, e, hit, r, a.keep)) { n.pieces = n.pieces.map(q => q === hit ? { ...q, p: n.kings[e] } : q); rescue(n, e, hit.t, r); } }
+    gone(n, e, n.pieces.filter(q => q.o === e && z >> q.p & 1).map(q => q.t));
     n.pieces = n.pieces.filter(q => { if (q.o === o || !(z >> q.p & 1)) return true; types |= 1 << q.t; return false; }); if (RULE[e] === 'ohana' && types) n.pieces = family(n.pieces, e, types); const got = had - n.pieces.length;
     if (got || king) { n.sq = [o, got, king ? 1 : 0]; if (r) n.uses[o]++; }
     if (king) {
@@ -296,6 +307,7 @@ function actions(s, buy, all) {
   }
   if (R === 'promo' && h1 && s.pieces.some(q => q.o === o && q.t === 0 && (q.p / W | 0) === (o ? H - 1 : 0))) s.pieces.forEach((q, i) => { if (q.o === o) for (const t of all ? [0, 1, 2] : [2]) if (t !== q.t && left(s, o, t)) out.push({ k: 'x', w: 'promo', i, t }); });
   if (R === 'wind' && all && !s.sp && lowest(s.hands[o], PRICE[o])) for (let x = 0; x < N; x++) for (let y = x + 1; y < N; y++) out.push({ k: 'x', w: 'wind', a: x, b: y });   // bots pick theirs in gusts
+  if (R === 'back' && h1 && !s.moved && !s.used && s.lost) for (const t of new Set(s.lost[o])) if (left(s, o, t)) out.push({ k: 'x', w: 'back', t });
   if (R === 'borrow' && !s.extra && !s.sp && lowest(s.hands[o], PRICE[o])) out.push({ k: 'x', w: 'borrow' });
   if (canPlant(s, o)) for (let v = 1; v < 15; v++) if (s.hands[o][v]) out.push({ k: 'p', v });
   if (buy && hasRoom(s, o)) for (let t = 0; t < COST[o].length; t++) if (buy[t] && left(s, o, t)) {
@@ -365,35 +377,55 @@ const HITS = HIT.map(T => T.map(M => Int32Array.from(M, l => l.reduce((m, c) => 
 const upAt = Array.from({ length: 15 }, () => []), unseen = new Uint8Array(15);
 const money = (s, o, me) => o === me ? worth(s.hands[o]) + 7 * s.hands[o][0] + 6 * s.hands[o][JOKER] : 7.3 * count(s.hands[o]);
 const NEAR = { best: 0 };
+const SLOT = Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => ({ board: null, at: Array.from({ length: 15 }, () => []), un: new Uint8Array(15), miss: new Float64Array(15), left: 0, ver: 0})));
+// Every answer so far, under a 52-bit id made from everything the answer depends on. A newer one replaces an older one in the same place
+const KEYS = new Float64Array(262144), VALS = new Float64Array(262144), BESTS = new Float64Array(262144), ASK = { n: 0, hit: 0 };
+const SIG = new Int32Array(80), HITNOW = new Int32Array(80), REACH = [];
+function cards(s, o, me, base) {
+  const Z = SLOT[me * 2 + (o === me ? 1 : 0)], hand = s.hands[1 - me], kn = o === me ? s.known[me] : 0; let z;
+  for (let i = 0; i < 4; i++) { z = Z[i]; if (z.board === s.board && z.up === s.up && z.hand === hand && z.deck === s.deck && z.under === s.under && z.kn === kn && z.base === base) { if (i) { Z[i] = Z[0]; Z[0] = z; } return z; } }
+  z = Z[3]; Z[3] = Z[2]; Z[2] = Z[1]; Z[1] = Z[0]; Z[0] = z;
+  z.board = s.board; z.up = s.up; z.hand = hand; z.deck = s.deck; z.under = s.under; z.kn = kn; z.base = base;
+  const at = z.at, un = z.un; let left = 0; un.fill(0); for (let v = 0; v < 15; v++) at[v].length = 0;
+  for (let c = 0; c < N; c++) if (s.board[c]) { if (s.up[c] || kn >> c & 1) at[s.board[c]].push(c); else { un[s.board[c]]++; left++; } }
+  for (const v of s.deck) { un[v]++; left++; }
+  for (const c in s.under) for (const u of s.under[c]) if (!u.up) { un[u.v]++; left++; }
+  for (let v = 1; v < 15; v++) if (hand[v]) { un[v] += hand[v]; left += hand[v]; }
+  let a1 = o * 2 + me + 17, a2 = base * 1000 | 0; const mix = x => { a1 = Math.imul(a1 ^ x, 0x9E3779B1); a1 ^= a1 >>> 15; a2 = Math.imul(a2 + x | 0, 0x85EBCA6B); a2 ^= a2 >>> 13; };
+  for (let v = 1; v < 15; v++) { mix(at[v].length * 64 + un[v]); for (const c of at[v]) mix(c * 2 + (s.up[c] ? 1 : 0)); } z.h1 = a1; z.h2 = a2;
+  for (let v = 1; v <= 13; v++) { const odds = left ? (un[v] + un[JOKER]) / left : 0; z.miss[v] = odds ? Math.min(20, Math.max(base * .7, base * .11 / odds)) : 40; }
+  return z;
+}
 function eta(s, o, me, b) {
-  let left = 0; unseen.fill(0); for (const l of upAt) l.length = 0;
-  for (let c = 0; c < N; c++) if (s.board[c]) { if (s.up[c] || o === me && s.known[me] >> c & 1) upAt[s.board[c]].push(c); else { unseen[s.board[c]]++; left++; } }
-  for (const v of s.deck) { unseen[v]++; left++; }
-  for (const c in s.under) for (const u of s.under[c]) if (!u.up) { unseen[u.v]++; left++; }   // covered before anyone flipped it
-  const theirs = s.hands[1 - me]; for (let v = 1; v < 15; v++) if (theirs[v]) { unseen[v] += theirs[v]; left += theirs[v]; }
-  const low = cheap(s, o), king = s.kings[o], cash = money(s, o, me), mine = []; let foes = 1 << s.kings[1 - o]; for (const q of s.pieces) if (q.o === o) mine.push(q); else foes |= 1 << q.p;
-  const M = Math.min(12, mine.length), REACH = mine.map(q => STEPS[o][q.t][q.p]), KD = KDIST[o][king]; for (let j = 0; j < M; j++) mine[j] = HITS[o][mine[j].t][mine[j].p] & foes;
-  const wild = upAt[JOKER], base = b.miss || 5; let sum = 0, best = 99;
+  const z = cards(s, o, me, b.miss || 5), upAt = z.at, low = cheap(s, o), king = s.kings[o], cash = money(s, o, me), own1 = s.hands[o], P = s.pieces; let foes = 1 << s.kings[1 - o], len = 0;
+  for (let i = 0; i < P.length; i++) { const q = P[i]; if (q.o === o) SIG[len++] = q.t * 32 + q.p; else foes |= 1 << q.p; }
+  const M = Math.min(12, len); for (let j = 0; j < M; j++) HITNOW[j] = HITS[o][SIG[j] >> 5][SIG[j] & 31] & foes;
+  let a1 = z.h1, a2 = z.h2; const mix = x => { a1 = Math.imul(a1 ^ x, 0x9E3779B1); a1 ^= a1 >>> 15; a2 = Math.imul(a2 + x | 0, 0x85EBCA6B); a2 ^= a2 >>> 13; };
+  mix(len * 4096 + king * 64 + low); mix(cash * 10 + .5 | 0); mix(s.need * 2 + (s.plant ? 1 : 0)); for (let j = 0; j < M; j++) { mix(SIG[j]); mix(HITNOW[j]); }
+  if (o === me && s.plant) for (let v = 1; v < 15; v++) mix(own1[v]);
+  const id = (a2 >>> 0) * 1048576 + (a1 >>> 0 & 1048575) + 1, at = (a1 >>> 14) & 262143; ASK.n++;
+  if (KEYS[at] === id) { ASK.hit++; NEAR.best = BESTS[at]; return VALS[at]; }
+  for (let j = 0; j < M; j++) REACH[j] = STEPS[o][SIG[j] >> 5][SIG[j] & 31];
+  const KD = KDIST[o][king], wild = upAt[JOKER], wn = wild.length; let sum = 0, best = 99;
   for (let v = 1; v <= 13; v++) {
-    const own = upAt[v], n = own.length + wild.length, odds = left ? (unseen[v] + unseen[JOKER]) / left : 0, miss = odds ? Math.min(20, Math.max(base * .7, base * .11 / odds)) : 40;
+    const own = upAt[v], on = own.length, n = on + wn, miss = z.miss[v];
     let t = 0, used = 0, took = 0, k = 0, fresh = 0;
     if (n) for (; k < s.need && k < n; k++) {
       let bd = 99, bi = 0, bj = -1;
       for (let i = 0; i < n; i++) if (!(used >> i & 1)) {
-        const c = i < own.length ? own[i] : wild[i - own.length];
-        for (let j = 0; j < M; j++) if (!(took >> j & 1)) { let d = REACH[j][c] + (s.up[c] ? 0 : 2); if (d > 1 && mine[j] >> c & 1) d = 1; if (d < bd) { bd = d; bi = i; bj = j; } }
-        if (!(took >> 12 & 1)) { const d = KD[c] + (s.up[c] ? 0 : 1); if (d < bd) { bd = d; bi = i; bj = 12; } }
-        const d = KD[c] + (s.up[c] ? .6 : 1.6); if (d < bd) { bd = d; bi = i; bj = -1; }
+        const c = i < on ? own[i] : wild[i - on], up = s.up[c], more = up ? 0 : 2;
+        for (let j = 0; j < M; j++) if (!(took >> j & 1)) { let d = REACH[j][c] + more; if (d > 1 && HITNOW[j] >> c & 1) d = 1; if (d < bd) { bd = d; bi = i; bj = j; } }
+        if (!(took >> 12 & 1)) { const d = KD[c] + (up ? 0 : 1); if (d < bd) { bd = d; bi = i; bj = 12; } }
+        const d = KD[c] + (up ? .6 : 1.6); if (d < bd) { bd = d; bi = i; bj = -1; }
       }
       t += bd; used |= 1 << bi; if (bj >= 0) took |= 1 << bj; else fresh++;
     }
-    let sow = 0; if (s.plant && o === me) sow = Math.min(s.need - k, s.hands[o][v] + s.hands[o][JOKER]);   // cards in hand can be planted
-    const buy = fresh + Math.max(0, s.need - k - (mine.length + 1 - (k - fresh)));
+    let sow = 0; if (s.plant && o === me) sow = Math.min(s.need - k, own1[v] + own1[JOKER]);
+    const buy = fresh + Math.max(0, s.need - k - (len + 1 - (k - fresh)));
     t += (s.need - k - sow) * miss + sow * 1.3 + Math.max(0, buy * low - cash) / 7;
     if (t < best) best = t; sum += Math.exp(-t / 3);
   }
-  NEAR.best = best;
-  return -3 * Math.log(sum + 1e-12);
+  KEYS[at] = id; BESTS[at] = NEAR.best = best; return VALS[at] = -3 * Math.log(sum + 1e-12);
 }
 
 // Bot settings. buy: [swirl, half circle, cube]. deny: how much the other player's progress matters. value: worth of each piece.
@@ -419,7 +451,7 @@ function risk(s, o, value, me) {
   for (const q of s.pieces) if (q.o !== o) hit |= HITS[1 - o][q.t][q.p];
   if (hit >> king & 1) worst = .8 + count(s.hands[o]) * .9;
   for (const e of s.pieces) if (e.o === o) {
-    if (hit >> e.p & 1) worst = Math.max(worst, RULE[o] === 'save' && e.p !== king && count(s.hands[o]) ? 1 : .3 + value * POWER[o][e.t] * (RULE[o] === 'ohana' ? kin(s, o, e.t) : 1));
+    if (hit >> e.p & 1) worst = Math.max(worst, (RULE[o] === 'save' || RULE[o] === 'back') && e.p !== king && count(s.hands[o]) ? 1 : .3 + value * POWER[o][e.t] * (RULE[o] === 'ohana' ? kin(s, o, e.t) : 1));
     if (KDIST[1 - o][foe][e.p] <= 1 && e.p !== king) worst = Math.max(worst, .7 * value * POWER[o][e.t]);
   }
   if (RULE[1 - o] === 'graze') for (const e of s.pieces) if (e.o === o && s.up[e.p] && ripe(s, e.p) && s.pieces.some(q => q.o !== o && q.p === e.p)) worst = Math.max(worst, .7 * value * POWER[o][e.t]);
@@ -450,6 +482,14 @@ function danger(s, o) {
   const near = MOVE[o][3][s.kings[o]]; let n = 0; for (const c of near) if (hit >> c & 1) n++;
   return (hit >> s.kings[o] & 1) + n / (near.length + 1);
 }
+// Getting ready for a special rule, 0 to 1: Ginko's best peasant on its way across, Sage's longest unfinished row, Baobab's fullest unfinished square
+const bits = x => { let n = 0; while (x) { x &= x - 1; n++; } return n; };
+function setup(s, o) {
+  const R = RULE[o]; if (R !== 'promo' && R !== 'rooted' && R !== 'square') return 0; let v = 0;
+  if (R === 'promo') { for (const q of s.pieces) if (q.o === o && !q.t) v = Math.max(v, (o ? q.p / W | 0 : H - 1 - (q.p / W | 0)) / (H - 1)); return v * v; }
+  const m = stand(s, o); if (R === 'rooted') { for (const l of LINES[o]) { const n = bits(m & l); if (n > 3) return 0; v = Math.max(v, n / 4); } return v * v; }
+  for (const [c] of SQUARES[o]) { const n = bits(m & c); if (n < 4) v = Math.max(v, n / 4); } return v * v;
+}
 function evaluate(s, me, b, next) {
   if (s.winner === me) return 1000 - s.turns; if (s.winner === 1 - me) return -1000 + s.turns; if (s.winner === 2) return 0;
   if (s.winner === 3) return 25 * (face(s, s.kings[me]) - face(s, s.kings[1 - me]));
@@ -471,6 +511,8 @@ function evaluate(s, me, b, next) {
     v += near * (2 * (Math.min(p, 6) - Math.min(q, 6)) - 5 * (Math.max(0, s.low - 1 - p) - Math.max(0, s.low - 1 - q)));
     if (s.sudden && next === foe && p + 1 === s.low && loose(s, me)) v -= 300;
   }
+  if (b.small && !s.sudden) { const h = s.hands[me]; v += b.small * Math.min(3, h[1] + h[2] + h[3] + h[4]); }   // low cards pay for special rules and cheap seedlings
+  if (b.setup && !s.sudden) v += b.setup * (setup(s, me) - .5 * setup(s, foe));
   if (b.sow && s.plant) v += b.sow * best4(s, me);
   v -= (b.fear || 1) * risk(s, me, b.scale, me) * (next === foe ? .8 : .2); if (b.hunt) v += b.hunt * risk(s, foe, b.scale, me) * (next === foe ? .25 : .9);
   return v;
@@ -513,15 +555,15 @@ function guess(s, me, r) {
   const n = clone(s), foe = 1 - me, hid = [], pool = []; n.under = {}; n.deck = s.deck.slice();
   for (let c = 0; c < N; c++) if (s.board[c] && !s.up[c] && !(s.known[me] >> c & 1)) { hid.push(c); pool.push(s.board[c]); }
   for (const v of s.deck) pool.push(v);
-  let held = 0; for (let v = 1; v < 15; v++) for (let k = 0; k < s.hands[foe][v]; k++) { pool.push(v); held++; }
+  
   const cov = []; for (const c in s.under) n.under[c] = s.under[c].map(u => { const w = { ...u }; if (!u.up && !(u.k && u.k[me])) { cov.push(w); pool.push(u.v); } return w; });
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
   for (const c of hid) n.board[c] = pool.pop(); for (const w of cov) w.v = pool.pop();
-  for (let v = 1; v < 15; v++) n.hands[foe][v] = 0; while (held--) n.hands[foe][pool.pop()]++;
+  
   n.deck = pool; return n;
 }
 // The strongest player: takes its best few choices and plays each one out many times, a few turns ahead, until the time (ms) is up.
-const AHEAD = 5, clock = () => typeof performance === 'undefined' ? Date.now() : performance.now();
+let STYLE = []; const setFoe = (...x) => { STYLE = x; BOOK.clear(); }; const AHEAD = 5, clock = () => typeof performance === 'undefined' ? Date.now() : performance.now();
 function ponder(s, b, r, seen, ms, tries = 1e9) {
   if (s.duel || s.ask || looks(s, s.turn).length) return choose(s, b, 1, r, seen);
   const end = clock() + ms, late = end + ms / 2, me = s.turn; SECOND = s.extra === 2;
@@ -548,6 +590,94 @@ function play(s, b, depth, r, seen, slip = 0, ms = 0) {
   return ms ? ponder(s, b, r, seen, ms) : choose(s, b, depth, r, seen);
 }
 
+
+const SHARE = 1; let NODES = 0; const nodes = () => NODES;
+// Style settings that can be learned by matchup: see = always weigh up the best turn that uses the tribe's special rule, keep = never buy below this many cards in hand
+const special = (g, a, n, me) => { switch (RULE[me]) {
+  case 'spit': case 'shift': case 'promo': case 'borrow': case 'back': case 'wind': return a.k === 'x' && a.w !== 'look';
+  case 'wrap': return !!a.warp; case 'cycle': return a.as != null; case 'tandem': return a.mate != null; case 'graze': return a.k === 'h' && a.i != null && g.pieces[a.i].p !== g.kings[me];
+  case 'spread': return a.k === 'b' && a.at != null && a.at !== g.kings[me]; case 'rooted': case 'square': case 'dance': return n.uses[me] > g.uses[me]; } return false; };
+// The w best whole turns for the player to move: [value, actions, end state as far as that player can tell]
+function plans(s, b, w, windy, seen) {
+  const me = s.turn, see = b.see && windy; let trick = null; const tricks = new Set(), done = [], ids = new Set(); let beam = [[0, [], s]]; const spy = looks(s, me);
+  if (spy.length) return [[0, [{ k: 'x', w: 'look', c: spy[0] }], null]];
+  for (let step = 0; beam.length && step < 9; step++) {
+    const next = [];
+    for (const [, l, g] of beam) { const list = actions(g, step > 5 ? null : b.buy); if (windy && RULE[me] === 'wind') list.push(...gusts(g, b, me));
+      for (const a of list) {
+        const n = apply(g, a); if (b.keep && a.k === 'b' && count(n.hands[me]) < b.keep) continue; const over = n.winner >= 0 || n.turns !== g.turns && !n.ask || n.ask, v = evaluate(n, me, b, 1 - me) + (n.scout > (s.scout || 0) ? .15 : 0) - (over && seen ? 1.5 * (seen.get(key(n)) || 0) : 0);
+        if (see && special(g, a, n, me)) { tricks.add(a); if (!trick || v > trick[0]) trick = [v, [...l, a], n, over]; }
+        (over ? done : next).push([v, l, a, n]);
+      } }
+    next.sort((x, y) => y[0] - x[0]); beam = []; const met = new Set();
+    for (const [v, l, a, n] of next) { if (beam.length >= w + 1) break; const id = Math.round(v * 1e4) * 1000 + n.pieces.length * 4 + (n.moved ? 2 : 0) + (n.used ? 1 : 0); if (met.has(id)) continue; met.add(id); beam.push([v, [...l, a], n]); }
+  }
+  done.sort((x, y) => y[0] - x[0]); const out = [];
+  for (const [v, l, a, n] of done) { const id = Math.round(v * 1e4); if (ids.has(id)) continue; ids.add(id); out.push([v, [...l, a], n]); if (out.length >= w || v > 500) break; }
+  if (see && !(out[0] && out[0][0] > 500)) {
+    // Spitfire hits the gardener's column, so also try it after each gardener move, which the search above rarely gets to
+    if (RULE[me] === 'spit' && !s.used && !s.sp && !s.moved) for (const a of actions(s, null)) if (a.k === 'm' && a.i < 0) { const n = apply(s, a); if (n.winner < 0 && n.turns === s.turns) for (const x of actions(n, null)) if (x.w === 'spit') { const z = apply(n, x), v = evaluate(z, me, b, 1 - me); tricks.add(x); if (!trick || v > trick[0]) trick = [v, [a, x], z, z.winner >= 0 || z.turns !== s.turns || z.ask]; } }
+    if (trick && !out.some(x => x[1].some(a => tricks.has(a)))) { const p = trick[3] ? [[trick[0], [], trick[2]]] : plans(trick[2], { ...b, see: 0 }, 1, false); if (p.length) out.push([p[0][0], [...trick[1], ...p[0][1]], p[0][2]]); }
+  }
+  return out;
+}
+// Low and high: instead of three random deals, one future where every card turned up is the lowest it could be, and one where it is the highest,
+// never one that makes three matching face-up cards (jokers count) and never a joker, except in mode 'joker' (see wildly). The card trades places with wherever it was hiding, so no card is made up.
+let ENDS = 0, EYES = 0, MODE = 'random'; const setMode = x => { MODE = x; };   // ENDS: 1 lowest, 2 highest, 0 as dealt
+function turnUp(g, a) {
+  const o = g.turn, cells = a.k === 'f' ? [g.kings[o]] : a.k === 'x' && a.w === 'spit' ? a.z.filter(x => !g.up[x]) : a.k === 'x' && a.w === 'look' ? [a.c] : []; if (!cells.length) return g;
+  const n = { ...g, board: g.board.slice(), deck: g.deck.slice() }, up = new Uint8Array(15), set = new Set(cells); for (let c = 0; c < N; c++) if (n.up[c]) up[n.board[c]]++;
+  for (const c of cells) {
+    if (n.known[EYES] >> c & 1) { up[n.board[c]]++; continue; }   // this one it has really seen
+    let best = 0, at = -1; const wildly = MODE === 'joker' && ENDS === 2 && !n.joked && n.deck.length < 7;   // near the end of the deck, a joker nobody has seen may be the high card, once in a future
+    const fits = v => v === JOKER ? wildly : v && best !== JOKER && up[v] + 1 + up[JOKER] < n.need && (!best || (ENDS === 1 ? v < best : v > best));
+    for (let x = 0; x < N; x++) if (n.board[x] && !n.up[x] && !(n.known[EYES] >> x & 1) && (x === c || !set.has(x) || cells.indexOf(x) > cells.indexOf(c)) && fits(n.board[x])) { best = n.board[x]; at = x; }
+    n.deck.forEach((v, i) => { if (fits(v)) { best = v; at = N + i; } });
+    if (at >= 0 && at !== c) { const was = n.board[c]; n.board[c] = best; if (at < N) n.board[at] = was; else n.deck[at - N] = was; }
+    if (n.board[c] === JOKER && wildly) n.joked = 1; up[n.board[c]]++;
+  }
+  return n;
+}
+// Carry out a planned turn with the guessed cards. If something turned out differently, finish the turn with the best single steps.
+function carry(g, l, b, q) {
+  const me = g.turn, t0 = g.turns; for (const a of l) { if (g.winner >= 0 || g.turns !== t0) return g;
+    if (a.i >= 0 && !(g.pieces[a.i] && g.pieces[a.i].o === me) || a.j >= 0 && !(g.pieces[a.j] && g.pieces[a.j].o !== me)) break; if (ENDS) g = turnUp(g, a); g = apply(g, a, q); }
+  for (let c = 0; c < 12 && g.winner < 0 && (g.turns === t0 || g.ask); c++) { const p = plans(g, b, 1, false); if (!p.length) break; if (ENDS) g = turnUp(g, p[0][1][0]); g = apply(g, p[0][1][0], q); }
+  return g;
+}
+// Turns already worked out in this game, by either player, in any guess or earlier decision. The id holds only what the player to move can tell,
+// plus how many of each card are out of sight, so nothing leaks between players.
+const BOOK = new Map(), TALLY = { hit: 0, miss: 0 }; const forget = () => BOOK.clear(), tally = () => TALLY, UN = new Uint8Array(15);
+function sight(s, w, windy) {
+  const me = s.turn; UN.fill(0); let t = me * 8 + (s.moved ? 4 : 0) + (s.used ? 2 : 0) + (windy ? 1 : 0) + ',' + w + ',' + s.extra + s.sp + s.looked + s.sudden + s.saved + s.mined + s.did + ',' + s.duel + ',' + s.ask + ',' + s.dance + ',' + s.credit + ',' + s.plan + ',' + (s.warps || '') + ',' + s.deck.length + ',' + s.kings + ',' + s.known[me] + ',' + (s.lost ? s.lost.join('/') : '') + ';';
+  for (let c = 0; c < N; c++) { const v = s.board[c]; if (!v) t += '-'; else if (s.up[c]) t += String.fromCharCode(64 + v); else { UN[v]++; t += s.known[me] >> c & 1 ? String.fromCharCode(96 + v) : '?'; } }
+  for (const v of s.deck) UN[v]++; for (const c in s.under) { t += ';' + c; for (const u of s.under[c]) { if (!u.up) UN[u.v]++; t += u.up ? 'u' + u.v : u.k && u.k[me] ? 'k' + u.v : 'x'; } }
+  t += ';' + s.hands[0] + ';' + s.hands[1] + ';' + UN + ';'; for (const q of s.pieces) t += String.fromCharCode(40 + (q.o * 3 + q.t) * 32 + q.p); return t;
+}
+function known(s, b, w, windy) {
+  const id = sight(s, w, windy); let l = BOOK.get(id); if (l) { TALLY.hit++; return l; } TALLY.miss++; l = plans(s, b, w, windy).map(p => [p[0], p[1]]); if (BOOK.size > 60000) BOOK.clear(); BOOK.set(id, l); return l;
+}
+const leaf = (g, me) => g.winner === me ? 1 : g.winner === 1 - me ? -1 : g.winner >= 0 ? 0 : .9 * Math.tanh(evaluate(g, me, BOTS.mixed, g.turn) / 14);
+function look(g, me, stop, lo, hi, w, q, deep) {
+  NODES++; if (g.winner >= 0 || g.turns >= stop) return leaf(g, me); const o = g.turn, b = STYLE[o]; let best = o === me ? -2 : 2;
+  for (const [, l] of (SHARE ? known : plans)(g, b, w, deep < 2)) { const v = look(carry(g, l, b, q), me, stop, lo, hi, w, q, deep + 1);
+    if (o === me) { if (v > best) best = v; if (best > lo) lo = best; } else { if (v < best) best = v; if (best < hi) hi = best; } if (lo >= hi) break; }
+  return best;
+}
+function tree(s, seen, r, guesses, w = 3, depth = 5) {
+  LAST = null; SCORES = null; const me = s.turn, b = STYLE[me]; if (s.duel || s.ask || s.extra === 2 && false) return choose(s, b, 1, r, seen);
+  const l = plans(s, b, w, true, seen); LAST = l.map(x => x[1]); if (l.length < 2 || l[0][0] > 500 && l[0][2].winner === me) return l[0][1][0]; if (l.every(x => x[1][0] === l[0][1][0])) return l[0][1][0];
+  const t = l.map(() => 0), stop = s.turns + depth;
+  for (let k = 0; k < guesses; k++) { const seed = Math.floor(r() * 2 ** 31), W = guess(s, me, r); ENDS = MODE === 'random' ? 0 : 1 + k % 2; EYES = me; l.forEach((x, i) => { const q = rng(seed); t[i] += look(carry(W, x[1], b, q), me, stop, -2, 2, w, q, 1); }); }
+  let bi = 0, bv = -9; l.forEach((x, i) => { let v = t[i] / guesses; if (seen && x[2] && (seen.get(key(x[2])) || 0) > 1) v = Math.min(v, 0); v += .004 * (x[0] - l[0][0]); if (v > bv) { bv = v; bi = i; } });
+  LAST = [l[bi][1]]; SCORES = l.map((x, i) => [x[1], t[i] / guesses, i === bi]); return l[bi][1][0];
+}
+// Like tree, but gives every step up to the next surprise (a flip, harvest or look), so a settled turn isn't thought through again at each step
+let LAST = null, SCORES = null; const scores = () => SCORES;
+function steps(s, seen, r, guesses, w, depth) {
+  const a = tree(s, seen, r, guesses, w, depth); if (RULE[1 - s.turn] === 'save') return [a];   // Preserve may bring a captured seedling back or not, so look again after every step
+  const l = LAST && LAST.find(x => x[0] === a) || [a], i = l.findIndex(x => x.k === 'f' || x.k === 'h' || x.k === 'x' && x.w !== 'shift' && x.w !== 'promo' && x.w !== 'borrow' && x.w !== 'back'); return i < 0 ? l : l.slice(0, i + 1);
+}
 // Same position, same player to move. Seen three times at the start of a turn, the game is a draw.
 const key = s => (s.turn ^ (s.moved ? 1 : 0)) + '|' + s.board.join() + '|' + s.up.join() + '|' + JSON.stringify(s.under) + '|' + s.kings + '|' + s.hands[0].join() + '|' + s.hands[1].join() + '|' + s.pieces.map(q => (q.o * 3 + q.t) * 30 + q.p).sort((a, b) => a - b);
 
@@ -568,10 +698,28 @@ function playGame(seed, bots, opt, depth, limit = 160) {
 }
 
 for (const b of Object.values(BOTS)) b.scale = b.value[1] / 1.4;
-const api = { saves, price, W, H, N, JOKER, KING, TRIBE, RANK, MOVE, HIT, DIST, CORNERS, BOTS, rng, newGame, apply, actions, payments, jokerPay, canHarvest, canFlip, canPlant, left, LIMIT, hasRoom, holdsSet, matching, rowOf, lowest, NEXT, PAIR, out, worth, count, paysFor, eta, evaluate, key, choose, ponder, guess, play, playGame };
+const api = { setFoe, scores, ends: (e, p) => { ENDS = e; EYES = p; }, setMode, turnUp, forget, tally, tree, steps, nodes, plans, saves, price, W, H, N, JOKER, KING, TRIBE, RANK, MOVE, HIT, DIST, CORNERS, BOTS, rng, newGame, apply, actions, payments, jokerPay, canHarvest, canFlip, canPlant, left, LIMIT, hasRoom, holdsSet, matching, rowOf, lowest, NEXT, PAIR, out, worth, count, paysFor, eta, evaluate, key, choose, ponder, guess, play, playGame };
 return api;
 }
 // On its own the engine is Basil against Basil with no special rule, which is what the older checks and play style tests use.
 const PLAIN = { name: 'Basil', pieces: TRIBES.Basil.pieces }, main = { ...build(PLAIN, PLAIN), build, TRIBES };
 if (typeof module !== 'undefined' && module.exports) module.exports = main; else root.Engine = main;
+})(typeof self !== 'undefined' ? self : globalThis);
+
+return module.exports; })();
+const S = {"Basil":"breaker","Mint":"breaker","Venus Flytrap":"breaker","Chili":"breaker","Ginko":"banker","Yucca":"breaker","Coffee":"banker","Corkscrew Hazel":"breaker","Rose":"banker","Baobab":"breaker","Willow":"banker","Oolong":"breaker","Thyme":"banker","Sage":"hunter","Sycamore":"learned","Pando":"learned"}, FOCUS = {"Basil":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Chili":{"Basil":0.15,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":0.15,"Mint":0.15,"Oolong":1.5,"Sage":0.15,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Coffee":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Corkscrew Hazel":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Venus Flytrap":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Ginko":{"Basil":0.15,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":0.15,"Mint":0.15,"Oolong":1.5,"Sage":0.15,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":0.15,"Yucca":1.5},"Mint":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Oolong":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Sage":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Thyme":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Baobab":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Sycamore":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Pando":{"Basil":0.15,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":0.15,"Mint":0.15,"Oolong":1.5,"Sage":0.15,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":0.15,"Yucca":1.5},"Willow":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Rose":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5},"Yucca":{"Basil":1.5,"Chili":1.5,"Coffee":1.5,"Corkscrew Hazel":1.5,"Venus Flytrap":1.5,"Ginko":1.5,"Mint":1.5,"Oolong":1.5,"Sage":1.5,"Thyme":1.5,"Baobab":1.5,"Sycamore":1.5,"Pando":1.5,"Willow":1.5,"Rose":1.5,"Yucca":1.5}}, WAYS = {"Basil":{"Basil":0,"Chili":0,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":0,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Chili":{"Basil":2,"Chili":2,"Coffee":2,"Corkscrew Hazel":2,"Venus Flytrap":2,"Ginko":2,"Mint":2,"Oolong":1,"Sage":2,"Thyme":2,"Baobab":1,"Sycamore":2,"Pando":2,"Willow":2,"Rose":2,"Yucca":2},"Coffee":{"Basil":2,"Chili":2,"Coffee":2,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":2,"Mint":2,"Oolong":1,"Sage":2,"Thyme":2,"Baobab":1,"Sycamore":2,"Pando":2,"Willow":1,"Rose":2,"Yucca":2},"Corkscrew Hazel":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":1,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Venus Flytrap":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":1,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Ginko":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":1,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Mint":{"Basil":0,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":0,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Oolong":{"Basil":2,"Chili":2,"Coffee":2,"Corkscrew Hazel":2,"Venus Flytrap":2,"Ginko":2,"Mint":2,"Oolong":1,"Sage":2,"Thyme":2,"Baobab":1,"Sycamore":2,"Pando":2,"Willow":2,"Rose":2,"Yucca":2},"Sage":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":0,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Thyme":{"Basil":2,"Chili":2,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":2,"Mint":2,"Oolong":1,"Sage":2,"Thyme":1,"Baobab":1,"Sycamore":2,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Baobab":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":1,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Sycamore":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":1,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Pando":{"Basil":0,"Chili":0,"Coffee":0,"Corkscrew Hazel":0,"Venus Flytrap":0,"Ginko":0,"Mint":0,"Oolong":0,"Sage":0,"Thyme":0,"Baobab":0,"Sycamore":0,"Pando":0,"Willow":0,"Rose":0,"Yucca":0},"Willow":{"Basil":2,"Chili":2,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":2,"Mint":2,"Oolong":1,"Sage":2,"Thyme":1,"Baobab":1,"Sycamore":2,"Pando":2,"Willow":1,"Rose":1,"Yucca":2},"Rose":{"Basil":1,"Chili":1,"Coffee":1,"Corkscrew Hazel":1,"Venus Flytrap":1,"Ginko":1,"Mint":1,"Oolong":1,"Sage":1,"Thyme":1,"Baobab":1,"Sycamore":0,"Pando":1,"Willow":1,"Rose":1,"Yucca":1},"Yucca":{"Basil":2,"Chili":2,"Coffee":2,"Corkscrew Hazel":2,"Venus Flytrap":2,"Ginko":2,"Mint":2,"Oolong":2,"Sage":2,"Thyme":2,"Baobab":2,"Sycamore":2,"Pando":2,"Willow":2,"Rose":2,"Yucca":2}}, SCORE = {"Basil":{"Basil":[1,0,0,2,0,1],"Chili":[1,0,0,2,0,2],"Coffee":[0,2,1,2,0,0],"Corkscrew Hazel":[0,0,2,2,0,2],"Venus Flytrap":[0,1,1,2,0,2],"Ginko":[1,0,0,2,0,2],"Mint":[1,0,0,2,0,2],"Oolong":[0,0,1,2,0,1],"Sage":[1,0,0,2,0,2],"Thyme":[1,0,2,2,0,2],"Baobab":[0,0,2,2,0,2],"Sycamore":[1,0,2,2,0,1],"Pando":[1,0,2,2,0,2],"Willow":[1,0,2,2,0,2],"Rose":[0,0,2,2,0,1],"Yucca":[1,0,2,2,0,2]},"Chili":{"Basil":[2,2,0,2,2,2],"Chili":[1,2,0,2,2,2],"Coffee":[1,2,1,2,2,2],"Corkscrew Hazel":[1,2,2,2,2,2],"Venus Flytrap":[1,1,1,2,0,2],"Ginko":[2,2,0,2,1,2],"Mint":[2,2,0,2,1,2],"Oolong":[1,2,1,2,2,2],"Sage":[2,2,0,2,2,2],"Thyme":[1,2,2,1,2,2],"Baobab":[1,2,0,2,2,2],"Sycamore":[1,1,1,2,1,2],"Pando":[2,2,1,2,1,2],"Willow":[2,2,0,1,2,2],"Rose":[2,2,1,2,2,2],"Yucca":[2,2,2,2,2,2]},"Coffee":{"Basil":[2,2,0,2,2,2],"Chili":[1,2,0,2,2,2],"Coffee":[1,2,0,2,2,2],"Corkscrew Hazel":[1,2,0,2,2,2],"Venus Flytrap":[1,2,0,2,2,2],"Ginko":[2,2,0,2,2,2],"Mint":[2,2,0,2,2,2],"Oolong":[1,2,0,2,2,2],"Sage":[2,2,0,2,2,2],"Thyme":[1,2,0,2,2,2],"Baobab":[1,2,0,2,2,2],"Sycamore":[1,0,0,2,2,2],"Pando":[1,2,0,2,2,2],"Willow":[2,2,0,2,2,2],"Rose":[1,2,0,2,2,2],"Yucca":[2,2,0,2,2,2]},"Corkscrew Hazel":{"Basil":[2,1,1,2,2,1],"Chili":[1,1,1,2,2,1],"Coffee":[1,2,1,2,2,1],"Corkscrew Hazel":[1,1,1,2,2,1],"Venus Flytrap":[1,1,1,2,2,1],"Ginko":[2,1,1,2,2,1],"Mint":[2,2,0,2,2,1],"Oolong":[1,1,1,2,2,1],"Sage":[2,1,1,2,2,1],"Thyme":[1,1,1,2,2,1],"Baobab":[1,1,1,2,2,1],"Sycamore":[1,1,1,2,2,1],"Pando":[2,1,1,2,2,1],"Willow":[2,0,1,2,2,1],"Rose":[1,1,1,2,2,1],"Yucca":[2,1,1,2,2,1]},"Venus Flytrap":{"Basil":[2,2,2,2,2,1],"Chili":[0,2,2,2,1,2],"Coffee":[0,2,2,2,2,1],"Corkscrew Hazel":[0,0,2,2,2,2],"Venus Flytrap":[0,1,2,2,1,2],"Ginko":[0,0,2,2,1,2],"Mint":[2,2,0,2,1,1],"Oolong":[0,0,2,2,1,1],"Sage":[2,2,2,2,2,1],"Thyme":[0,0,2,2,2,1],"Baobab":[0,2,2,2,2,2],"Sycamore":[0,0,2,2,1,1],"Pando":[0,0,2,2,1,1],"Willow":[0,0,2,2,2,2],"Rose":[0,0,2,2,2,1],"Yucca":[0,2,2,2,2,1]},"Ginko":{"Basil":[1,0,1,2,2,2],"Chili":[1,0,1,2,1,2],"Coffee":[1,0,1,2,2,2],"Corkscrew Hazel":[1,0,1,2,1,2],"Venus Flytrap":[1,0,1,2,1,2],"Ginko":[1,0,1,2,1,2],"Mint":[1,0,1,2,1,2],"Oolong":[1,0,1,2,1,2],"Sage":[1,0,1,2,1,2],"Thyme":[1,0,1,2,2,2],"Baobab":[1,0,1,2,2,2],"Sycamore":[1,0,1,2,1,2],"Pando":[1,0,1,2,1,2],"Willow":[1,0,1,2,2,2],"Rose":[1,0,1,2,2,2],"Yucca":[1,0,1,2,2,2]},"Mint":{"Basil":[2,1,1,2,1,2],"Chili":[1,1,1,2,1,2],"Coffee":[0,1,1,2,1,2],"Corkscrew Hazel":[1,1,1,2,1,2],"Venus Flytrap":[1,1,1,2,1,2],"Ginko":[2,1,1,2,1,2],"Mint":[2,1,1,2,1,2],"Oolong":[1,1,1,2,1,2],"Sage":[2,1,1,2,1,2],"Thyme":[1,1,1,1,1,2],"Baobab":[1,1,1,2,1,2],"Sycamore":[1,1,1,1,1,2],"Pando":[1,1,1,2,1,2],"Willow":[2,1,1,1,1,2],"Rose":[1,1,1,2,1,2],"Yucca":[1,1,1,2,1,2]},"Oolong":{"Basil":[1,2,0,2,2,1],"Chili":[0,2,1,2,1,1],"Coffee":[0,2,1,2,2,1],"Corkscrew Hazel":[0,0,1,2,2,2],"Venus Flytrap":[0,1,1,2,0,1],"Ginko":[1,0,0,2,1,1],"Mint":[2,0,0,2,1,1],"Oolong":[0,0,1,2,1,1],"Sage":[2,2,0,2,0,1],"Thyme":[1,0,1,2,2,1],"Baobab":[0,2,1,2,2,1],"Sycamore":[1,0,1,2,1,1],"Pando":[1,0,1,2,1,1],"Willow":[2,0,0,2,2,1],"Rose":[0,0,1,2,2,1],"Yucca":[0,0,1,2,0,1]},"Sage":{"Basil":[1,2,1,2,2,2],"Chili":[1,2,1,2,2,2],"Coffee":[1,2,1,2,2,2],"Corkscrew Hazel":[1,2,1,2,2,2],"Venus Flytrap":[1,2,1,2,0,2],"Ginko":[1,2,1,2,1,2],"Mint":[1,2,1,2,1,2],"Oolong":[1,2,1,2,2,2],"Sage":[1,2,1,2,2,2],"Thyme":[1,2,1,2,2,2],"Baobab":[1,2,1,2,2,2],"Sycamore":[1,2,1,2,1,2],"Pando":[1,2,1,2,1,2],"Willow":[1,2,1,2,2,2],"Rose":[1,2,1,2,2,2],"Yucca":[1,2,1,2,2,2]},"Thyme":{"Basil":[2,2,0,2,2,1],"Chili":[1,2,0,2,2,2],"Coffee":[0,2,0,2,2,1],"Corkscrew Hazel":[0,2,1,2,2,2],"Venus Flytrap":[0,2,1,2,2,2],"Ginko":[2,2,0,2,2,2],"Mint":[2,2,0,2,2,2],"Oolong":[1,2,1,2,2,1],"Sage":[2,2,0,2,2,2],"Thyme":[1,2,1,2,2,1],"Baobab":[0,2,0,2,2,2],"Sycamore":[1,2,0,2,2,1],"Pando":[1,2,0,2,2,2],"Willow":[2,2,0,2,2,2],"Rose":[0,2,0,2,2,1],"Yucca":[2,2,0,2,2,1]},"Baobab":{"Basil":[2,2,1,2,2,1],"Chili":[1,2,1,2,2,2],"Coffee":[0,2,1,1,2,1],"Corkscrew Hazel":[0,2,1,2,2,2],"Venus Flytrap":[0,1,1,1,1,2],"Ginko":[2,2,1,2,1,2],"Mint":[2,2,0,2,1,2],"Oolong":[0,2,1,1,2,1],"Sage":[2,2,1,1,2,2],"Thyme":[1,2,1,1,2,1],"Baobab":[0,2,1,1,2,2],"Sycamore":[1,1,1,1,1,1],"Pando":[2,2,1,2,1,2],"Willow":[2,2,1,1,2,2],"Rose":[0,2,1,2,2,1],"Yucca":[2,2,1,1,2,1]},"Sycamore":{"Basil":[2,2,1,2,2,1],"Chili":[1,2,1,2,2,2],"Coffee":[0,2,1,2,2,2],"Corkscrew Hazel":[1,2,2,2,2,2],"Venus Flytrap":[0,2,1,2,0,2],"Ginko":[2,2,1,2,0,2],"Mint":[2,2,0,2,2,2],"Oolong":[1,2,1,2,2,2],"Sage":[2,2,1,2,2,2],"Thyme":[1,2,2,2,2,2],"Baobab":[1,2,2,2,2,2],"Sycamore":[2,2,2,2,0,2],"Pando":[2,2,2,2,2,2],"Willow":[2,2,2,2,2,2],"Rose":[2,2,2,2,2,1],"Yucca":[2,2,2,2,2,2]},"Pando":{"Basil":[1,2,2,2,2,2],"Chili":[1,2,2,2,2,2],"Coffee":[0,2,2,2,2,2],"Corkscrew Hazel":[1,2,2,2,2,2],"Venus Flytrap":[1,1,2,2,2,2],"Ginko":[1,2,2,2,2,2],"Mint":[1,2,2,2,2,2],"Oolong":[1,2,2,2,2,2],"Sage":[1,2,2,2,2,2],"Thyme":[1,2,2,1,2,2],"Baobab":[1,2,2,2,2,2],"Sycamore":[1,1,2,2,2,2],"Pando":[1,2,2,2,2,2],"Willow":[1,2,2,1,2,2],"Rose":[1,2,2,2,2,2],"Yucca":[1,2,2,2,2,2]},"Willow":{"Basil":[1,2,0,2,1,1],"Chili":[1,2,0,2,1,1],"Coffee":[0,2,1,2,2,1],"Corkscrew Hazel":[1,2,1,2,1,2],"Venus Flytrap":[1,1,1,2,1,1],"Ginko":[1,2,0,2,1,1],"Mint":[1,2,0,2,1,1],"Oolong":[1,2,1,2,1,1],"Sage":[1,2,0,2,1,1],"Thyme":[1,1,1,2,2,1],"Baobab":[1,2,0,2,2,1],"Sycamore":[1,1,1,2,1,1],"Pando":[1,2,1,2,1,1],"Willow":[1,0,0,2,2,1],"Rose":[1,2,0,2,1,1],"Yucca":[1,2,1,2,1,1]},"Rose":{"Basil":[2,2,0,1,2,2],"Chili":[1,2,1,1,2,2],"Coffee":[1,2,1,1,2,2],"Corkscrew Hazel":[1,2,1,1,2,2],"Venus Flytrap":[1,2,1,1,2,2],"Ginko":[2,2,1,1,1,2],"Mint":[2,2,0,2,1,2],"Oolong":[1,2,1,1,2,2],"Sage":[2,2,1,1,2,2],"Thyme":[1,2,1,1,2,2],"Baobab":[1,2,1,1,2,2],"Sycamore":[1,2,1,1,1,2],"Pando":[2,2,1,1,1,2],"Willow":[2,2,1,1,2,2],"Rose":[2,2,1,1,2,2],"Yucca":[2,2,1,1,2,2]},"Yucca":{"Basil":[1,2,1,2,2,2],"Chili":[1,2,1,2,1,2],"Coffee":[1,2,1,2,2,2],"Corkscrew Hazel":[1,2,1,2,1,2],"Venus Flytrap":[1,1,1,2,1,2],"Ginko":[1,2,1,2,1,2],"Mint":[1,2,1,2,1,2],"Oolong":[1,2,1,2,1,2],"Sage":[1,2,1,2,0,2],"Thyme":[1,2,1,2,2,2],"Baobab":[1,2,1,2,2,2],"Sycamore":[1,1,1,2,1,2],"Pando":[1,2,1,2,1,2],"Willow":[1,0,1,1,2,2],"Rose":[1,2,1,2,1,2],"Yucca":[1,2,1,2,0,2]}};
+const PAYS = { Chili: 2, Coffee: 1, Ginko: 1, Oolong: 1, Thyme: 1, Willow: 1, Yucca: 1 }, MU = [.6, 1, 1.6];
+const way = (n, l) => l ? { see: 1, ...(l > 1 ? { keep: l === 2 ? PAYS[n] : PAYS[n] + 2 } : {}) } : {};
+const tune = (b, m) => m ? { ...b, deny: (b.deny || 1) * MU[m[0]], hunt: (b.hunt || 0) * MU[m[1]] + (b.hunt ? 0 : [0, 0, .5][m[1]]), scale: b.scale * MU[m[2]], cash: (b.cash || 0) * MU[m[3]], setup: [0, 1.5, 4][m[4] || 0], small: [0, .4, 1][m[5] || 0] } : b;
+const style = (E, n, m) => n === m ? E.BOTS[S[n]] : { ...tune(E.BOTS[S[n]], SCORE[n][m]), focus: FOCUS[n][m], ...way(n, WAYS[n][m]) };
+const made = {}, same = s => JSON.stringify([s.turn, s.turns, s.moved, s.used, s.kings, s.pieces, s.up, s.hands, s.credit, s.deck.length], (k, v) => v && v.buffer ? [...v] : v);
+let rest = [], due = '', depth = 5;
+// Plans up to the next surprise, then plays that plan out step by step
+function play(pair, s, seen, r = Math.random) {
+  const id = pair.join('/'); let E = made[id]; if (!E) { E = made[id] = E0.build(E0.TRIBES[pair[0]], E0.TRIBES[pair[1]]); E.setFoe(style(E, pair[0], pair[1]), style(E, pair[1], pair[0])); E.setMode('joker'); }
+  if (!(rest.length && due === id + same(s))) { const t = Date.now(); rest = [...E.steps(s, seen, r, 2, 3, depth)]; if (Date.now() - t > 4000 && depth > 3) depth--; }   // a slow device looks one turn less far ahead
+  const a = rest.shift(); due = rest.length ? id + same(E.apply(s, a)) : ''; return a;
+}
+root.Deep = { play, far: () => depth };
+if (typeof module !== 'undefined' && module.exports) module.exports = root.Deep;
 })(typeof self !== 'undefined' ? self : globalThis);
